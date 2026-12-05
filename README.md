@@ -10,6 +10,11 @@ agents in public services. Each charter's description of the service follows the
 [CPSV-AP](https://semiceu.github.io/CPSV-AP/releases/3.2.0), so it can be exported as linked data and
 checked with Europe's published tools.
 
+A charter doesn't create a service or change its rules; those come from law and the agency's policy. It
+sets how AI agents may help with the service, and a named owner at the agency signs it off. Nothing here
+is signed yet, so everything in this repo is a **draft charter** (for one state's service) or a
+**blueprint** (a state-neutral draft charter to adapt).
+
 > **Drafts, not official information.** Everything here was written by dotmind from public web pages.
 > No agency has reviewed it. Fees, phone numbers and rules can be wrong or out of date. Don't rely on
 > it to use a service: go to the agency. Agencies are welcome to correct it (see below).
