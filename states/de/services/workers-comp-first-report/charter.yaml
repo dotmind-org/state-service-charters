@@ -1,11 +1,11 @@
-# Report a work injury (workers' compensation): a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Report a work injury (workers' compensation): a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Office of Workers' Compensation. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't file a report, see a claim or decide anything about it.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-workers-comp-first-report
 name: Report a work injury (workers' compensation)
 interaction: report
@@ -41,6 +41,9 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
   requirements:
     - id: REQ-REPORT
       name: The injury reported
@@ -64,12 +67,15 @@ service:
     - id: CH-WILM
       type: phone
       description: Office of Workers' Compensation, Wilmington, 302-761-8200
+      phones: [302-761-8200]
     - id: CH-DOVER
       type: phone
       description: Office of Workers' Compensation, Dover, 302-422-1392
+      phones: [302-422-1392]
     - id: CH-OFFICE
       type: in_person
       description: Office of Workers' Compensation, 4425 North Market Street, Wilmington
+      address: {street: "4425 North Market Street", city: Wilmington, state: DE}
 
 sources:
   - id: guide

@@ -1,0 +1,55 @@
+{
+  "id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+  "organization_id": "3564c7ba-d5ae-570f-8a6c-0f3b157326f8",
+  "name": "Ask for public records (FOIA)",
+  "description": "Find out how to ask a State agency for public records under the Freedom of Information Act.",
+  "status": "active",
+  "url": "https://delaware.gov/freedom-of-information-act/",
+  "eligibility_description": "A written request",
+  "application_process": "The State's online FOIA request form. The PDF form, emailed to the agency's FOIA coordinator. The PDF form, mailed to the agency. The agency's FOIA coordinator, listed on the State's FOIA page.",
+  "fees_description": "First 20 pages free; then 10 cents a page (20 cents double-sided). Administrative fees for requests over 1 hour of staff time.",
+  "organization": {
+    "id": "3564c7ba-d5ae-570f-8a6c-0f3b157326f8",
+    "name": "State of Delaware agencies, under 29 Del. C. ch. 100",
+    "description": "State of Delaware agencies, under 29 Del. C. ch. 100"
+  },
+  "service_areas": [
+    {
+      "id": "a2711213-3c70-5090-a303-1ef56cd0830c",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "name": "Delaware"
+    },
+    {
+      "id": "4881bd56-f754-5150-b08e-7223ba9d0a9d",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "6784b568-18dd-5ec7-bfef-0ae9148c8b84",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "document": "The State's FOIA request form, online or PDF"
+    },
+    {
+      "id": "61831cd2-7ec2-51e9-b443-fc2f9326aee4",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "document": "A description of the records: kind, dates, people, subject"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "c20d820c-7efe-5b42-8a0e-c6e6a81c2df3",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "option": "First 20 pages free; then 10 cents a page (20 cents double-sided)",
+      "amount": 0.1,
+      "currency": "USD"
+    },
+    {
+      "id": "b8d4c92f-2791-5ae8-9d49-27069a044542",
+      "service_id": "29b4e6ec-05ae-5ded-af20-d589ab3a4d18",
+      "option": "Administrative fees for requests over 1 hour of staff time"
+    }
+  ]
+}

@@ -7,45 +7,61 @@ it. This page sets out how a US state would, and where each part goes in an AI S
 
 It's a draft for discussion, written by dotmind. Nothing here is adopted by any state.
 
-## What stays the same
+**The rule: nothing invented.** Every code a charter uses comes from a published list, and every fact
+from a source someone can check. Where CPSV-AP recommends a European vocabulary and nothing American
+replaces it, we use the European one. Where the US already has a standard or a register, we use that.
+Where no source gives a fact, the field stays empty.
 
-The core of CPSV-AP works for US states as it is. A charter's `service` section already carries it, and
-[Common Agent Roles](https://github.com/dotmind-org/common-agent-roles) exports it as CPSV-AP linked data
-that passes the European checks (SHACL shapes for CPSV-AP 3.2.0).
+## The crosswalk
 
-| CPSV-AP | Charter field |
-| --- | --- |
-| Competent authority | `service.competent_authority` |
-| Requirement, and the evidence that meets it | `service.requirements[].evidence` |
-| Rule | `rules`, linked to a requirement with `requirement` |
-| Output | `service.outputs` |
-| Cost | `service.costs` |
-| Channel | `service.channels` |
-| Legal resource | `service.legal_sources`, pointing to entries in `sources` |
-| Life event, business event | `service.life_events`, `service.business_events` |
-| Processing time | `service.processing_time` |
+How one service is described in each format, and where the value comes from.
 
-## What a US state adds
+| What | Charter field (Common Agent Roles 0.6) | CPSV-AP 3.2 | Open Referral HSDS 3.0 | schema.org | Source of the value |
+| --- | --- | --- | --- | --- | --- |
+| The service | `id`, `name`, `description` | Public Service | service | GovernmentService | The agency |
+| Who runs it | `service.competent_authority` | has competent authority | organization | provider | The agency |
+| The federal program behind it | `service.assistance_listings` | is classified by | funding | identifier | [Assistance Listings](https://sam.gov/content/assistance-listings) on SAM.gov, as shown on the [Federal Program Inventory](https://fpi.omb.gov/) |
+| Where it applies | `service.area`, `service.area_codes` | spatial | service_areas | areaServed | [Census geographic codes](https://www2.census.gov/geo/docs/reference/codes2020/) (GEOID) |
+| Whether it's running | `service.status` | | status | | The agency (HSDS's values) |
+| Languages it's offered in | `service.languages` | language | languages | availableLanguage | The agency; BCP 47 tags, exported to CPSV-AP with the [EU Language authority table](http://publications.europa.eu/resource/authority/language) |
+| What's needed, and the proof | `service.requirements`, their `evidence` (with the form's `url`) | holds requirement, has supporting evidence | eligibility_description, required_documents | | The agency |
+| What it produces | `service.outputs` | produces | | produces | The agency |
+| What it costs | `service.costs` | has cost | cost_options, fees_description | offers | The agency |
+| How to use it | `service.channels` (with `url`, `phones`, `email`, `address`) | has channel | application_process, phones, service_at_locations | availableChannel | The agency; channel types exported with the [Europass channel type table](http://data.europa.eu/snb/com-channel/25831c2) CPSV-AP recommends |
+| How to reach a person | `service.contact_points` | contact point | contacts, phones, schedules | availableChannel | The agency |
+| How long it takes | `service.processing_time` | processing time | wait_time | processingTime | The agency |
+| The law | `service.legal_sources` | has legal resource | | | The state code or regulation |
+| Life events | `service.life_events` | is grouped by (Life Event) | | | The [EU Life Events vocabulary](http://data.europa.eu/ox8/life-event/LE) CPSV-AP recommends; a state's own labels are kept as labels |
+| Business events | `service.business_events` | is grouped by (Business Event) | | | The [EU Business Events vocabulary](http://data.europa.eu/m58/business-event/BE) |
+| Federal life experiences | `service.federal_life_experiences` | is grouped by (Life Event) | | | [performance.gov](https://www.performance.gov/cx/projects/) (OMB Circular A-11 Section 280) |
 
-| Need | Why | Where it goes today | Proposed |
-| --- | --- | --- | --- |
-| **Who sets the rules, as well as who runs it** | Many services are run by a state under federal rules (SNAP, unemployment insurance), or by counties under state rules. | Name both in `competent_authority`, or describe it in the source summary. | A field for the rule-setting authority, separate from the one that delivers the service. |
-| **Eligibility** | In the US the hard part is usually who qualifies: income limits, household size, residency, age. | `service.requirements` with their evidence, and `rules` that say how each is checked. A person always decides. | Structured criteria (such as an income limit by household size) that a screener can read. |
-| **State law** | Residents and staff need the section of the code that governs the service. | A `sources` entry for the law, listed in `service.legal_sources`. | Nothing more: this works today. |
-| **Languages** | State language access rules say which languages services and forms are offered in. | Approved messages in each language, and `signoff.translations`. | A list of the languages the service itself is offered in. |
-| **Where to get help** | 211, navigators and community organizations help people use services. | A channel of type `assisted`, or `phone`. | Nothing more: this works today. |
-| **Readiness for AI agents** | Whether a description is good enough for an agent to answer from, and who signed it off. | The charter itself: `signoff.owner`, `illustrative`, sources and approved messages. | Nothing more: that's what a charter is for. |
+The code lists are in [`codelists/`](../codelists/), each with its source and the date it was read.
+`tools/export_cpsv_ap.py`, `tools/export_hsds.py` and `tools/export_schema_org.py` write the three
+formats. In this repository every CPSV-AP export passes CPSV-AP 3.2.0's SHACL shapes, and every HSDS
+export validates against HSDS 3.0's compiled schema.
 
-Where something is "proposed", it would go to Common Agent Roles as a change to the standard, with the
-reasons, before any charter here uses it.
+## What's still missing
+
+| Need | Why | Today |
+| --- | --- | --- |
+| **Eligibility as data** | In the US the hard part is usually who qualifies: income limits, household size, residency, age. | `service.requirements` with their evidence, and `rules` in plain words that say how each is checked. A person always decides. We haven't found a US standard for eligibility rules that states share and we could adopt. |
+| **A US life events list** | The federal list covers a handful of cross-agency moments, not every service. | The EU vocabulary, which has fewer than 15 life events, plus the federal life experiences where they apply. |
+| **Codes for what a service is about** | CPSV-AP uses the COFOG classification and EU data themes; the US has no service taxonomy shared across states. | Not filled in: we haven't found an open US taxonomy we could adopt. |
 
 ## Blueprints
 
 [`blueprints/`](../blueprints/) has state-neutral charters for services every state runs. Each fills in
-what states share (what's needed, the decisions only a person makes, the safeguards) and leaves what
-differs as `[BRACKETED]` placeholders, listed under `x-blueprint.fill_in`.
+what states share (what's needed, the decisions only a person makes, the safeguards, and the federal
+program where there is one) and leaves what differs as `[BRACKETED]` placeholders, listed under
+`x-blueprint.fill_in`.
 
 ## Sources
 
-- European Commission, SEMIC, [CPSV-AP 3.2.0](https://semiceu.github.io/CPSV-AP/releases/3.2.0).
+- European Commission, SEMIC, [CPSV-AP 3.2.0](https://semiceu.github.io/CPSV-AP/releases/3.2.0), and the
+  EU Publications Office vocabularies it recommends.
+- Open Referral, [Human Services Data Specification 3.0](https://openreferral.readthedocs.io/).
+- [schema.org GovernmentService](https://schema.org/GovernmentService).
+- GSA, [Assistance Listings](https://sam.gov/content/assistance-listings); OMB, [Federal Program Inventory](https://fpi.omb.gov/).
+- OMB, [federal customer life experiences](https://www.performance.gov/cx/projects/).
+- US Census Bureau, [2020 geographic codes](https://www2.census.gov/geo/docs/reference/codes2020/).
 - [Common Agent Roles](https://github.com/dotmind-org/common-agent-roles), the standard the charters follow.

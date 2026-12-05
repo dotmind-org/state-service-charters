@@ -1,8 +1,8 @@
-# File a claim for unemployment insurance: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# File a claim for unemployment insurance: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.6).
 # State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
 # x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: blueprint-unemployment-claim
 name: File a claim for unemployment insurance
 interaction: apply
@@ -31,8 +31,14 @@ service:
       area: '[STATE]'
   area:
     - '[STATE]'
+  assistance_listings:
+    - number: '17.225'
+      program: Unemployment Insurance
+      agency: Department of Labor
+  federal_life_experiences:
+    - Facing a Financial Shock
   life_events:
-    - Losing a job
+    - WOR
   requirements:
     - id: REQ-NO-FAULT
       name: Out of work through no fault of your own
@@ -184,5 +190,6 @@ x-blueprint:
     - '[WEBSITE]'
     - '[OWNER]'
     - '[LAW]'
+    - 'service.area_codes: add the state''s 2-digit Census code (GEOID), from the Census Bureau'
     - '[APPEAL DEADLINE]'
   note: Replace every [BRACKETED] part with the state's own facts, set illustrative to false only once the agency has signed off.

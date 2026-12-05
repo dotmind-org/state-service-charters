@@ -1,0 +1,94 @@
+{
+  "id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+  "organization_id": "709eff7a-f32d-5bbc-aaec-8ff998034a4c",
+  "name": "File a claim for unemployment insurance",
+  "description": "Find out how to file a first claim for unemployment insurance, and what you'll need.",
+  "status": "active",
+  "url": "https://uics.delawareworks.com/Forms/Form_WL1",
+  "email": "DOL_DUI_APPEALS_REQUEST@delaware.gov",
+  "eligibility_description": "Out of work through no fault of your own; Enough wages in the base period; Able and available to work, and looking; Identity and work authorization",
+  "application_process": "Online through the Department of Labor's claim site. Wilmington office, 4425 North Market Street. Newark office, 252 Chapman Road, Suite 252. Dover office, 655 South Bay Road, Suite 2H. Georgetown office, 8 Georgetown Plaza, Suite 2. Unemployment insurance office, 302-761-8446 (weekdays 8 to 4).",
+  "fees_description": "No fee to file.",
+  "organization": {
+    "id": "709eff7a-f32d-5bbc-aaec-8ff998034a4c",
+    "name": "Division of Unemployment Insurance, Delaware Department of Labor",
+    "description": "Division of Unemployment Insurance, Delaware Department of Labor"
+  },
+  "phones": [
+    {
+      "id": "ed3ec833-cdb6-5b89-b827-dcb97d738b08",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "number": "302-761-8446",
+      "description": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "09a2a52d-634b-5c6d-ae4e-24174decac30",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "name": "Appeals Unit",
+      "email": "DOL_DUI_APPEALS_REQUEST@delaware.gov"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "61a1f989-581f-5be3-a12f-41adc4b696e9",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "name": "Delaware"
+    },
+    {
+      "id": "fddd934b-7d0d-5401-85df-0331eba20443",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "51842fd8-6a32-5f14-8b3d-2c97770168d3",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "What happened when the job ended"
+    },
+    {
+      "id": "eba06776-5f8e-52aa-a31a-e033c6834a01",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "Check stubs or W-2 forms"
+    },
+    {
+      "id": "53aa4248-5f8a-51f2-89cf-8edb91f78118",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "Details of work in another state, federal or military work"
+    },
+    {
+      "id": "f9435135-0b87-52fa-8fae-e7206a6aa6f5",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "A record of your work search"
+    },
+    {
+      "id": "3b1ce695-bd14-598d-8e94-df39d5a911f4",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "Your Social Security card"
+    },
+    {
+      "id": "6eb999ed-9aa9-5710-9414-93ed29ede636",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "document": "Work authorization, if you're an authorized worker"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "1f1c5cb5-f7cf-5355-b957-630976aa70ab",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "option": "No fee to file",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ],
+  "funding": [
+    {
+      "id": "66b2dbd0-0112-5f36-a72e-cdc95a1fe120",
+      "service_id": "6fe27421-f965-50b1-8258-86bdf7c221d2",
+      "source": "Department of Labor: Unemployment Insurance (Assistance Listing 17.225)"
+    }
+  ]
+}

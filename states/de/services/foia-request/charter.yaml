@@ -1,11 +1,11 @@
-# Ask for public records (FOIA): a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Ask for public records (FOIA): a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the State's FOIA coordinators. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't submit a request, see records or decide what's released.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-foia-request
 name: Ask for public records (FOIA)
 interaction: request
@@ -41,6 +41,9 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
   requirements:
     - id: REQ-WRITTEN
       name: A written request

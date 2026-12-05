@@ -1,11 +1,11 @@
-# Find licensed child care: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Find licensed child care: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Office of Child Care Licensing. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't search providers or see a licensing file.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-child-care-search
 name: Find licensed child care
 interaction: request
@@ -40,9 +40,17 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  contact_points:
+    - id: CP-ABUSE
+      name: "Division of Family Services child abuse report line"
+      phones: [1-800-292-9582]
+      hours: 24 hours
   life_events:
-    - Having a baby
-    - Childcare
+    - BIR
+    - BIR
   requirements:
     - id: REQ-AREA
       name: Where and what kind of care
@@ -64,12 +72,15 @@ service:
     - id: CH-PHONE-NCC
       type: phone
       description: Office of Child Care Licensing, New Castle County, 302-892-5800
+      phones: [302-892-5800]
     - id: CH-PHONE-KS
       type: phone
       description: Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236
+      phones: [302-739-5487, 1-800-822-2236]
     - id: CH-CFF
       type: phone
       description: Children & Families First, for a list of providers, 1-800-734-2388
+      phones: [1-800-734-2388]
 
 sources:
   - id: guide

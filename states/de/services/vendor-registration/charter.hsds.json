@@ -1,0 +1,58 @@
+{
+  "id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+  "organization_id": "50bc897a-480b-5b69-8f7d-2b9dcc60760a",
+  "name": "Register to sell to the State",
+  "description": "Find out how a business registers to hear about State contracts and to be paid by the State.",
+  "status": "active",
+  "url": "https://mymarketplace.delaware.gov/vendors/vendor-registration.shtml",
+  "eligibility_description": "Business details",
+  "application_process": "MyMarketplace vendor registration. The State's eSupplier Portal. Government Support Services, 302-857-4550.",
+  "fees_description": "No fee to register.",
+  "organization": {
+    "id": "50bc897a-480b-5b69-8f7d-2b9dcc60760a",
+    "name": "Government Support Services, Delaware Office of Management and Budget",
+    "description": "Government Support Services, Delaware Office of Management and Budget"
+  },
+  "phones": [
+    {
+      "id": "7fa47254-ec4a-515c-9709-cc6871223ea0",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "number": "302-857-4550",
+      "description": "Government Support Services, 302-857-4550"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "2ed12588-5d08-5bef-b05d-93a0eb890222",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "name": "Delaware"
+    },
+    {
+      "id": "468eb6b6-4d6b-57ec-8124-0cf1297eea01",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "8ab55503-69d3-5dc7-87a6-1fd7bddf713e",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "document": "Your business's tax ID and address"
+    },
+    {
+      "id": "92f33b7c-4c60-503a-941f-89472aa2c288",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "document": "The kinds of goods or services you sell"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "817d7ad1-a9da-5cee-b23e-2d5848b0ad8f",
+      "service_id": "976e04e8-4b9c-5b87-824d-c890a8d8ba99",
+      "option": "No fee to register",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

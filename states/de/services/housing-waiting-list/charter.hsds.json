@@ -1,0 +1,87 @@
+{
+  "id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+  "organization_id": "c7bb1901-db43-589f-9397-0de6dac92f1f",
+  "name": "Apply for public housing or a housing voucher",
+  "description": "Find out how to apply to Delaware's waiting list for public housing and Housing Choice Vouchers.",
+  "status": "active",
+  "url": "https://secure.destatehousing.com/",
+  "eligibility_description": "A household income within the limits; Who lives in the household; Up-to-date contact details",
+  "application_process": "Online at Delaware.AffordableHousing.com. Application help line, 855-301-5920 (TTY and translation available). Delaware State Housing Authority, 302-739-4263 or 888-363-8808. Delaware State Housing Authority, 18 The Green, Dover.",
+  "fees_description": "No fee to apply.",
+  "organization": {
+    "id": "c7bb1901-db43-589f-9397-0de6dac92f1f",
+    "name": "Delaware State Housing Authority",
+    "description": "Delaware State Housing Authority"
+  },
+  "phones": [
+    {
+      "id": "c278fd39-8624-5752-b462-45121ddeecca",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "number": "855-301-5920",
+      "description": "Application help line, 855-301-5920 (TTY and translation available)"
+    },
+    {
+      "id": "d16d84c7-c8c0-56e3-ac64-a37791b1a819",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "number": "302-739-4263",
+      "description": "Delaware State Housing Authority, 302-739-4263 or 888-363-8808"
+    },
+    {
+      "id": "103a0bea-db9c-5ddc-9d45-b29fcfbf41c9",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "number": "888-363-8808",
+      "description": "Delaware State Housing Authority, 302-739-4263 or 888-363-8808"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "fd800a46-3116-515c-b087-09c5e342cb3c",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "name": "Delaware"
+    },
+    {
+      "id": "de9997c2-5e84-5cea-baf2-5c3a5c76d879",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "7cb3be24-1578-5bc8-a57f-7bfd4f2c9bac",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "document": "Proof of income for everyone in the household"
+    },
+    {
+      "id": "00b25621-9eb9-586b-9c50-57cbf2ed10cd",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "document": "Names and dates of birth of household members"
+    },
+    {
+      "id": "8597869d-a511-56a5-8b3f-9ded7003f9b7",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "document": "A phone number, email or address where you can be reached"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "646efeb4-5268-5a4f-8048-13c896fee647",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "option": "No fee to apply",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ],
+  "funding": [
+    {
+      "id": "4fb66c8d-ebe2-51dd-b379-2d8d746fd8aa",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "source": "Department of Housing and Urban Development: Public Housing Operating Fund (Assistance Listing 14.850)"
+    },
+    {
+      "id": "abdc65dc-5b2f-518a-aa67-96d0623392e9",
+      "service_id": "01d6f41c-99d2-5a95-82d2-27be31ca34d6",
+      "source": "Department of Housing and Urban Development: Section 8 Housing Choice Vouchers (Assistance Listing 14.871)"
+    }
+  ]
+}

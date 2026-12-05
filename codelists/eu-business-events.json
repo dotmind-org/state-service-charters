@@ -1,0 +1,139 @@
+{
+ "title": "Business Events Vocabulary (EU Publications Office), as recommended by CPSV-AP 3.2 for BusinessEvent dct:type",
+ "source": "http://data.europa.eu/m58/business-event/BE",
+ "retrieved": "2026-12-05",
+ "concepts": [
+  {
+   "code": "CLBU",
+   "uri": "http://data.europa.eu/m58/business-event/CLBU",
+   "label": "Closing a business",
+   "definition": ""
+  },
+  {
+   "code": "DICO",
+   "uri": "http://data.europa.eu/m58/business-event/DICO",
+   "label": "Dissolution of a company",
+   "definition": ""
+  },
+  {
+   "code": "FICO",
+   "uri": "http://data.europa.eu/m58/business-event/FICO",
+   "label": "Financing a company",
+   "definition": ""
+  },
+  {
+   "code": "HIEM",
+   "uri": "http://data.europa.eu/m58/business-event/HIEM",
+   "label": "Hiring an employee",
+   "definition": ""
+  },
+  {
+   "code": "HPPC",
+   "uri": "http://data.europa.eu/m58/business-event/HPPC",
+   "label": "Having problems in paying creditors",
+   "definition": ""
+  },
+  {
+   "code": "LPCA",
+   "uri": "http://data.europa.eu/m58/business-event/LPCA",
+   "label": "Needing a licence, permit, or certificate to start or continue an activity",
+   "definition": ""
+  },
+  {
+   "code": "NOBA",
+   "uri": "http://data.europa.eu/m58/business-event/NOBA",
+   "label": "Notification of business activity, permission for exercising a business activity, changes of business activity and the termination of a business activity not involving insolvency or liquidation procedures, excluding the initial registration of a business activity with the business register and excluding procedures concerning the constitution of or any subsequent filing by companies or firms within the meaning of the second paragraph of Article 54 TFEU",
+   "definition": ""
+  },
+  {
+   "code": "NORA",
+   "uri": "http://data.europa.eu/m58/business-event/NORA",
+   "label": "Notifying and reporting to authorities",
+   "definition": ""
+  },
+  {
+   "code": "NOSS",
+   "uri": "http://data.europa.eu/m58/business-event/NOSS",
+   "label": "Notification to the social security schemes of the end of a contract with an employee, excluding procedures for the collective termination of employee contracts",
+   "definition": ""
+  },
+  {
+   "code": "PAPP",
+   "uri": "http://data.europa.eu/m58/business-event/PAPP",
+   "label": "Participating in public procurement",
+   "definition": ""
+  },
+  {
+   "code": "PSCE",
+   "uri": "http://data.europa.eu/m58/business-event/PSCE",
+   "label": "Payment of social contributions for employees",
+   "definition": ""
+  },
+  {
+   "code": "REBR",
+   "uri": "http://data.europa.eu/m58/business-event/REBR",
+   "label": "Registering a branch",
+   "definition": ""
+  },
+  {
+   "code": "RECB",
+   "uri": "http://data.europa.eu/m58/business-event/RECB",
+   "label": "Registering a cross-border business",
+   "definition": ""
+  },
+  {
+   "code": "REEMER",
+   "uri": "http://data.europa.eu/m58/business-event/REEMER",
+   "label": "Registration of an employer (a natural person) with compulsory pension and insurance schemes",
+   "definition": ""
+  },
+  {
+   "code": "REEMES",
+   "uri": "http://data.europa.eu/m58/business-event/REEMES",
+   "label": "Registration of employees with compulsory pension and insurance schemes",
+   "definition": ""
+  },
+  {
+   "code": "REGCO",
+   "uri": "http://data.europa.eu/m58/business-event/REGCO",
+   "label": "Registering a company",
+   "definition": ""
+  },
+  {
+   "code": "REIP",
+   "uri": "http://data.europa.eu/m58/business-event/REIP",
+   "label": "Registering Intellectual Property",
+   "definition": ""
+  },
+  {
+   "code": "RESCO",
+   "uri": "http://data.europa.eu/m58/business-event/RESCO",
+   "label": "Restructuring of a company",
+   "definition": ""
+  },
+  {
+   "code": "RUBU",
+   "uri": "http://data.europa.eu/m58/business-event/RUBU",
+   "label": "Running a business",
+   "definition": ""
+  },
+  {
+   "code": "STAC",
+   "uri": "http://data.europa.eu/m58/business-event/STAC",
+   "label": "Starting a new activity",
+   "definition": ""
+  },
+  {
+   "code": "STBU",
+   "uri": "http://data.europa.eu/m58/business-event/STBU",
+   "label": "Starting a business",
+   "definition": ""
+  },
+  {
+   "code": "SUCT",
+   "uri": "http://data.europa.eu/m58/business-event/SUCT",
+   "label": "Submitting a corporate tax declaration",
+   "definition": ""
+  }
+ ]
+}

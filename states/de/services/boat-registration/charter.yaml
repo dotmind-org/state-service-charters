@@ -1,11 +1,11 @@
-# Register a boat: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Register a boat: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the DNREC Division of Fish and Wildlife. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't register a boat, take a payment or see a record.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-boat-registration
 name: Register a boat
 interaction: apply
@@ -42,6 +42,14 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  contact_points:
+    - id: CP-OFFICE
+      name: "DNREC Boat Registration Office"
+      phones: [302-739-9916]
+      email: DNRECBoatReg@delaware.gov
   requirements:
     - id: REQ-OWNERSHIP
       name: Proof you own the boat
@@ -100,6 +108,8 @@ service:
     - id: CH-DOVER
       type: in_person
       description: DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)
+      phones: [302-739-9916]
+      address: {street: "89 Kings Highway", city: Dover, state: DE}
     - id: CH-MAIL
       type: mail
       description: By mail with the boat registration application

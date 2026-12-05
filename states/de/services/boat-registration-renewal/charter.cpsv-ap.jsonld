@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/service/de-boat-registration-renewal",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:service:de-boat-registration-renewal",
       "@type": "PublicService",
       "identifier": "de-0271",
       "title": {
@@ -129,38 +164,42 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
+        "urn:common-agent-roles:de-boat-registration-renewal:organisation:division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/location/delaware"
+        "urn:common-agent-roles:de-boat-registration-renewal:location:delaware",
+        "urn:common-agent-roles:de-boat-registration-renewal:location:geoid-10"
+      ],
+      "contactPoint": [
+        "urn:common-agent-roles:de-boat-registration-renewal:contact:cp-office"
       ],
       "isReferencedBy": "https://de-dnrec.my.salesforce-sites.com/boatreg/",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/rule/r-season",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/rule/r-receipt"
+        "urn:common-agent-roles:de-boat-registration-renewal:rule:r-season",
+        "urn:common-agent-roles:de-boat-registration-renewal:rule:r-receipt"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/requirement/req-current"
+        "urn:common-agent-roles:de-boat-registration-renewal:requirement:req-current"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/output/out-card"
+        "urn:common-agent-roles:de-boat-registration-renewal:output:out-card"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-agent",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-dover",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-mail"
+        "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-online",
+        "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-agent",
+        "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-dover",
+        "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-mail"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-a",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-1",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-2",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-3",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-4"
+        "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-a",
+        "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-1",
+        "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-2",
+        "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-3",
+        "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-4"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/location/delaware",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -168,18 +207,35 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:organisation:division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/location/delaware"
+        "urn:common-agent-roles:de-boat-registration-renewal:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/rule/r-season",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:contact:cp-office",
+      "@type": "ContactPoint",
+      "telephone": [
+        "302-739-9916"
+      ],
+      "email": "DNRECBoatReg@delaware.gov"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:rule:r-season",
       "@type": "Rule",
       "identifier": "R-SEASON",
       "title": {
@@ -192,7 +248,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/rule/r-receipt",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:rule:r-receipt",
       "@type": "Rule",
       "identifier": "R-RECEIPT",
       "title": {
@@ -205,7 +261,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/evidence/ev-card",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:evidence:ev-card",
       "@type": "Evidence",
       "identifier": "EV-CARD",
       "title": {
@@ -214,7 +270,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/requirement/req-current",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:requirement:req-current",
       "@type": "Requirement",
       "identifier": "REQ-CURRENT",
       "title": {
@@ -222,14 +278,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/evidence/ev-card"
+        "urn:common-agent-roles:de-boat-registration-renewal:evidence:ev-card"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/rule/r-season"
+        "urn:common-agent-roles:de-boat-registration-renewal:rule:r-season"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/output/out-card",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:output:out-card",
       "@type": "Output",
       "identifier": "OUT-CARD",
       "title": {
@@ -238,68 +294,68 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online through the DNREC boat registration site",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-agent",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-agent",
       "@type": "Channel",
       "identifier": "CH-AGENT",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "At a boat registration agent, such as a marina or marine store",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-dover",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-dover",
       "@type": "Channel",
       "identifier": "CH-DOVER",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)",
+        "@value": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916) (302-739-9916; 89 Kings Highway, Dover, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@id": "http://data.europa.eu/snb/com-channel/c_2f33a877",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Post",
+        "@value": "Postal",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/channel/ch-mail",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:channel:ch-mail",
       "@type": "Channel",
       "identifier": "CH-MAIL",
-      "type": "https://www.dotmind.org/standard/channel-type/mail",
       "description": {
         "@value": "By mail with the boat registration application",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_2f33a877"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -310,7 +366,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-a",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-a",
       "@type": "Cost",
       "identifier": "COST-A",
       "description": {
@@ -321,7 +377,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-1",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-1",
       "@type": "Cost",
       "identifier": "COST-1",
       "description": {
@@ -332,7 +388,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-2",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-2",
       "@type": "Cost",
       "identifier": "COST-2",
       "description": {
@@ -343,7 +399,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-3",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-3",
       "@type": "Cost",
       "identifier": "COST-3",
       "description": {
@@ -354,7 +410,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration-renewal/cost/cost-4",
+      "@id": "urn:common-agent-roles:de-boat-registration-renewal:cost:cost-4",
       "@type": "Cost",
       "identifier": "COST-4",
       "description": {

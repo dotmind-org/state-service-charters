@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Find licensed child care",
+  "description": "Find out how to search for licensed child care in Delaware and read a provider's licensing history.",
+  "url": "https://education.delaware.gov/families/birth-age-5/occl/search_for_licensed_child_care/",
+  "identifier": [
+    "de-0155"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Office of Child Care Licensing, Delaware Department of Education"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "OCCL's online child care search",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Office of Child Care Licensing, New Castle County, 302-892-5800",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-892-5800"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-739-5487"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "1-800-822-2236"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Children & Families First, for a list of providers, 1-800-734-2388",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "1-800-734-2388"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "name": "Division of Family Services child abuse report line",
+      "description": "24 hours",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "1-800-292-9582"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "Licensed providers and their recent licensing history"
+    }
+  ]
+}

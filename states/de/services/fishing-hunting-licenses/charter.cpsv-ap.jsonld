@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/service/de-fishing-hunting-licenses",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:service:de-fishing-hunting-licenses",
       "@type": "PublicService",
       "identifier": "de-0208",
       "title": {
@@ -129,41 +164,42 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:organisation:division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:location:delaware",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:location:geoid-10"
       ],
       "isReferencedBy": "https://dnrec.delaware.gov/fish-wildlife/licenses/",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-fin",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-hunter-ed",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-trapper-ed"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-fin",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-hunter-ed",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-trapper-ed"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-fin",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-hunter-ed",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-trapper-ed"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/output/out-license"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:output:out-license"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-digital",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-agent",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-desk",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-phone"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-digital",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-agent",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-desk",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-phone"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-res",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-youth",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-nonres",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-waterfowl",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-fin"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-res",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-youth",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-nonres",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-waterfowl",
+        "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-fin"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -171,18 +207,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:organisation:division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-fin",
       "@type": "Rule",
       "identifier": "R-FIN",
       "title": {
@@ -195,7 +240,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-hunter-ed",
       "@type": "Rule",
       "identifier": "R-HUNTER-ED",
       "title": {
@@ -208,7 +253,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-trapper-ed",
       "@type": "Rule",
       "identifier": "R-TRAPPER-ED",
       "title": {
@@ -221,7 +266,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-fin",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-fin",
       "@type": "Evidence",
       "identifier": "EV-FIN",
       "title": {
@@ -230,7 +275,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-fin",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-fin",
       "@type": "Requirement",
       "identifier": "REQ-FIN",
       "title": {
@@ -238,14 +283,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-fin"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-fin"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-fin"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-hsn",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-hsn",
       "@type": "Evidence",
       "identifier": "EV-HSN",
       "title": {
@@ -254,7 +299,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-hunter-ed",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-hunter-ed",
       "@type": "Requirement",
       "identifier": "REQ-HUNTER-ED",
       "title": {
@@ -262,14 +307,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-hsn"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-hsn"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-hunter-ed"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-trapper",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-trapper",
       "@type": "Evidence",
       "identifier": "EV-TRAPPER",
       "title": {
@@ -278,7 +323,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-trapper-ed",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:requirement:req-trapper-ed",
       "@type": "Requirement",
       "identifier": "REQ-TRAPPER-ED",
       "title": {
@@ -286,14 +331,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-trapper"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:evidence:ev-trapper"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed"
+        "urn:common-agent-roles:de-fishing-hunting-licenses:rule:r-trapper-ed"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/output/out-license",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:output:out-license",
       "@type": "Output",
       "identifier": "OUT-LICENSE",
       "title": {
@@ -302,68 +347,68 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-digital",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-digital",
       "@type": "Channel",
       "identifier": "CH-DIGITAL",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online through Digital DNREC",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-agent",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-agent",
       "@type": "Channel",
       "identifier": "CH-AGENT",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "From a license agent, such as a sporting goods store",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-desk",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-desk",
       "@type": "Channel",
       "identifier": "CH-DESK",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "At the licensing desk, 89 Kings Highway SW, Dover",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
         "@value": "The licensing coordinator, 302-739-9918",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -374,7 +419,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-res",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-res",
       "@type": "Cost",
       "identifier": "COST-TROUT-RES",
       "description": {
@@ -385,7 +430,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-youth",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-youth",
       "@type": "Cost",
       "identifier": "COST-TROUT-YOUTH",
       "description": {
@@ -396,7 +441,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-nonres",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-trout-nonres",
       "@type": "Cost",
       "identifier": "COST-TROUT-NONRES",
       "description": {
@@ -407,7 +452,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-waterfowl",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-waterfowl",
       "@type": "Cost",
       "identifier": "COST-WATERFOWL",
       "description": {
@@ -418,7 +463,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-fin",
+      "@id": "urn:common-agent-roles:de-fishing-hunting-licenses:cost:cost-fin",
       "@type": "Cost",
       "identifier": "COST-FIN",
       "description": {

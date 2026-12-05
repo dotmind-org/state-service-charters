@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/service/de-foia-request",
+      "@id": "urn:common-agent-roles:de-foia-request:service:de-foia-request",
       "@type": "PublicService",
       "identifier": "de-0213",
       "title": {
@@ -129,39 +164,40 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/organisation/state-of-delaware-agencies-under-29-del-c-ch-100"
+        "urn:common-agent-roles:de-foia-request:organisation:state-of-delaware-agencies-under-29-del-c-ch-100"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware"
+        "urn:common-agent-roles:de-foia-request:location:delaware",
+        "urn:common-agent-roles:de-foia-request:location:geoid-10"
       ],
       "isReferencedBy": "https://delaware.gov/freedom-of-information-act/",
       "hasLegalResource": [
         "https://delcode.delaware.gov/title29/c100/"
       ],
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-15-days",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-fees"
+        "urn:common-agent-roles:de-foia-request:rule:r-written",
+        "urn:common-agent-roles:de-foia-request:rule:r-15-days",
+        "urn:common-agent-roles:de-foia-request:rule:r-fees"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/requirement/req-written"
+        "urn:common-agent-roles:de-foia-request:requirement:req-written"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/output/out-response"
+        "urn:common-agent-roles:de-foia-request:output:out-response"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-email",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-mail",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-phone"
+        "urn:common-agent-roles:de-foia-request:channel:ch-online",
+        "urn:common-agent-roles:de-foia-request:channel:ch-email",
+        "urn:common-agent-roles:de-foia-request:channel:ch-mail",
+        "urn:common-agent-roles:de-foia-request:channel:ch-phone"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-copies",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-admin"
+        "urn:common-agent-roles:de-foia-request:cost:cost-copies",
+        "urn:common-agent-roles:de-foia-request:cost:cost-admin"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware",
+      "@id": "urn:common-agent-roles:de-foia-request:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -169,15 +205,24 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/organisation/state-of-delaware-agencies-under-29-del-c-ch-100",
+      "@id": "urn:common-agent-roles:de-foia-request:organisation:state-of-delaware-agencies-under-29-del-c-ch-100",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "State of Delaware agencies, under 29 Del. C. ch. 100",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware"
+        "urn:common-agent-roles:de-foia-request:location:delaware"
       ]
+    },
+    {
+      "@id": "urn:common-agent-roles:de-foia-request:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://delcode.delaware.gov/title29/c100/",
@@ -189,7 +234,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written",
+      "@id": "urn:common-agent-roles:de-foia-request:rule:r-written",
       "@type": "Rule",
       "identifier": "R-WRITTEN",
       "title": {
@@ -205,7 +250,7 @@
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-15-days",
+      "@id": "urn:common-agent-roles:de-foia-request:rule:r-15-days",
       "@type": "Rule",
       "identifier": "R-15-DAYS",
       "title": {
@@ -221,7 +266,7 @@
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-fees",
+      "@id": "urn:common-agent-roles:de-foia-request:rule:r-fees",
       "@type": "Rule",
       "identifier": "R-FEES",
       "title": {
@@ -237,7 +282,7 @@
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-form",
+      "@id": "urn:common-agent-roles:de-foia-request:evidence:ev-form",
       "@type": "Evidence",
       "identifier": "EV-FORM",
       "title": {
@@ -246,7 +291,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-detail",
+      "@id": "urn:common-agent-roles:de-foia-request:evidence:ev-detail",
       "@type": "Evidence",
       "identifier": "EV-DETAIL",
       "title": {
@@ -255,7 +300,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/requirement/req-written",
+      "@id": "urn:common-agent-roles:de-foia-request:requirement:req-written",
       "@type": "Requirement",
       "identifier": "REQ-WRITTEN",
       "title": {
@@ -263,15 +308,15 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-form",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-detail"
+        "urn:common-agent-roles:de-foia-request:evidence:ev-form",
+        "urn:common-agent-roles:de-foia-request:evidence:ev-detail"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written"
+        "urn:common-agent-roles:de-foia-request:rule:r-written"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/output/out-response",
+      "@id": "urn:common-agent-roles:de-foia-request:output:out-response",
       "@type": "Output",
       "identifier": "OUT-RESPONSE",
       "title": {
@@ -280,76 +325,76 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-foia-request:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "The State's online FOIA request form",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/email",
+      "@id": "http://data.europa.eu/snb/com-channel/1fc1caefa8",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "E-mail",
+        "@value": "E-Mail",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-email",
+      "@id": "urn:common-agent-roles:de-foia-request:channel:ch-email",
       "@type": "Channel",
       "identifier": "CH-EMAIL",
-      "type": "https://www.dotmind.org/standard/channel-type/email",
       "description": {
         "@value": "The PDF form, emailed to the agency's FOIA coordinator",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/1fc1caefa8"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@id": "http://data.europa.eu/snb/com-channel/c_2f33a877",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Post",
+        "@value": "Postal",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-mail",
+      "@id": "urn:common-agent-roles:de-foia-request:channel:ch-mail",
       "@type": "Channel",
       "identifier": "CH-MAIL",
-      "type": "https://www.dotmind.org/standard/channel-type/mail",
       "description": {
         "@value": "The PDF form, mailed to the agency",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_2f33a877"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-foia-request:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
         "@value": "The agency's FOIA coordinator, listed on the State's FOIA page",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -360,7 +405,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-copies",
+      "@id": "urn:common-agent-roles:de-foia-request:cost:cost-copies",
       "@type": "Cost",
       "identifier": "COST-COPIES",
       "description": {
@@ -371,7 +416,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-admin",
+      "@id": "urn:common-agent-roles:de-foia-request:cost:cost-admin",
       "@type": "Cost",
       "identifier": "COST-ADMIN",
       "description": {

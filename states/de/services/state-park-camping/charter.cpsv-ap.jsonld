@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/service/de-state-park-camping",
+      "@id": "urn:common-agent-roles:de-state-park-camping:service:de-state-park-camping",
       "@type": "PublicService",
       "identifier": "de-0146",
       "title": {
@@ -129,36 +164,37 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/organisation/division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control"
+        "urn:common-agent-roles:de-state-park-camping:organisation:division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware"
+        "urn:common-agent-roles:de-state-park-camping:location:delaware",
+        "urn:common-agent-roles:de-state-park-camping:location:geoid-10"
       ],
       "isReferencedBy": "https://destateparks.com/Reservations",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-cancel",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-stay"
+        "urn:common-agent-roles:de-state-park-camping:rule:r-window",
+        "urn:common-agent-roles:de-state-park-camping:rule:r-cancel",
+        "urn:common-agent-roles:de-state-park-camping:rule:r-stay"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/requirement/req-booking"
+        "urn:common-agent-roles:de-state-park-camping:requirement:req-booking"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/output/out-confirmation"
+        "urn:common-agent-roles:de-state-park-camping:output:out-confirmation"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-call"
+        "urn:common-agent-roles:de-state-park-camping:channel:ch-online",
+        "urn:common-agent-roles:de-state-park-camping:channel:ch-call"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-change",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-site",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-cabin",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-late"
+        "urn:common-agent-roles:de-state-park-camping:cost:cost-change",
+        "urn:common-agent-roles:de-state-park-camping:cost:cost-cancel-site",
+        "urn:common-agent-roles:de-state-park-camping:cost:cost-cancel-cabin",
+        "urn:common-agent-roles:de-state-park-camping:cost:cost-late"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware",
+      "@id": "urn:common-agent-roles:de-state-park-camping:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -166,18 +202,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/organisation/division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control",
+      "@id": "urn:common-agent-roles:de-state-park-camping:organisation:division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Parks and Recreation, Delaware Department of Natural Resources and Environmental Control",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware"
+        "urn:common-agent-roles:de-state-park-camping:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window",
+      "@id": "urn:common-agent-roles:de-state-park-camping:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-state-park-camping:rule:r-window",
       "@type": "Rule",
       "identifier": "R-WINDOW",
       "title": {
@@ -190,7 +235,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-cancel",
+      "@id": "urn:common-agent-roles:de-state-park-camping:rule:r-cancel",
       "@type": "Rule",
       "identifier": "R-CANCEL",
       "title": {
@@ -203,7 +248,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-stay",
+      "@id": "urn:common-agent-roles:de-state-park-camping:rule:r-stay",
       "@type": "Rule",
       "identifier": "R-STAY",
       "title": {
@@ -216,7 +261,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-dates",
+      "@id": "urn:common-agent-roles:de-state-park-camping:evidence:ev-dates",
       "@type": "Evidence",
       "identifier": "EV-DATES",
       "title": {
@@ -225,7 +270,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-park",
+      "@id": "urn:common-agent-roles:de-state-park-camping:evidence:ev-park",
       "@type": "Evidence",
       "identifier": "EV-PARK",
       "title": {
@@ -234,7 +279,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/requirement/req-booking",
+      "@id": "urn:common-agent-roles:de-state-park-camping:requirement:req-booking",
       "@type": "Requirement",
       "identifier": "REQ-BOOKING",
       "title": {
@@ -242,15 +287,15 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-dates",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-park"
+        "urn:common-agent-roles:de-state-park-camping:evidence:ev-dates",
+        "urn:common-agent-roles:de-state-park-camping:evidence:ev-park"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window"
+        "urn:common-agent-roles:de-state-park-camping:rule:r-window"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/output/out-confirmation",
+      "@id": "urn:common-agent-roles:de-state-park-camping:output:out-confirmation",
       "@type": "Output",
       "identifier": "OUT-CONFIRMATION",
       "title": {
@@ -259,40 +304,40 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-state-park-camping:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online at destateparks.com",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-call",
+      "@id": "urn:common-agent-roles:de-state-park-camping:channel:ch-call",
       "@type": "Channel",
       "identifier": "CH-CALL",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "The reservations call center, 1-877-987-2757",
+        "@value": "The reservations call center, 1-877-987-2757 (1-877-987-2757)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -303,7 +348,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-change",
+      "@id": "urn:common-agent-roles:de-state-park-camping:cost:cost-change",
       "@type": "Cost",
       "identifier": "COST-CHANGE",
       "description": {
@@ -314,7 +359,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-site",
+      "@id": "urn:common-agent-roles:de-state-park-camping:cost:cost-cancel-site",
       "@type": "Cost",
       "identifier": "COST-CANCEL-SITE",
       "description": {
@@ -325,7 +370,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-cabin",
+      "@id": "urn:common-agent-roles:de-state-park-camping:cost:cost-cancel-cabin",
       "@type": "Cost",
       "identifier": "COST-CANCEL-CABIN",
       "description": {
@@ -336,7 +381,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-late",
+      "@id": "urn:common-agent-roles:de-state-park-camping:cost:cost-late",
       "@type": "Cost",
       "identifier": "COST-LATE",
       "description": {

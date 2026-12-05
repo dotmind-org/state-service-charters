@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/service/de-vehicle-registration-renewal",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:service:de-vehicle-registration-renewal",
       "@type": "PublicService",
       "identifier": "de-0116",
       "title": {
@@ -129,40 +164,44 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/organisation/division-of-motor-vehicles-delaware-department-of-transportation"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:organisation:division-of-motor-vehicles-delaware-department-of-transportation"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/location/delaware"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:location:delaware",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:location:geoid-10"
+      ],
+      "contactPoint": [
+        "urn:common-agent-roles:de-vehicle-registration-renewal:contact:cp-dmv"
       ],
       "isReferencedBy": "https://dmv.de.gov/VehicleServices/registration/index.shtml",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-90-days",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-inspection"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-90-days",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-inspection"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-insurance",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-inspection",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-odometer"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-insurance",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-inspection",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-odometer"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/output/out-reg"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:output:out-reg"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-drive",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-wilm",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-delcity",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-dover",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-gtown",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-mail"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-online",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-drive",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-wilm",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-delcity",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-dover",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-gtown",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-mail"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/cost/cost-car",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/cost/cost-late"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:cost:cost-car",
+        "urn:common-agent-roles:de-vehicle-registration-renewal:cost:cost-late"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/location/delaware",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -170,18 +209,32 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/organisation/division-of-motor-vehicles-delaware-department-of-transportation",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:organisation:division-of-motor-vehicles-delaware-department-of-transportation",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Motor Vehicles, Delaware Department of Transportation",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/location/delaware"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-90-days",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:contact:cp-dmv",
+      "@type": "ContactPoint",
+      "email": "DMVCustomerService@delaware.gov"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-90-days",
       "@type": "Rule",
       "identifier": "R-90-DAYS",
       "title": {
@@ -194,7 +247,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-inspection",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-inspection",
       "@type": "Rule",
       "identifier": "R-INSPECTION",
       "title": {
@@ -207,7 +260,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-insurance",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-insurance",
       "@type": "Evidence",
       "identifier": "EV-INSURANCE",
       "title": {
@@ -216,7 +269,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-insurance",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-insurance",
       "@type": "Requirement",
       "identifier": "REQ-INSURANCE",
       "title": {
@@ -224,14 +277,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-insurance"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-insurance"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-90-days"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-90-days"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-inspection",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-inspection",
       "@type": "Evidence",
       "identifier": "EV-INSPECTION",
       "title": {
@@ -240,7 +293,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-inspection",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-inspection",
       "@type": "Requirement",
       "identifier": "REQ-INSPECTION",
       "title": {
@@ -248,14 +301,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-inspection"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-inspection"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/rule/r-inspection"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:rule:r-inspection"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-odometer",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-odometer",
       "@type": "Evidence",
       "identifier": "EV-ODOMETER",
       "title": {
@@ -264,7 +317,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/requirement/req-odometer",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:requirement:req-odometer",
       "@type": "Requirement",
       "identifier": "REQ-ODOMETER",
       "title": {
@@ -272,11 +325,11 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/evidence/ev-odometer"
+        "urn:common-agent-roles:de-vehicle-registration-renewal:evidence:ev-odometer"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/output/out-reg",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:output:out-reg",
       "@type": "Output",
       "identifier": "OUT-REG",
       "title": {
@@ -285,98 +338,98 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online through DMV Online Services",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-drive",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-drive",
       "@type": "Channel",
       "identifier": "CH-DRIVE",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "Drive-thru renewal at any DMV facility",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-wilm",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-wilm",
       "@type": "Channel",
       "identifier": "CH-WILM",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Wilmington DMV, 302-434-3200",
+        "@value": "Wilmington DMV, 302-434-3200 (302-434-3200)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-delcity",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-delcity",
       "@type": "Channel",
       "identifier": "CH-DELCITY",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Delaware City DMV, 302-326-5000",
+        "@value": "Delaware City DMV, 302-326-5000 (302-326-5000)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-dover",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-dover",
       "@type": "Channel",
       "identifier": "CH-DOVER",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Dover DMV, 302-744-2500",
+        "@value": "Dover DMV, 302-744-2500 (302-744-2500)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-gtown",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-gtown",
       "@type": "Channel",
       "identifier": "CH-GTOWN",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Georgetown DMV, 302-853-1000",
+        "@value": "Georgetown DMV, 302-853-1000 (302-853-1000)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@id": "http://data.europa.eu/snb/com-channel/c_2f33a877",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Post",
+        "@value": "Postal",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/channel/ch-mail",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:channel:ch-mail",
       "@type": "Channel",
       "identifier": "CH-MAIL",
-      "type": "https://www.dotmind.org/standard/channel-type/mail",
       "description": {
         "@value": "By mail, for vehicles sent a renewal package",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_2f33a877"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -387,7 +440,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/cost/cost-car",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:cost:cost-car",
       "@type": "Cost",
       "identifier": "COST-CAR",
       "description": {
@@ -398,7 +451,7 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vehicle-registration-renewal/cost/cost-late",
+      "@id": "urn:common-agent-roles:de-vehicle-registration-renewal:cost:cost-late",
       "@type": "Cost",
       "identifier": "COST-LATE",
       "description": {

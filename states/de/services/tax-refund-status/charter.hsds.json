@@ -1,0 +1,60 @@
+{
+  "id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+  "organization_id": "95920be7-7da4-5300-8414-05d2c347181b",
+  "name": "Check on a state income tax refund",
+  "description": "Find out how to check on a Delaware personal income tax refund, and how long refunds take.",
+  "status": "active",
+  "url": "https://tax.delaware.gov/rptp/portal/individual/checkrefundstatus/",
+  "eligibility_description": "A filed Delaware return",
+  "application_process": "The Delaware Taxpayer Portal at tax.delaware.gov. Division of Revenue, 302-577-8200 or 800-292-7826.",
+  "fees_description": "No fee.",
+  "wait_time": "P12W",
+  "organization": {
+    "id": "95920be7-7da4-5300-8414-05d2c347181b",
+    "name": "Division of Revenue, Delaware Department of Finance",
+    "description": "Division of Revenue, Delaware Department of Finance"
+  },
+  "phones": [
+    {
+      "id": "211234e4-8798-5a2e-8436-b172c6670352",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "number": "302-577-8200",
+      "description": "Division of Revenue, 302-577-8200 or 800-292-7826"
+    },
+    {
+      "id": "ef9eafd5-902c-5b17-8aa3-32949080b69f",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "number": "800-292-7826",
+      "description": "Division of Revenue, 302-577-8200 or 800-292-7826"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "d32a5247-7ec2-53b8-920c-4e5eb13c43c1",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "name": "Delaware"
+    },
+    {
+      "id": "ddc55109-cee4-5091-bf7b-8c0c32413736",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "3962a4b5-026a-5c39-8575-55d740c1f7eb",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "document": "Your return, with the refund amount, kept by you"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "52d19840-7f09-52ab-86bd-a7e104726f65",
+      "service_id": "30be303f-a0d6-5313-ab2f-2365ee3e3840",
+      "option": "No fee",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+  "organization_id": "ea9b579b-0263-5127-8901-243bc76ee582",
+  "name": "Weekly unemployment claims",
+  "description": "Find out how to file your weekly claim for unemployment benefits, and what to report.",
+  "status": "active",
+  "url": "https://ocs.delawareworks.com/ACCOUNT/LOGIN",
+  "email": "uiclaims@delaware.gov",
+  "eligibility_description": "A weekly claim for each week; All earnings that week reported; Looking for work",
+  "application_process": "Online through the claimant portal. TeleBenefits, 302-761-6576 or 800-794-3032. Wilmington office, 4425 North Market Street. Newark office, 252 Chapman Road, Suite 252. Dover office, 655 South Bay Road, Suite 2H. Georgetown office, 8 Georgetown Plaza, Suite 2. Unemployment insurance office, 302-761-8446 (weekdays 8 to 4).",
+  "fees_description": "No fee.",
+  "organization": {
+    "id": "ea9b579b-0263-5127-8901-243bc76ee582",
+    "name": "Division of Unemployment Insurance, Delaware Department of Labor",
+    "description": "Division of Unemployment Insurance, Delaware Department of Labor"
+  },
+  "phones": [
+    {
+      "id": "7610674f-0fac-5010-9691-e14badee6da2",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "number": "302-761-6576",
+      "description": "TeleBenefits, 302-761-6576 or 800-794-3032"
+    },
+    {
+      "id": "11d1af35-5889-5733-a4d8-bca43c09d6fc",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "number": "800-794-3032",
+      "description": "TeleBenefits, 302-761-6576 or 800-794-3032"
+    },
+    {
+      "id": "271688e4-b11e-5c97-ae92-2101b1f3439f",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "number": "302-761-8446",
+      "description": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "20d0e8c9-2ba6-5d7a-a5d0-cc608b65d731",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "name": "Back-date requests (subject: Back Date Request)",
+      "email": "uiclaims@delaware.gov"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "149307fb-243f-578a-b0ad-5694b1627449",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "name": "Delaware"
+    },
+    {
+      "id": "f7f19dbb-a6c3-523d-9a55-f69311431d6f",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "eced0882-f8c9-5024-88e6-ec0eb4750e1e",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "document": "The weekly pay authorization, online or by TeleBenefits"
+    },
+    {
+      "id": "707bb077-3b5c-5637-8e12-1bdfa831b037",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "document": "What you earned or were paid that week"
+    },
+    {
+      "id": "b9860b6b-b52c-5285-b781-fb6961adfa64",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "document": "A record of your work search"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "9c40aeb9-aa56-5369-879d-096630e0b6e0",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "option": "No fee",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ],
+  "funding": [
+    {
+      "id": "b47075dd-7746-5af1-b240-4e70e3bb0c81",
+      "service_id": "044b4514-0a8a-54ba-9c03-05e1775194fd",
+      "source": "Department of Labor: Unemployment Insurance (Assistance Listing 17.225)"
+    }
+  ]
+}

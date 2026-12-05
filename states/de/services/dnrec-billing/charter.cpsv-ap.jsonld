@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/service/de-dnrec-billing",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:service:de-dnrec-billing",
       "@type": "PublicService",
       "identifier": "de-0100",
       "title": {
@@ -129,33 +164,34 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/organisation/delaware-department-of-natural-resources-and-environmental-control"
+        "urn:common-agent-roles:de-dnrec-billing:organisation:delaware-department-of-natural-resources-and-environmental-control"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware"
+        "urn:common-agent-roles:de-dnrec-billing:location:delaware",
+        "urn:common-agent-roles:de-dnrec-billing:location:geoid-10"
       ],
       "isReferencedBy": "https://dnrecbilling.dnrec.delaware.gov/",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-money"
+        "urn:common-agent-roles:de-dnrec-billing:rule:r-questions",
+        "urn:common-agent-roles:de-dnrec-billing:rule:r-money"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/requirement/req-bill"
+        "urn:common-agent-roles:de-dnrec-billing:requirement:req-bill"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/output/out-receipt"
+        "urn:common-agent-roles:de-dnrec-billing:output:out-receipt"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-phone",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-program"
+        "urn:common-agent-roles:de-dnrec-billing:channel:ch-online",
+        "urn:common-agent-roles:de-dnrec-billing:channel:ch-phone",
+        "urn:common-agent-roles:de-dnrec-billing:channel:ch-program"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/cost/cost-bill"
+        "urn:common-agent-roles:de-dnrec-billing:cost:cost-bill"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -163,18 +199,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/organisation/delaware-department-of-natural-resources-and-environmental-control",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:organisation:delaware-department-of-natural-resources-and-environmental-control",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Delaware Department of Natural Resources and Environmental Control",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware"
+        "urn:common-agent-roles:de-dnrec-billing:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-dnrec-billing:rule:r-questions",
       "@type": "Rule",
       "identifier": "R-QUESTIONS",
       "title": {
@@ -187,7 +232,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-money",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:rule:r-money",
       "@type": "Rule",
       "identifier": "R-MONEY",
       "title": {
@@ -200,7 +245,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/evidence/ev-bill",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:evidence:ev-bill",
       "@type": "Evidence",
       "identifier": "EV-BILL",
       "title": {
@@ -209,7 +254,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/requirement/req-bill",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:requirement:req-bill",
       "@type": "Requirement",
       "identifier": "REQ-BILL",
       "title": {
@@ -217,14 +262,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/evidence/ev-bill"
+        "urn:common-agent-roles:de-dnrec-billing:evidence:ev-bill"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions"
+        "urn:common-agent-roles:de-dnrec-billing:rule:r-questions"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/output/out-receipt",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:output:out-receipt",
       "@type": "Output",
       "identifier": "OUT-RECEIPT",
       "title": {
@@ -233,53 +278,53 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "DNREC's billing portal, with Pay with Go DE",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "DNREC, 302-739-9000",
+        "@value": "DNREC, 302-739-9000 (302-739-9000)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-program",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:channel:ch-program",
       "@type": "Channel",
       "identifier": "CH-PROGRAM",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
         "@value": "The DNREC program named on the bill",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/cost/cost-bill",
+      "@id": "urn:common-agent-roles:de-dnrec-billing:cost:cost-bill",
       "@type": "Cost",
       "identifier": "COST-BILL",
       "description": {

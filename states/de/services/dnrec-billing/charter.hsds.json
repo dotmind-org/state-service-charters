@@ -1,0 +1,51 @@
+{
+  "id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+  "organization_id": "2d9699c8-35a0-57fb-9bf0-9d3381414ea5",
+  "name": "Pay a bill from DNREC",
+  "description": "Find out how to pay a bill from the Department of Natural Resources and Environmental Control, and who to ask about it.",
+  "status": "active",
+  "url": "https://dnrecbilling.dnrec.delaware.gov/",
+  "eligibility_description": "A DNREC bill",
+  "application_process": "DNREC's billing portal, with Pay with Go DE. DNREC, 302-739-9000. The DNREC program named on the bill.",
+  "fees_description": "The amount on the bill.",
+  "organization": {
+    "id": "2d9699c8-35a0-57fb-9bf0-9d3381414ea5",
+    "name": "Delaware Department of Natural Resources and Environmental Control",
+    "description": "Delaware Department of Natural Resources and Environmental Control"
+  },
+  "phones": [
+    {
+      "id": "f75a5b7d-0db5-5b4f-b388-d5efafa59fba",
+      "service_id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+      "number": "302-739-9000",
+      "description": "DNREC, 302-739-9000"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "fa93490f-fbd6-59d1-ac7b-61ca55c62546",
+      "service_id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+      "name": "Delaware"
+    },
+    {
+      "id": "778350a2-e8d8-51e6-92fe-1dad2debeb58",
+      "service_id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "f4145f0d-a480-531a-898b-b0fa2783eb93",
+      "service_id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+      "document": "The bill, with its details"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "1869ba63-3b7c-55c4-ae3a-c34e4f10f282",
+      "service_id": "56e8e370-fee1-5e02-8a20-cef7887682fa",
+      "option": "The amount on the bill"
+    }
+  ]
+}

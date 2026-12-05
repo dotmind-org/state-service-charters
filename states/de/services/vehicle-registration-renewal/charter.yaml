@@ -1,4 +1,4 @@
-# Renew a vehicle registration: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Renew a vehicle registration: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Division of Motor Vehicles. Facts, fees and channels must be checked by the agency, and every message,
@@ -7,7 +7,7 @@
 # Fees: the DMV fee page didn't show amounts when read; the $40 and $20 figures come from the DMV's
 # form MV210A (November 2025) and 21 Del. C. The agency must confirm them.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-vehicle-registration-renewal
 name: Renew a vehicle registration
 interaction: renew
@@ -43,6 +43,13 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  contact_points:
+    - id: CP-DMV
+      name: "DMV customer service"
+      email: DMVCustomerService@delaware.gov
   requirements:
     - id: REQ-INSURANCE
       name: Valid Delaware liability insurance
@@ -81,15 +88,19 @@ service:
     - id: CH-WILM
       type: in_person
       description: Wilmington DMV, 302-434-3200
+      phones: [302-434-3200]
     - id: CH-DELCITY
       type: in_person
       description: Delaware City DMV, 302-326-5000
+      phones: [302-326-5000]
     - id: CH-DOVER
       type: in_person
       description: Dover DMV, 302-744-2500
+      phones: [302-744-2500]
     - id: CH-GTOWN
       type: in_person
       description: Georgetown DMV, 302-853-1000
+      phones: [302-853-1000]
     - id: CH-MAIL
       type: mail
       description: By mail, for vehicles sent a renewal package

@@ -1,0 +1,85 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Fishing and hunting licenses",
+  "description": "Find out which fishing, hunting or trapping license and stamps you need, and how to get them.",
+  "url": "https://dnrec.delaware.gov/fish-wildlife/licenses/",
+  "identifier": [
+    "de-0208"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online through Digital DNREC",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "From a license agent, such as a sporting goods store",
+      "name": "Walk-in centre"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "At the licensing desk, 89 Kings Highway SW, Dover",
+      "name": "Walk-in centre"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The licensing coordinator, 302-739-9918",
+      "name": "Phone"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "Trout stamp, residents 16 to 64: $4.20",
+      "price": 4.2,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Trout stamp, ages 12 to 15: $2.10",
+      "price": 2.1,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Trout stamp, non-residents: $6.20",
+      "price": 6.2,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Delaware waterfowl stamp: $15",
+      "price": 15,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "FIN number: free",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A fishing, hunting or trapping license, or a stamp"
+    }
+  ]
+}

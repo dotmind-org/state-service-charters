@@ -1,0 +1,111 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Renew a boat registration",
+  "description": "Renew a Delaware boat registration, and find out what it costs.",
+  "url": "https://de-dnrec.my.salesforce-sites.com/boatreg/",
+  "identifier": [
+    "de-0271"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online through the DNREC boat registration site",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "At a boat registration agent, such as a marina or marine store",
+      "name": "Walk-in centre"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)",
+      "name": "Walk-in centre",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-739-9916"
+        }
+      ],
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "89 Kings Highway",
+          "addressLocality": "Dover",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "By mail with the boat registration application",
+      "name": "Postal"
+    },
+    {
+      "@type": "ServiceChannel",
+      "name": "DNREC Boat Registration Office",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-739-9916"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "Class A, under 16 feet: $20 a year or $60 for 3 years",
+      "price": 20,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years",
+      "price": 40,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years",
+      "price": 60,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years",
+      "price": 100,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Class 4, 65 feet or more: $120 a year or $360 for 3 years",
+      "price": 120,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A new registration card and decals"
+    }
+  ]
+}

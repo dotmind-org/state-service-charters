@@ -1,11 +1,11 @@
-# Apply for public housing or a housing voucher: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Apply for public housing or a housing voucher: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Delaware State Housing Authority. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't see, submit or change an application.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-housing-waiting-list
 name: Apply for public housing or a housing voucher
 interaction: apply
@@ -42,8 +42,14 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  assistance_listings:
+    - {number: "14.850", program: Public Housing Operating Fund, agency: Department of Housing and Urban Development}
+    - {number: "14.871", program: Section 8 Housing Choice Vouchers, agency: Department of Housing and Urban Development}
   life_events:
-    - Finding a home
+    - RES
   requirements:
     - id: REQ-INCOME
       name: A household income within the limits
@@ -77,12 +83,15 @@ service:
     - id: CH-HELP
       type: phone
       description: Application help line, 855-301-5920 (TTY and translation available)
+      phones: [855-301-5920]
     - id: CH-DSHA
       type: phone
       description: Delaware State Housing Authority, 302-739-4263 or 888-363-8808
+      phones: [302-739-4263, 888-363-8808]
     - id: CH-OFFICE
       type: in_person
       description: Delaware State Housing Authority, 18 The Green, Dover
+      address: {street: "18 The Green", city: Dover, state: DE}
 
 sources:
   - id: guide

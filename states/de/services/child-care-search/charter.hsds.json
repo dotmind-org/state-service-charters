@@ -1,0 +1,91 @@
+{
+  "id": "1097f670-2a42-5973-8da8-02c019247f0e",
+  "organization_id": "1a4b9f5c-7674-5798-a7b5-9e88532225e8",
+  "name": "Find licensed child care",
+  "description": "Find out how to search for licensed child care in Delaware and read a provider's licensing history.",
+  "status": "active",
+  "url": "https://education.delaware.gov/families/birth-age-5/occl/search_for_licensed_child_care/",
+  "eligibility_description": "Where and what kind of care",
+  "application_process": "OCCL's online child care search. Office of Child Care Licensing, New Castle County, 302-892-5800. Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236. Children & Families First, for a list of providers, 1-800-734-2388.",
+  "fees_description": "No fee.",
+  "organization": {
+    "id": "1a4b9f5c-7674-5798-a7b5-9e88532225e8",
+    "name": "Office of Child Care Licensing, Delaware Department of Education",
+    "description": "Office of Child Care Licensing, Delaware Department of Education"
+  },
+  "phones": [
+    {
+      "id": "0edf080f-b489-5769-85e4-81f21672e9ac",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "number": "1-800-292-9582",
+      "description": "Division of Family Services child abuse report line"
+    },
+    {
+      "id": "e0af3db6-aa89-5a53-be44-195a1d151354",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "number": "302-892-5800",
+      "description": "Office of Child Care Licensing, New Castle County, 302-892-5800"
+    },
+    {
+      "id": "4dc2fe12-cf11-5747-a70a-30d3bb8fbbcf",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "number": "302-739-5487",
+      "description": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236"
+    },
+    {
+      "id": "7dd9d1f3-6f70-50b0-b94a-a9dfc05346c1",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "number": "1-800-822-2236",
+      "description": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236"
+    },
+    {
+      "id": "800d33d7-e434-55ff-a242-725a10d580b6",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "number": "1-800-734-2388",
+      "description": "Children & Families First, for a list of providers, 1-800-734-2388"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "f3eedfcf-95bb-5a50-8549-d327ddcae3a7",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "description": "24 hours (Division of Family Services child abuse report line)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "d4bb739e-23f5-5861-8286-ee68e99fd05b",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "name": "Division of Family Services child abuse report line"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "bcd7559f-3bbd-5822-8ba7-1650d1740571",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "name": "Delaware"
+    },
+    {
+      "id": "c9c19854-422b-506d-945f-1355d7d5cf11",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "024646bf-5f49-526b-86ac-8911251aaeac",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "document": "Your town or ZIP code, and the child's age"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "f61bd59e-cbc7-5bac-9e89-4e0da7da67ea",
+      "service_id": "1097f670-2a42-5973-8da8-02c019247f0e",
+      "option": "No fee",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

@@ -8,7 +8,10 @@ Each service is an **AI Service Charter**, the file defined by
 [Common Agent Roles](https://github.com/dotmind-org/common-agent-roles), the draft open standard for AI
 agents in public services. Each charter's description of the service follows the EU's
 [CPSV-AP](https://semiceu.github.io/CPSV-AP/releases/3.2.0), so it can be exported as linked data and
-checked with Europe's published tools.
+checked with Europe's published tools. It also exports as Open Referral HSDS 3.0, the format 211s and
+community resource directories use, and as schema.org GovernmentService for search engines. Codes come
+from published lists (EU vocabularies, SAM.gov Assistance Listings, Census codes, the federal life
+experiences); nothing is invented, and a fact with no source stays empty.
 
 A charter doesn't create a service or change its rules; those come from law and the agency's policy. It
 sets how AI agents may help with the service, and a named owner at the agency signs it off. Nothing here
@@ -23,10 +26,11 @@ is signed yet, so everything in this repo is a **draft charter** (for one state'
 
 | Folder | What it holds |
 | --- | --- |
-| [`profile/`](profile/) | A US state profile of CPSV-AP: what stays the same, and what a state adds (eligibility, state law, languages, where to get help) |
+| [`profile/`](profile/) | A US state profile of CPSV-AP: a crosswalk to HSDS, schema.org and US sources, and what's still missing |
+| [`codelists/`](codelists/) | The published vocabularies the codes come from, each with its source |
 | [`blueprints/`](blueprints/) | State-neutral charters for services every state runs, with `[BRACKETED]` parts for each state to fill in |
 | [`states/de/`](states/de/) | Delaware: an inventory of 391 services across every State agency and the courts, and draft charters for 16 of them |
-| [`tools/`](tools/) | The charter validator and CPSV-AP exporter, copied from Common Agent Roles, and the blueprint generator |
+| [`tools/`](tools/) | The charter validator and the CPSV-AP, HSDS and schema.org exporters, copied from Common Agent Roles, and the blueprint generator |
 
 ## Blueprints
 
@@ -54,6 +58,8 @@ write to hello@dotmind.org.
 pip install -r tools/requirements.txt
 python tools/validate_charter.py blueprints/*/charter.yaml states/*/services/*/charter.yaml
 python tools/export_cpsv_ap.py states/de/services/birth-certificate/charter.yaml
+python tools/export_hsds.py states/de/services/birth-certificate/charter.yaml
+python tools/export_schema_org.py states/de/services/birth-certificate/charter.yaml
 ```
 
 Every change is checked the same way on GitHub.

@@ -1,0 +1,33 @@
+{
+ "title": "Charter channel types and the EU Communication channel type concepts they export as",
+ "note": "CPSV-AP 3.2 recommends the Europass channel type table (EU Publications Office) for Channel dct:type. 'assisted' (help from a navigator, 211 or community organization) has no match there, so it exports with no type.",
+ "source": "http://data.europa.eu/snb/com-channel/25831c2",
+ "retrieved": "2026-12-05",
+ "map": {
+  "online": {
+   "uri": "http://data.europa.eu/snb/com-channel/b37115f83e",
+   "label": "Web"
+  },
+  "app": {
+   "uri": "http://data.europa.eu/snb/com-channel/c_297a6085",
+   "label": "Mobile app"
+  },
+  "phone": {
+   "uri": "http://data.europa.eu/snb/com-channel/c05134f579",
+   "label": "Phone"
+  },
+  "in_person": {
+   "uri": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
+   "label": "Walk-in centre"
+  },
+  "mail": {
+   "uri": "http://data.europa.eu/snb/com-channel/c_2f33a877",
+   "label": "Postal"
+  },
+  "email": {
+   "uri": "http://data.europa.eu/snb/com-channel/1fc1caefa8",
+   "label": "E-Mail"
+  },
+  "assisted": null
+ }
+}

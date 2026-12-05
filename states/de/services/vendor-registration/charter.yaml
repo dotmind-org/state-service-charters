@@ -1,11 +1,11 @@
-# Register to sell to the State: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Register to sell to the State: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by Government Support Services. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't register a business, see a bid or change payment details.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-vendor-registration
 name: Register to sell to the State
 interaction: apply
@@ -39,8 +39,11 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
   business_events:
-    - Selling to government
+    - PAPP
   requirements:
     - id: REQ-BUSINESS
       name: Business details
@@ -69,6 +72,7 @@ service:
     - id: CH-PHONE
       type: phone
       description: Government Support Services, 302-857-4550
+      phones: [302-857-4550]
 
 sources:
   - id: guide

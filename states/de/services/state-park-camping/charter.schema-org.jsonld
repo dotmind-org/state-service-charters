@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Reserve a campsite or cabin in a state park",
+  "description": "Find out how to reserve a campsite, cabin, cottage or yurt in a Delaware state park, and the change and cancellation rules.",
+  "url": "https://destateparks.com/Reservations",
+  "identifier": [
+    "de-0146"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Division of Parks and Recreation, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online at destateparks.com",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The reservations call center, 1-877-987-2757",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "1-877-987-2757"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "First change free, then $10 a change",
+      "price": 10,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Cancelling a campsite more than 30 days ahead: $10",
+      "price": 10,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Cancelling a cabin more than 30 days ahead: $35",
+      "price": 35,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Cancelling within 30 days: one night's fee"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A reservation confirmation"
+    }
+  ]
+}

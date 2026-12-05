@@ -1,0 +1,72 @@
+{
+  "id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+  "organization_id": "5262e3b7-3fc4-58ac-844d-f651497c81fa",
+  "name": "Make a complaint about a child care provider",
+  "description": "Tell the Office of Child Care Licensing if you think a licensed child care provider isn't following the rules.",
+  "status": "active",
+  "url": "https://education.delaware.gov/families/birth-age-5/occl/occl-forms/make_a_complaint_online/",
+  "eligibility_description": "Which provider, and what happened",
+  "application_process": "Online, and can be confidential. New Castle County, 302-892-5800. Kent and Sussex counties, 302-739-5487 or 1-800-822-2236.",
+  "fees_description": "No fee to make a complaint.",
+  "organization": {
+    "id": "5262e3b7-3fc4-58ac-844d-f651497c81fa",
+    "name": "Office of Child Care Licensing, Delaware Department of Education",
+    "description": "Office of Child Care Licensing, Delaware Department of Education"
+  },
+  "phones": [
+    {
+      "id": "dc790343-3bbd-57a1-8145-85cc4900e2d6",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "number": "1-800-292-9582",
+      "description": "Division of Family Services child abuse report line"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "0564d4b5-b988-5918-8c0f-1f5df0a2862e",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "description": "24 hours (Division of Family Services child abuse report line)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "85dcadab-41bb-58f1-a5d3-2c063716c89d",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "name": "Division of Family Services child abuse report line"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "6000c108-75ee-55fd-a3ec-ad52c8996660",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "name": "Delaware"
+    },
+    {
+      "id": "c8d0bfc2-d1bb-5055-b984-4191eccb8fb3",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "b76fb1eb-7868-5669-a6da-795be76d5acd",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "document": "The provider's name and address"
+    },
+    {
+      "id": "99899ecc-2272-5b99-b2d0-2d97dbc55c46",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "document": "What happened, and when"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "e0364474-4aec-5f86-92d7-1fbe293413b2",
+      "service_id": "ac498429-b63b-52f1-b70d-2f1a11d315a7",
+      "option": "No fee to make a complaint",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

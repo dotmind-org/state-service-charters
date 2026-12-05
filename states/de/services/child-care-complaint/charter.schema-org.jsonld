@@ -1,0 +1,71 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Make a complaint about a child care provider",
+  "description": "Tell the Office of Child Care Licensing if you think a licensed child care provider isn't following the rules.",
+  "url": "https://education.delaware.gov/families/birth-age-5/occl/occl-forms/make_a_complaint_online/",
+  "identifier": [
+    "de-0153"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Office of Child Care Licensing, Delaware Department of Education"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online, and can be confidential",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "New Castle County, 302-892-5800",
+      "name": "Phone"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Kent and Sussex counties, 302-739-5487 or 1-800-822-2236",
+      "name": "Phone"
+    },
+    {
+      "@type": "ServiceChannel",
+      "name": "Division of Family Services child abuse report line",
+      "description": "24 hours",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "1-800-292-9582"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee to make a complaint",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A complaint reference number"
+    },
+    {
+      "@type": "Thing",
+      "name": "Written results, once staff have looked into it"
+    }
+  ]
+}

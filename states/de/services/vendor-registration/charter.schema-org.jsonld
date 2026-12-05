@@ -1,0 +1,66 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Register to sell to the State",
+  "description": "Find out how a business registers to hear about State contracts and to be paid by the State.",
+  "url": "https://mymarketplace.delaware.gov/vendors/vendor-registration.shtml",
+  "identifier": [
+    "de-0313"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Government Support Services, Delaware Office of Management and Budget"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "MyMarketplace vendor registration",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The State's eSupplier Portal",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Government Support Services, 302-857-4550",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-857-4550"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee to register",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "Alerts about opportunities"
+    },
+    {
+      "@type": "Thing",
+      "name": "A supplier record, so the State can pay you"
+    }
+  ]
+}

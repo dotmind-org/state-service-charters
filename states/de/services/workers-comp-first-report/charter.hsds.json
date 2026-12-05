@@ -1,0 +1,64 @@
+{
+  "id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+  "organization_id": "f4c1a088-a516-5519-a5f0-99a011455cba",
+  "name": "Report a work injury (workers' compensation)",
+  "description": "Find out how a work injury is reported, by the worker and by the employer.",
+  "status": "active",
+  "url": "https://industrialaffairs.delaware.gov/workers-compensation",
+  "eligibility_description": "The injury reported",
+  "application_process": "Employers file online. Office of Workers' Compensation, Wilmington, 302-761-8200. Office of Workers' Compensation, Dover, 302-422-1392. Office of Workers' Compensation, 4425 North Market Street, Wilmington.",
+  "fees_description": "No fee to report.",
+  "organization": {
+    "id": "f4c1a088-a516-5519-a5f0-99a011455cba",
+    "name": "Office of Workers' Compensation, Division of Industrial Affairs, Delaware Department of Labor",
+    "description": "Office of Workers' Compensation, Division of Industrial Affairs, Delaware Department of Labor"
+  },
+  "phones": [
+    {
+      "id": "192c1871-52ae-5d92-b71f-b02c7fc0ab63",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "number": "302-761-8200",
+      "description": "Office of Workers' Compensation, Wilmington, 302-761-8200"
+    },
+    {
+      "id": "45c5fc7c-32fa-585b-9aec-768a19ed507c",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "number": "302-422-1392",
+      "description": "Office of Workers' Compensation, Dover, 302-422-1392"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "5fd2d052-c1b2-513d-a176-22f97c6bfa17",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "name": "Delaware"
+    },
+    {
+      "id": "ae9ce861-eac4-51ff-bfbf-404c97207e28",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "95539412-6934-5e49-a29c-b22f7b306992",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "document": "What happened, when and where"
+    },
+    {
+      "id": "7f9db94d-9028-59d0-87f7-8dc5de143a48",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "document": "The employer and its insurance carrier"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "0810b9d1-1205-52b0-b992-bfa36482abb5",
+      "service_id": "b343a037-a845-56b2-b019-32c12b4c25c0",
+      "option": "No fee to report",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

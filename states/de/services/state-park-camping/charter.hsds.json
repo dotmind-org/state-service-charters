@@ -1,0 +1,77 @@
+{
+  "id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+  "organization_id": "fffaf686-3d65-570d-8b0c-ba589a46bf36",
+  "name": "Reserve a campsite or cabin in a state park",
+  "description": "Find out how to reserve a campsite, cabin, cottage or yurt in a Delaware state park, and the change and cancellation rules.",
+  "status": "active",
+  "url": "https://destateparks.com/Reservations",
+  "eligibility_description": "A booking with dates and a site",
+  "application_process": "Online at destateparks.com. The reservations call center, 1-877-987-2757.",
+  "fees_description": "First change free, then $10 a change. Cancelling a campsite more than 30 days ahead: $10. Cancelling a cabin more than 30 days ahead: $35. Cancelling within 30 days: one night's fee.",
+  "organization": {
+    "id": "fffaf686-3d65-570d-8b0c-ba589a46bf36",
+    "name": "Division of Parks and Recreation, Delaware Department of Natural Resources and Environmental Control",
+    "description": "Division of Parks and Recreation, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "phones": [
+    {
+      "id": "17e29acf-0737-5d6d-9b83-1fec8663dd08",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "number": "1-877-987-2757",
+      "description": "The reservations call center, 1-877-987-2757"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "e596a76f-5139-56ba-9b98-fe07c6d5dc2d",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "name": "Delaware"
+    },
+    {
+      "id": "587fe249-dfa4-5d58-9682-cd46222a8c12",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "623957d1-011a-5de3-9aef-3f6db7ecc24a",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "document": "Your arrival date and number of nights"
+    },
+    {
+      "id": "97652de9-6797-5d80-afc2-bd2884078952",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "document": "The park and kind of site"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "8841fcc8-9741-54e8-b389-df93a28bee07",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "option": "First change free, then $10 a change",
+      "amount": 10.0,
+      "currency": "USD"
+    },
+    {
+      "id": "fae7084b-5a19-581b-83af-9850ceb55cf4",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "option": "Cancelling a campsite more than 30 days ahead: $10",
+      "amount": 10.0,
+      "currency": "USD"
+    },
+    {
+      "id": "9deea9fd-185c-5b5c-b435-a4d08ca8941b",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "option": "Cancelling a cabin more than 30 days ahead: $35",
+      "amount": 35.0,
+      "currency": "USD"
+    },
+    {
+      "id": "89ad3501-2caf-5b80-9460-ad87cecfa673",
+      "service_id": "1a8319e2-00c2-5f17-b239-f40dee2b251c",
+      "option": "Cancelling within 30 days: one night's fee"
+    }
+  ]
+}

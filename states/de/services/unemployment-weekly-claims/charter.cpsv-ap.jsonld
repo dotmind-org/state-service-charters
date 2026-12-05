@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/service/de-unemployment-weekly-claims",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:service:de-unemployment-weekly-claims",
       "@type": "PublicService",
       "identifier": "de-0301",
       "title": {
@@ -129,43 +164,51 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/organisation/division-of-unemployment-insurance-delaware-department-of-labor"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:organisation:division-of-unemployment-insurance-delaware-department-of-labor"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:location:delaware",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:location:geoid-10"
+      ],
+      "isClassifiedBy": [
+        "https://fpi.omb.gov/program/17.225"
+      ],
+      "contactPoint": [
+        "urn:common-agent-roles:de-unemployment-weekly-claims:contact:cp-backdate"
       ],
       "isReferencedBy": "https://ocs.delawareworks.com/ACCOUNT/LOGIN",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-no-ssn"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-weekly",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-earnings",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-no-ssn"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-weekly",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-earnings",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-search"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-weekly",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-earnings",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-search"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/output/out-payment"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:output:out-payment"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-tele",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-wilm",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-newark",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-dover",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-gtown",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-phone"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-online",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-tele",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-wilm",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-newark",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-dover",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-gtown",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-phone"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/cost/cost-none"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:cost:cost-none"
       ],
       "isGroupedBy": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/event/losing-a-job"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:event:wor",
+        "urn:common-agent-roles:de-unemployment-weekly-claims:event:federal-facing-a-financial-shock"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -173,18 +216,41 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/organisation/division-of-unemployment-insurance-delaware-department-of-labor",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:organisation:division-of-unemployment-insurance-delaware-department-of-labor",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Unemployment Insurance, Delaware Department of Labor",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://fpi.omb.gov/program/17.225",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Unemployment Insurance (Department of Labor)",
+        "@language": "en"
+      },
+      "notation": "17.225"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:contact:cp-backdate",
+      "@type": "ContactPoint",
+      "email": "uiclaims@delaware.gov"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-weekly",
       "@type": "Rule",
       "identifier": "R-WEEKLY",
       "title": {
@@ -197,7 +263,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-earnings",
       "@type": "Rule",
       "identifier": "R-EARNINGS",
       "title": {
@@ -210,7 +276,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-no-ssn",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-no-ssn",
       "@type": "Rule",
       "identifier": "R-NO-SSN",
       "title": {
@@ -223,7 +289,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-weekly",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-weekly",
       "@type": "Evidence",
       "identifier": "EV-WEEKLY",
       "title": {
@@ -232,7 +298,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-weekly",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-weekly",
       "@type": "Requirement",
       "identifier": "REQ-WEEKLY",
       "title": {
@@ -240,14 +306,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-weekly"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-weekly"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-weekly"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-earnings",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-earnings",
       "@type": "Evidence",
       "identifier": "EV-EARNINGS",
       "title": {
@@ -256,7 +322,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-earnings",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-earnings",
       "@type": "Requirement",
       "identifier": "REQ-EARNINGS",
       "title": {
@@ -264,14 +330,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-earnings"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-earnings"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:rule:r-earnings"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-work-search",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-work-search",
       "@type": "Evidence",
       "identifier": "EV-WORK-SEARCH",
       "title": {
@@ -280,7 +346,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-search",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:requirement:req-search",
       "@type": "Requirement",
       "identifier": "REQ-SEARCH",
       "title": {
@@ -288,11 +354,11 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-work-search"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:evidence:ev-work-search"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/output/out-payment",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:output:out-payment",
       "@type": "Output",
       "identifier": "OUT-PAYMENT",
       "title": {
@@ -301,98 +367,98 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online through the claimant portal",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-tele",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-tele",
       "@type": "Channel",
       "identifier": "CH-TELE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "TeleBenefits, 302-761-6576 or 800-794-3032",
+        "@value": "TeleBenefits, 302-761-6576 or 800-794-3032 (302-761-6576; 800-794-3032)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-wilm",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-wilm",
       "@type": "Channel",
       "identifier": "CH-WILM",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Wilmington office, 4425 North Market Street",
+        "@value": "Wilmington office, 4425 North Market Street (4425 North Market Street, Wilmington, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-newark",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-newark",
       "@type": "Channel",
       "identifier": "CH-NEWARK",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Newark office, 252 Chapman Road, Suite 252",
+        "@value": "Newark office, 252 Chapman Road, Suite 252 (252 Chapman Road, Suite 252, Newark, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-dover",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-dover",
       "@type": "Channel",
       "identifier": "CH-DOVER",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Dover office, 655 South Bay Road, Suite 2H",
+        "@value": "Dover office, 655 South Bay Road, Suite 2H (655 South Bay Road, Suite 2H, Dover, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-gtown",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-gtown",
       "@type": "Channel",
       "identifier": "CH-GTOWN",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Georgetown office, 8 Georgetown Plaza, Suite 2",
+        "@value": "Georgetown office, 8 Georgetown Plaza, Suite 2 (8 Georgetown Plaza, Suite 2, Georgetown, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)",
+        "@value": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4) (302-761-8446)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -403,7 +469,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/cost/cost-none",
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:cost:cost-none",
       "@type": "Cost",
       "identifier": "COST-NONE",
       "description": {
@@ -414,18 +480,43 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/event/losing-a-job",
+      "@id": "http://data.europa.eu/ox8/life-event/WOR",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Working",
+        "@language": "en"
+      },
+      "notation": "WOR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:event:wor",
       "@type": [
         "Event",
         "LifeEvent"
       ],
-      "identifier": "losing-a-job",
+      "identifier": "wor",
       "title": {
-        "@value": "Losing a job",
+        "@value": "Working",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/service/de-unemployment-weekly-claims"
+        "urn:common-agent-roles:de-unemployment-weekly-claims:service:de-unemployment-weekly-claims"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/WOR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-unemployment-weekly-claims:event:federal-facing-a-financial-shock",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "https://www.performance.gov/cx/life-experiences/facing-a-financial-shock/",
+      "title": {
+        "@value": "Facing a Financial Shock",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "urn:common-agent-roles:de-unemployment-weekly-claims:service:de-unemployment-weekly-claims"
       ]
     }
   ]

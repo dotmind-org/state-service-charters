@@ -18,7 +18,8 @@ class Dumper(yaml.SafeDumper):
         return super().increase_indent(flow, False)
 
 
-COMMON_FILL = ["[STATE]", "[AGENCY]", "[PHONE]", "[OFFICES]", "[WEBSITE]", "[OWNER]", "[LAW]"]
+COMMON_FILL = ["[STATE]", "[AGENCY]", "[PHONE]", "[OFFICES]", "[WEBSITE]", "[OWNER]", "[LAW]",
+               "service.area_codes: add the state's 2-digit Census code (GEOID), from the Census Bureau"]
 
 BLUEPRINTS = [
     dict(
@@ -26,7 +27,7 @@ BLUEPRINTS = [
         name="Request a birth certificate",
         description="Ask for a certified copy of a birth certificate, for yourself, your child or a close family member.",
         agency="[AGENCY: the state's vital records office]",
-        life_events=["Birth", "Starting a job"],
+        life_events=["BIR", "WOR"], federal_life_experiences=["Having a Child and Early Childhood"],
         guide="""# Requesting a birth certificate in [STATE]: a plain-language summary
 
 BLUEPRINT. A state-neutral starting point written by dotmind. Replace every [BRACKETED] part with the
@@ -65,7 +66,8 @@ you why and what you can do.
         name="File a claim for unemployment insurance",
         description="Find out how to file a first claim for unemployment insurance, and what you'll need.",
         agency="[AGENCY: the state's unemployment insurance division]",
-        life_events=["Losing a job"],
+        life_events=["WOR"], federal_life_experiences=["Facing a Financial Shock"],
+        assistance_listings=[{"number": "17.225", "program": "Unemployment Insurance", "agency": "Department of Labor"}],
         guide="""# Filing a claim for unemployment insurance in [STATE]: a plain-language summary
 
 BLUEPRINT. A state-neutral starting point written by dotmind. Replace every [BRACKETED] part with the
@@ -173,7 +175,7 @@ contact, listed at [WEBSITE]; they decide your request.
         name="Make a complaint about a child care provider",
         description="Tell the state's child care licensing office if you think a licensed provider isn't following the rules.",
         agency="[AGENCY: the state's child care licensing office]",
-        life_events=["Having a baby", "Childcare"],
+        life_events=["BIR"],
         guide="""# Making a complaint about a child care provider in [STATE]: a plain-language summary
 
 BLUEPRINT. A state-neutral starting point written by dotmind. Replace every [BRACKETED] part with the
@@ -209,7 +211,7 @@ def charter(b):
     rules = [{"id": r[0], "text": r[1], **({"requirement": r[2]} if len(r) > 2 else {})} for r in b["rules"]]
     ids = [r["id"] for r in rules]
     doc = {
-        "spec": "common-agent-roles/0.3",
+        "spec": "common-agent-roles/0.6",
         "id": f"blueprint-{b['slug']}", "name": b["name"], "interaction": b["interaction"], "description": b["description"],
         "illustrative": True,
         "signoff": {
@@ -224,6 +226,8 @@ def charter(b):
         "service": {
             "competent_authority": [{"name": b["agency"], "area": "[STATE]"}],
             "area": ["[STATE]"],
+            **({"assistance_listings": b["assistance_listings"]} if b.get("assistance_listings") else {}),
+            **({"federal_life_experiences": b["federal_life_experiences"]} if b.get("federal_life_experiences") else {}),
             **({"life_events": b["life_events"]} if b["life_events"] else {}),
             "requirements": [{"id": r[0], "name": r[1], "evidence": [{"id": e[0], "name": e[1]} for e in r[2]]} for r in b["requirements"]],
             "outputs": [{"id": o[0], "name": o[1]} for o in b["outputs"]],
@@ -279,7 +283,7 @@ def main():
         (d / "sources").mkdir(parents=True, exist_ok=True)
         (d / "sources" / "guide.md").write_text(b["guide"], encoding="utf-8")
         doc = charter(b)
-        head = (f"# {b['name']}: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).\n"
+        head = (f"# {b['name']}: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.6).\n"
                 f"# State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;\n"
                 f"# x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.\n\n")
         parts = [yaml.dump({k: v}, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=10000) for k, v in doc.items()]

@@ -1,8 +1,8 @@
-# Renew a vehicle registration: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# Renew a vehicle registration: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.6).
 # State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
 # x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: blueprint-vehicle-registration-renewal
 name: Renew a vehicle registration
 interaction: renew
@@ -171,6 +171,7 @@ x-blueprint:
     - '[WEBSITE]'
     - '[OWNER]'
     - '[LAW]'
+    - 'service.area_codes: add the state''s 2-digit Census code (GEOID), from the Census Bureau'
     - '[FEE]'
     - '[LATE FEE]'
     - '[RENEWAL WINDOW]'

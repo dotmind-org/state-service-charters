@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/service/de-tax-refund-status",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:service:de-tax-refund-status",
       "@type": "PublicService",
       "identifier": "de-0223",
       "title": {
@@ -129,33 +164,34 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/organisation/division-of-revenue-delaware-department-of-finance"
+        "urn:common-agent-roles:de-tax-refund-status:organisation:division-of-revenue-delaware-department-of-finance"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware"
+        "urn:common-agent-roles:de-tax-refund-status:location:delaware",
+        "urn:common-agent-roles:de-tax-refund-status:location:geoid-10"
       ],
       "processingTime": "P12W",
       "isReferencedBy": "https://tax.delaware.gov/rptp/portal/individual/checkrefundstatus/",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-texts"
+        "urn:common-agent-roles:de-tax-refund-status:rule:r-no-ssn",
+        "urn:common-agent-roles:de-tax-refund-status:rule:r-no-texts"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/requirement/req-filed"
+        "urn:common-agent-roles:de-tax-refund-status:requirement:req-filed"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/output/out-status"
+        "urn:common-agent-roles:de-tax-refund-status:output:out-status"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-portal",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-phone"
+        "urn:common-agent-roles:de-tax-refund-status:channel:ch-portal",
+        "urn:common-agent-roles:de-tax-refund-status:channel:ch-phone"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/cost/cost-none"
+        "urn:common-agent-roles:de-tax-refund-status:cost:cost-none"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -163,18 +199,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/organisation/division-of-revenue-delaware-department-of-finance",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:organisation:division-of-revenue-delaware-department-of-finance",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Division of Revenue, Delaware Department of Finance",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware"
+        "urn:common-agent-roles:de-tax-refund-status:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-tax-refund-status:rule:r-no-ssn",
       "@type": "Rule",
       "identifier": "R-NO-SSN",
       "title": {
@@ -187,7 +232,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-texts",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:rule:r-no-texts",
       "@type": "Rule",
       "identifier": "R-NO-TEXTS",
       "title": {
@@ -200,7 +245,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/evidence/ev-return",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:evidence:ev-return",
       "@type": "Evidence",
       "identifier": "EV-RETURN",
       "title": {
@@ -209,7 +254,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/requirement/req-filed",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:requirement:req-filed",
       "@type": "Requirement",
       "identifier": "REQ-FILED",
       "title": {
@@ -217,14 +262,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/evidence/ev-return"
+        "urn:common-agent-roles:de-tax-refund-status:evidence:ev-return"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn"
+        "urn:common-agent-roles:de-tax-refund-status:rule:r-no-ssn"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/output/out-status",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:output:out-status",
       "@type": "Output",
       "identifier": "OUT-STATUS",
       "title": {
@@ -233,40 +278,40 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-portal",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:channel:ch-portal",
       "@type": "Channel",
       "identifier": "CH-PORTAL",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "The Delaware Taxpayer Portal at tax.delaware.gov",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Division of Revenue, 302-577-8200 or 800-292-7826",
+        "@value": "Division of Revenue, 302-577-8200 or 800-292-7826 (302-577-8200; 800-292-7826)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -277,7 +322,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/cost/cost-none",
+      "@id": "urn:common-agent-roles:de-tax-refund-status:cost:cost-none",
       "@type": "Cost",
       "identifier": "COST-NONE",
       "description": {

@@ -1,0 +1,83 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Report a work injury (workers' compensation)",
+  "description": "Find out how a work injury is reported, by the worker and by the employer.",
+  "url": "https://industrialaffairs.delaware.gov/workers-compensation",
+  "identifier": [
+    "de-0288"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Office of Workers' Compensation, Division of Industrial Affairs, Delaware Department of Labor"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Employers file online",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Office of Workers' Compensation, Wilmington, 302-761-8200",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-761-8200"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Office of Workers' Compensation, Dover, 302-422-1392",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-422-1392"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Office of Workers' Compensation, 4425 North Market Street, Wilmington",
+      "name": "Walk-in centre",
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4425 North Market Street",
+          "addressLocality": "Wilmington",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee to report",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "An Office of Workers' Compensation case file"
+    }
+  ]
+}

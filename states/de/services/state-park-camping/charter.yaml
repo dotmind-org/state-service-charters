@@ -1,11 +1,11 @@
-# Reserve a campsite or cabin in a state park: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Reserve a campsite or cabin in a state park: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by Delaware State Parks. Facts, fees and channels must be checked by the agency, and every message,
 # rule and decision list signed off by its owner, before any use. No systems are connected:
 # the agents can't see availability, book, change or refund a reservation.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-state-park-camping
 name: Reserve a campsite or cabin in a state park
 interaction: book
@@ -40,6 +40,9 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
   requirements:
     - id: REQ-BOOKING
       name: A booking with dates and a site
@@ -73,6 +76,7 @@ service:
     - id: CH-CALL
       type: phone
       description: The reservations call center, 1-877-987-2757
+      phones: [1-877-987-2757]
 
 sources:
   - id: guide

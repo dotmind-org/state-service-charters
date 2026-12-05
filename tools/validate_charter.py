@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate an AI Service Charter (Common Agent Roles, versions 0.1 to 0.3, drafts).
+"""Validate an AI Service Charter (Common Agent Roles, versions 0.1 to 0.6, drafts).
 
     python validate_charter.py charter.yaml [more.yaml ...]
 
@@ -20,8 +20,16 @@ from typing import Any, Dict, List
 import yaml
 from jsonschema import Draft202012Validator
 
-SCHEMAS = Path(__file__).resolve().parent.parent / "schema"   # copied from Common Agent Roles
-VERSIONS = ("0.1", "0.2", "0.3")
+SCHEMAS = Path(__file__).resolve().parent.parent / "schema"
+CODELISTS = Path(__file__).resolve().parent.parent / "codelists"
+
+
+def _codes(name: str) -> set:
+    try:
+        return {c["code"] for c in json.loads((CODELISTS / name).read_text(encoding="utf-8"))["concepts"]}
+    except (OSError, ValueError, KeyError):
+        return set()
+VERSIONS = ("0.1", "0.2", "0.3", "0.4", "0.5", "0.6")
 LATEST = VERSIONS[-1]
 
 
@@ -89,7 +97,7 @@ def meaning(doc: Dict[str, Any]) -> List[str]:
     if svc:
         reqs = svc.get("requirements", [])
         ids = ([r.get("id") for r in reqs] + [e.get("id") for r in reqs for e in r.get("evidence", [])]
-               + [x.get("id") for k in ("outputs", "costs", "channels") for x in svc.get(k, [])])
+               + [x.get("id") for k in ("outputs", "costs", "channels", "contact_points") for x in svc.get(k, [])])
         for dup in sorted({i for i in ids if ids.count(i) > 1}):
             errors.append(f"service: id '{dup}' is used more than once")
         channels = {c.get("id") for c in svc.get("channels", [])}
@@ -99,6 +107,15 @@ def meaning(doc: Dict[str, Any]) -> List[str]:
         for sid in svc.get("legal_sources", []):
             if sid not in source_ids:
                 errors.append(f"service.legal_sources: '{sid}' isn't in sources")
+        for key, listed in (("life_events", _codes("eu-life-events.json")), ("business_events", _codes("eu-business-events.json"))):
+            for v in svc.get(key, []):
+                if isinstance(v, str) and v.isupper() and v.isalpha() and len(v) <= 6 and listed and v not in listed:
+                    errors.append(f"service.{key}: '{v}' looks like a code but isn't in the EU vocabulary "
+                                  f"(codelists/eu-{key.replace('_', '-')}.json)")
+        offered = set(svc.get("languages", []))
+        if offered:
+            for lang in sorted(written - offered):
+                errors.append(f"messages are approved in '{lang}' but service.languages doesn't list it")
     req_ids = {r.get("id") for r in (svc or {}).get("requirements", [])}
     for r in doc.get("rules", []):
         if r.get("requirement") and r["requirement"] not in req_ids:

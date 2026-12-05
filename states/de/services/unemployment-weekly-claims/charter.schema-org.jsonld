@@ -1,0 +1,139 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Weekly unemployment claims",
+  "description": "Find out how to file your weekly claim for unemployment benefits, and what to report.",
+  "url": "https://ocs.delawareworks.com/ACCOUNT/LOGIN",
+  "identifier": [
+    "de-0301",
+    {
+      "@type": "PropertyValue",
+      "propertyID": "Assistance Listing",
+      "value": "17.225",
+      "name": "Unemployment Insurance",
+      "url": "https://fpi.omb.gov/program/17.225"
+    }
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Division of Unemployment Insurance, Delaware Department of Labor"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online through the claimant portal",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "TeleBenefits, 302-761-6576 or 800-794-3032",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-761-6576"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "800-794-3032"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Wilmington office, 4425 North Market Street",
+      "name": "Walk-in centre",
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4425 North Market Street",
+          "addressLocality": "Wilmington",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Newark office, 252 Chapman Road, Suite 252",
+      "name": "Walk-in centre",
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "252 Chapman Road, Suite 252",
+          "addressLocality": "Newark",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Dover office, 655 South Bay Road, Suite 2H",
+      "name": "Walk-in centre",
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "655 South Bay Road, Suite 2H",
+          "addressLocality": "Dover",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Georgetown office, 8 Georgetown Plaza, Suite 2",
+      "name": "Walk-in centre",
+      "serviceLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "8 Georgetown Plaza, Suite 2",
+          "addressLocality": "Georgetown",
+          "addressRegion": "DE",
+          "addressCountry": "US"
+        }
+      }
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-761-8446"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A weekly benefit payment, if staff approve it"
+    }
+  ]
+}

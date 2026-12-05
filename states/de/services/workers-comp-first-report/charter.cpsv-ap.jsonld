@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/service/de-workers-comp-first-report",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:service:de-workers-comp-first-report",
       "@type": "PublicService",
       "identifier": "de-0288",
       "title": {
@@ -129,35 +164,36 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/organisation/office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor"
+        "urn:common-agent-roles:de-workers-comp-first-report:organisation:office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware"
+        "urn:common-agent-roles:de-workers-comp-first-report:location:delaware",
+        "urn:common-agent-roles:de-workers-comp-first-report:location:geoid-10"
       ],
       "isReferencedBy": "https://industrialaffairs.delaware.gov/workers-compensation",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-worker",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-911"
+        "urn:common-agent-roles:de-workers-comp-first-report:rule:r-10-days",
+        "urn:common-agent-roles:de-workers-comp-first-report:rule:r-worker",
+        "urn:common-agent-roles:de-workers-comp-first-report:rule:r-911"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/requirement/req-report"
+        "urn:common-agent-roles:de-workers-comp-first-report:requirement:req-report"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/output/out-case"
+        "urn:common-agent-roles:de-workers-comp-first-report:output:out-case"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-online",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-wilm",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-dover",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-office"
+        "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-online",
+        "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-wilm",
+        "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-dover",
+        "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-office"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/cost/cost-none"
+        "urn:common-agent-roles:de-workers-comp-first-report:cost:cost-none"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -165,18 +201,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/organisation/office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:organisation:office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Office of Workers' Compensation, Division of Industrial Affairs, Delaware Department of Labor",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware"
+        "urn:common-agent-roles:de-workers-comp-first-report:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:rule:r-10-days",
       "@type": "Rule",
       "identifier": "R-10-DAYS",
       "title": {
@@ -189,7 +234,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-worker",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:rule:r-worker",
       "@type": "Rule",
       "identifier": "R-WORKER",
       "title": {
@@ -202,7 +247,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-911",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:rule:r-911",
       "@type": "Rule",
       "identifier": "R-911",
       "title": {
@@ -215,7 +260,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-what",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:evidence:ev-what",
       "@type": "Evidence",
       "identifier": "EV-WHAT",
       "title": {
@@ -224,7 +269,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-employer",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:evidence:ev-employer",
       "@type": "Evidence",
       "identifier": "EV-EMPLOYER",
       "title": {
@@ -233,7 +278,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/requirement/req-report",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:requirement:req-report",
       "@type": "Requirement",
       "identifier": "REQ-REPORT",
       "title": {
@@ -241,15 +286,15 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-what",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-employer"
+        "urn:common-agent-roles:de-workers-comp-first-report:evidence:ev-what",
+        "urn:common-agent-roles:de-workers-comp-first-report:evidence:ev-employer"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days"
+        "urn:common-agent-roles:de-workers-comp-first-report:rule:r-10-days"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/output/out-case",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:output:out-case",
       "@type": "Output",
       "identifier": "OUT-CASE",
       "title": {
@@ -258,68 +303,68 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-online",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-online",
       "@type": "Channel",
       "identifier": "CH-ONLINE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Employers file online",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-wilm",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-wilm",
       "@type": "Channel",
       "identifier": "CH-WILM",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Office of Workers' Compensation, Wilmington, 302-761-8200",
+        "@value": "Office of Workers' Compensation, Wilmington, 302-761-8200 (302-761-8200)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-dover",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-dover",
       "@type": "Channel",
       "identifier": "CH-DOVER",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Office of Workers' Compensation, Dover, 302-422-1392",
+        "@value": "Office of Workers' Compensation, Dover, 302-422-1392 (302-422-1392)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-office",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:channel:ch-office",
       "@type": "Channel",
       "identifier": "CH-OFFICE",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
-        "@value": "Office of Workers' Compensation, 4425 North Market Street, Wilmington",
+        "@value": "Office of Workers' Compensation, 4425 North Market Street, Wilmington (4425 North Market Street, Wilmington, DE)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -330,7 +375,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/cost/cost-none",
+      "@id": "urn:common-agent-roles:de-workers-comp-first-report:cost:cost-none",
       "@type": "Cost",
       "identifier": "COST-NONE",
       "description": {

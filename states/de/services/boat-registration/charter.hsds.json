@@ -1,0 +1,123 @@
+{
+  "id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+  "organization_id": "a1a4d6c3-e9fa-5c38-82ec-71cf3e9c0e02",
+  "name": "Register a boat",
+  "description": "Register a motorboat in Delaware for the first time, and find out what you need to bring.",
+  "status": "active",
+  "url": "https://dnrec.delaware.gov/fish-wildlife/boating/registration",
+  "email": "DNRECBoatReg@delaware.gov",
+  "eligibility_description": "Proof you own the boat; The Hull Identification Number; Your identity",
+  "application_process": "Online through the DNREC boat registration site. At a boat registration agent, such as a marina or marine store. DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916). By mail with the boat registration application.",
+  "fees_description": "Class A, under 16 feet: $20 a year or $60 for 3 years. Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years. Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years. Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years. Class 4, 65 feet or more: $120 a year or $360 for 3 years. Tidal Access Boat Ramp Certificate: $35.",
+  "organization": {
+    "id": "a1a4d6c3-e9fa-5c38-82ec-71cf3e9c0e02",
+    "name": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
+    "description": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "phones": [
+    {
+      "id": "accb8433-855b-5f9f-a698-d1f5f5efecb2",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "number": "302-739-9916",
+      "description": "DNREC Boat Registration Office"
+    },
+    {
+      "id": "4a31cce8-986d-5cfa-b6dd-5ec469abe775",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "number": "302-739-9916",
+      "description": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "2c5cf5c5-50d8-5bf1-b35a-d3be1d5bc81d",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "name": "DNREC Boat Registration Office",
+      "email": "DNRECBoatReg@delaware.gov"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "6b7cf398-51b9-5a4d-888a-e70cef1634fa",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "name": "Delaware"
+    },
+    {
+      "id": "4c44294e-5846-5bb3-8cc5-bf5b9c8a13d0",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "656f5168-8b7c-5711-a7be-f2ccf0e61026",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "document": "The manufacturer's certificate of origin, for a new boat"
+    },
+    {
+      "id": "c9ade4b1-9e8c-5504-98fa-1a6b5a4f4600",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "document": "The original title from another state"
+    },
+    {
+      "id": "af21a9a0-63d2-5122-8d59-b2fc4eef22c3",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "document": "The previous registration and a notarized bill of sale"
+    },
+    {
+      "id": "8125a629-a02c-5c71-9eb1-7a7dc3842a53",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "document": "A photo or pencil rubbing of the Hull Identification Number"
+    },
+    {
+      "id": "768152ab-18c2-5333-8299-3463dab821e1",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "document": "A driver's license or passport"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "34543e39-f59e-56cb-b726-a25ff54278a8",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Class A, under 16 feet: $20 a year or $60 for 3 years",
+      "amount": 20.0,
+      "currency": "USD"
+    },
+    {
+      "id": "1fa20a6f-e954-5d41-b61f-5863c2709dd0",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years",
+      "amount": 40.0,
+      "currency": "USD"
+    },
+    {
+      "id": "31f76212-ceef-5fa5-a394-42c803bcfe88",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years",
+      "amount": 60.0,
+      "currency": "USD"
+    },
+    {
+      "id": "08963ce7-3b68-5b04-821e-9c94627e2beb",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years",
+      "amount": 100.0,
+      "currency": "USD"
+    },
+    {
+      "id": "31f47b6e-d411-5335-a997-feda0fbf2835",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Class 4, 65 feet or more: $120 a year or $360 for 3 years",
+      "amount": 120.0,
+      "currency": "USD"
+    },
+    {
+      "id": "3f69d37f-dec8-5b6d-a0d3-48671f7d29fc",
+      "service_id": "018cacda-f332-52d7-bde9-ce25df6ffc5a",
+      "option": "Tidal Access Boat Ramp Certificate: $35",
+      "amount": 35.0,
+      "currency": "USD"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Child care complaint: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Child care complaint: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Office of Child Care Licensing. Facts and channels must be checked by the agency, and every
@@ -6,7 +6,7 @@
 # Safety first: anyone describing danger or abuse is told to call 911 or the 24-hour child abuse
 # report line, and a person is alerted.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 
 id: de-child-care-complaint
 name: Make a complaint about a child care provider
@@ -42,7 +42,15 @@ service:
   competent_authority:
     - {name: "Office of Child Care Licensing, Delaware Department of Education", area: Delaware}
   area: [Delaware]
-  life_events: [Having a baby, Childcare]
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  contact_points:
+    - id: CP-ABUSE
+      name: "Division of Family Services child abuse report line"
+      phones: [1-800-292-9582]
+      hours: 24 hours
+  life_events: [BIR, BIR]
   requirements:
     - id: REQ-PROVIDER
       name: Which provider, and what happened

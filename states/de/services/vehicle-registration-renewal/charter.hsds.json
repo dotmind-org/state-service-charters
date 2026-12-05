@@ -1,0 +1,97 @@
+{
+  "id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+  "organization_id": "c0d1f896-2828-594b-a02d-b21e03e3cef6",
+  "name": "Renew a vehicle registration",
+  "description": "Find out how to renew a vehicle registration with the DMV, whether you need an inspection, and what to bring.",
+  "status": "active",
+  "url": "https://dmv.de.gov/VehicleServices/registration/index.shtml",
+  "email": "DMVCustomerService@delaware.gov",
+  "eligibility_description": "Valid Delaware liability insurance; A passing inspection, unless the vehicle is new enough; The odometer reading",
+  "application_process": "Online through DMV Online Services. Drive-thru renewal at any DMV facility. Wilmington DMV, 302-434-3200. Delaware City DMV, 302-326-5000. Dover DMV, 302-744-2500. Georgetown DMV, 302-853-1000. By mail, for vehicles sent a renewal package.",
+  "fees_description": "Car registration: $40 a year. Late renewal fee: $20.",
+  "organization": {
+    "id": "c0d1f896-2828-594b-a02d-b21e03e3cef6",
+    "name": "Division of Motor Vehicles, Delaware Department of Transportation",
+    "description": "Division of Motor Vehicles, Delaware Department of Transportation"
+  },
+  "phones": [
+    {
+      "id": "330fb58c-7377-5130-9532-9a5114386c85",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "number": "302-434-3200",
+      "description": "Wilmington DMV, 302-434-3200"
+    },
+    {
+      "id": "de16d7a4-9234-5a98-8655-2b611f66e9ad",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "number": "302-326-5000",
+      "description": "Delaware City DMV, 302-326-5000"
+    },
+    {
+      "id": "54bcd332-c53e-5122-b567-090975867a38",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "number": "302-744-2500",
+      "description": "Dover DMV, 302-744-2500"
+    },
+    {
+      "id": "0145e621-2dcb-577d-b31d-d396c4159d74",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "number": "302-853-1000",
+      "description": "Georgetown DMV, 302-853-1000"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "44502f47-1b5b-5452-95da-d744dcb4bd8d",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "name": "DMV customer service",
+      "email": "DMVCustomerService@delaware.gov"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "4870b1b3-30f5-58f0-b980-a36bd3515108",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "name": "Delaware"
+    },
+    {
+      "id": "c2e6d997-5b24-579e-b3fd-902e7158458b",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "f4079325-8dfa-54e3-96b5-c644ddb401e5",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "document": "Your Delaware insurance card"
+    },
+    {
+      "id": "8b5b8524-a97d-5d93-ad51-ea13d61429cc",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "document": "A passing inspection at a DMV facility"
+    },
+    {
+      "id": "8578710e-dce1-55a0-9e3d-ec868fedd956",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "document": "The vehicle's odometer reading"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "56ee007a-fc5b-52d5-a684-4b5d123c4598",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "option": "Car registration: $40 a year",
+      "amount": 40.0,
+      "currency": "USD"
+    },
+    {
+      "id": "83859731-eda5-549c-9f86-d03becc9e051",
+      "service_id": "a7714073-c263-5254-b2b8-aec593ca8ccc",
+      "option": "Late renewal fee: $20",
+      "amount": 20.0,
+      "currency": "USD"
+    }
+  ]
+}

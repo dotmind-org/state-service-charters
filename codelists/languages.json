@@ -1,0 +1,48 @@
+{
+ "title": "BCP 47 language tags and the EU Language authority table entries they export as (CPSV-AP 3.2 recommends that table for dct:language)",
+ "note": "Each entry was checked against the table's own English label and ISO 639-1 notation. To add a language, look it up in the same table.",
+ "source": "http://publications.europa.eu/resource/authority/language",
+ "retrieved": "2026-12-05",
+ "map": {
+  "en": {
+   "uri": "http://publications.europa.eu/resource/authority/language/ENG",
+   "label": "English"
+  },
+  "es": {
+   "uri": "http://publications.europa.eu/resource/authority/language/SPA",
+   "label": "Spanish"
+  },
+  "zh": {
+   "uri": "http://publications.europa.eu/resource/authority/language/ZHO",
+   "label": "Chinese"
+  },
+  "ht": {
+   "uri": "http://publications.europa.eu/resource/authority/language/HAT",
+   "label": "Haitian"
+  },
+  "vi": {
+   "uri": "http://publications.europa.eu/resource/authority/language/VIE",
+   "label": "Vietnamese"
+  },
+  "ko": {
+   "uri": "http://publications.europa.eu/resource/authority/language/KOR",
+   "label": "Korean"
+  },
+  "fr": {
+   "uri": "http://publications.europa.eu/resource/authority/language/FRA",
+   "label": "French"
+  },
+  "ar": {
+   "uri": "http://publications.europa.eu/resource/authority/language/ARA",
+   "label": "Arabic"
+  },
+  "pt": {
+   "uri": "http://publications.europa.eu/resource/authority/language/POR",
+   "label": "Portuguese"
+  },
+  "ru": {
+   "uri": "http://publications.europa.eu/resource/authority/language/RUS",
+   "label": "Russian"
+  }
+ }
+}

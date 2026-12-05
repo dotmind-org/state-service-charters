@@ -1,0 +1,66 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Request a Delaware birth certificate",
+  "description": "Ask for a certified copy of a Delaware birth certificate, for yourself, your child or a close family member.",
+  "url": "https://go.delaware.gov/apps/s/department-of-health-and-social-services/vital-statistics/birth-certificate",
+  "identifier": [
+    "de-0088"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "Online through Go DE (needs a myDelaware account)",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "By mail to the Office of Vital Statistics",
+      "name": "Postal"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "In person in Dover, 417 Federal Street (302-744-4549)",
+      "name": "Walk-in centre"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "In person in Newark, 258 Chapman Road (302-283-7130)",
+      "name": "Walk-in centre"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "In person in Georgetown, 546 South Bedford Street (302-856-5495)",
+      "name": "Walk-in centre"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "$25 for each certified copy",
+      "price": 25,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A certified copy of the birth certificate"
+    }
+  ]
+}

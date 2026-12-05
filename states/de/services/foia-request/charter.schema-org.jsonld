@@ -1,0 +1,65 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Ask for public records (FOIA)",
+  "description": "Find out how to ask a State agency for public records under the Freedom of Information Act.",
+  "url": "https://delaware.gov/freedom-of-information-act/",
+  "identifier": [
+    "de-0213"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "State of Delaware agencies, under 29 Del. C. ch. 100"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "The State's online FOIA request form",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The PDF form, emailed to the agency's FOIA coordinator",
+      "name": "E-Mail"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The PDF form, mailed to the agency",
+      "name": "Postal"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The agency's FOIA coordinator, listed on the State's FOIA page",
+      "name": "Phone"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "First 20 pages free; then 10 cents a page (20 cents double-sided)",
+      "price": 0.1,
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "description": "Administrative fees for requests over 1 hour of staff time"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "Records, a refusal with reasons, or a time estimate, within 15 business days"
+    }
+  ]
+}

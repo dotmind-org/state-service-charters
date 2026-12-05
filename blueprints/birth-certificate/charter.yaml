@@ -1,8 +1,8 @@
-# Request a birth certificate: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# Request a birth certificate: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.6).
 # State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
 # x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: blueprint-birth-certificate
 name: Request a birth certificate
 interaction: request
@@ -32,9 +32,11 @@ service:
       area: '[STATE]'
   area:
     - '[STATE]'
+  federal_life_experiences:
+    - Having a Child and Early Childhood
   life_events:
-    - Birth
-    - Starting a job
+    - BIR
+    - WOR
   requirements:
     - id: REQ-ID
       name: Photo identification
@@ -175,6 +177,7 @@ x-blueprint:
     - '[WEBSITE]'
     - '[OWNER]'
     - '[LAW]'
+    - 'service.area_codes: add the state''s 2-digit Census code (GEOID), from the Census Bureau'
     - '[FEE]'
     - '[the state archives]: where older records are kept, and from what year'
   note: Replace every [BRACKETED] part with the state's own facts, set illustrative to false only once the agency has signed off.

@@ -18,7 +18,16 @@ Mapping (charter -> CPSV-AP):
   service.life_events, business_events -> m8g:isGroupedBy (m8g:LifeEvent, m8g:BusinessEvent)
   service.related_services, requires   -> m8g:relatedService, dct:requires
   service.described_at          -> dct:isReferencedBy
-Needs PyYAML.
+  service.languages             -> dct:language (EU Language authority table, codelists/languages.json)
+  service.keywords              -> dcat:keyword
+  service.area_codes            -> dct:spatial (dct:Location with the Census GEOID as dct:identifier)
+  service.assistance_listings   -> m8g:isClassifiedBy (skos:Concept: the program on the Federal Program Inventory)
+  service.contact_points        -> m8g:contactPoint (m8g:ContactPoint, with its contact page and opening hours)
+  life_events, business_events  -> typed with the EU Life and Business Events vocabularies when given as codes
+  federal_life_experiences      -> m8g:isGroupedBy (m8g:LifeEvent, titled with the federal life experience)
+  channel type                  -> dct:type (EU Communication channel type, codelists/channel-types.json)
+  evidence url, languages       -> foaf:page, dct:language
+Code lists come from ../codelists. Needs PyYAML.
 """
 from __future__ import annotations
 
@@ -35,9 +44,33 @@ M8G, CPSV, DCT = "http://data.europa.eu/m8g/", "http://purl.org/vocab/cpsv#", "h
 SKOS, ELI, LOCN = "http://www.w3.org/2004/02/skos/core#", "http://data.europa.eu/eli/ontology#", "http://www.w3.org/ns/locn#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 CURRENCY = "http://publications.europa.eu/resource/authority/currency/"
+FOAF, DCAT, TIME = "http://xmlns.com/foaf/0.1/", "http://www.w3.org/ns/dcat#", "http://www.w3.org/2006/time#"
+CODELISTS = Path(__file__).resolve().parent.parent / "codelists"
+
+
+def _codelist(name: str) -> Dict[str, Any]:
+    return json.loads((CODELISTS / name).read_text(encoding="utf-8"))
+
+
+CHANNEL_TYPES = _codelist("channel-types.json")["map"]
+LANGUAGES = _codelist("languages.json")["map"]
+EU_EVENTS = {kind: {c["code"]: c for c in _codelist(f"eu-{kind}.json")["concepts"]}
+             for kind in ("life-events", "business-events")}
+FEDERAL_LX = {c["label"]: c for c in _codelist("us-federal-life-experiences.json")["concepts"]}
 
 CONTEXT = {
     "m8g": M8G, "cpsv": CPSV, "dct": DCT, "skos": SKOS, "eli": ELI, "locn": LOCN, "xsd": XSD,
+    "foaf": FOAF, "dcat": DCAT, "time": TIME,
+    "ContactPoint": "m8g:ContactPoint", "Document": "foaf:Document", "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {"@id": "dct:language", "@type": "@id"},
+    "keyword": "dcat:keyword", "notation": "skos:notation",
+    "isClassifiedBy": {"@id": "m8g:isClassifiedBy", "@type": "@id"},
+    "contactPoint": {"@id": "m8g:contactPoint", "@type": "@id"},
+    "contactPage": {"@id": "m8g:contactPage", "@type": "@id"},
+    "openingHours": {"@id": "m8g:openingHours", "@type": "@id"},
+    "telephone": "m8g:telephone", "email": "m8g:email",
+    "page": {"@id": "foaf:page", "@type": "@id"},
     "PublicService": "cpsv:PublicService", "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement", "Evidence": "m8g:Evidence", "Output": "m8g:Output", "Cost": "m8g:Cost",
     "Channel": "m8g:Channel", "Rule": "cpsv:Rule", "LegalResource": "eli:LegalResource",
@@ -69,8 +102,6 @@ CONTEXT = {
     "relation": {"@id": "dct:relation", "@type": "@id"},
 }
 
-CHANNEL_LABEL = {"online": "Website", "app": "Mobile app", "phone": "Telephone", "in_person": "In person",
-                 "mail": "Post", "email": "E-mail", "assisted": "Assisted service"}
 
 
 def _slug(text: str) -> str:
@@ -100,6 +131,28 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
             graph.append({"@id": locations[name], "@type": "Location", "geographicName": _lang(name)})
         return locations[name]
 
+    concepts: Dict[str, str] = {}
+
+    def concept(uri: str, label: str, notation: str | None = None) -> str:
+        if uri not in concepts:
+            concepts[uri] = uri
+            node = {"@id": uri, "@type": "Concept", "prefLabel": _lang(label)}
+            if notation:
+                node["notation"] = notation
+            graph.append(node)
+        return uri
+
+    def languages(tags) -> List[str]:
+        out = []
+        for t in tags:
+            m = LANGUAGES.get(t.split("-")[0].lower())
+            if m:
+                if m["uri"] not in concepts:
+                    concepts[m["uri"]] = m["uri"]
+                    graph.append({"@id": m["uri"], "@type": "LinguisticSystem"})
+                out.append(m["uri"])
+        return out
+
     service_iri = iri("service", sid)
     ps: Dict[str, Any] = {"@id": service_iri, "@type": "PublicService",
                           "identifier": svc.get("identifier") or sid,
@@ -112,8 +165,39 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
                       "spatial": [location(a["area"])], **({"identifier": a["identifier"]} if a.get("identifier") else {})})
         authorities.append(a_iri)
     ps["hasCompetentAuthority"] = authorities
-    if svc.get("area"):
-        ps["spatial"] = [location(x) for x in svc["area"]]
+    spatial = [location(x) for x in svc.get("area", [])]
+    for a in svc.get("area_codes", []):
+        a_iri = iri("location", "geoid-" + a["code"])
+        graph.append({"@id": a_iri, "@type": "Location", "identifier": a["code"], "geographicName": _lang(a["name"])})
+        spatial.append(a_iri)
+    if spatial:
+        ps["spatial"] = spatial
+    if svc.get("languages"):
+        ps["language"] = languages(svc["languages"])
+    if svc.get("keywords"):
+        ps["keyword"] = [_lang(k) for k in svc["keywords"]]
+    if svc.get("assistance_listings"):
+        ps["isClassifiedBy"] = [concept(f"https://fpi.omb.gov/program/{x['number']}", f"{x['program']} ({x['agency']})",
+                                        x["number"]) for x in svc["assistance_listings"]]
+    cps = []
+    for c in svc.get("contact_points", []):
+        c_iri = iri("contact", c["id"])
+        node = {"@id": c_iri, "@type": "ContactPoint"}
+        if c.get("url"):
+            graph.append({"@id": c["url"], "@type": "Document"})
+            node["contactPage"] = c["url"]
+        if c.get("hours"):
+            h_iri = iri("hours", c["id"])
+            graph.append({"@id": h_iri, "@type": "TemporalEntity", "description": _lang(c["hours"])})
+            node["openingHours"] = h_iri
+        if c.get("phones"):
+            node["telephone"] = c["phones"]
+        if c.get("email"):
+            node["email"] = c["email"]
+        graph.append(node)
+        cps.append(c_iri)
+    if cps:
+        ps["contactPoint"] = cps
     if svc.get("processing_time"):
         ps["processingTime"] = svc["processing_time"]
     if svc.get("described_at"):
@@ -150,6 +234,11 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
             node = {"@id": e_iri, "@type": "Evidence", "identifier": ev["id"], "title": _lang(ev["name"])}
             if ev.get("description"):
                 node["description"] = _lang(ev["description"])
+            if ev.get("url"):
+                graph.append({"@id": ev["url"], "@type": "Document"})
+                node["page"] = ev["url"]
+            if ev.get("languages"):
+                node["language"] = languages(ev["languages"])
             graph.append(node)
             evidence.append(e_iri)
         node = {"@id": q_iri, "@type": "Requirement", "identifier": q["id"], "title": _lang(q["name"])}
@@ -175,16 +264,18 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
         ps["produces"] = outs
 
     channel_iris = {}
-    concepts: Dict[str, str] = {}
     for c in svc.get("channels", []):
         channel_iris[c["id"]] = iri("channel", c["id"])
-        t = c["type"]
-        if t not in concepts:
-            concepts[t] = f"https://www.dotmind.org/standard/channel-type/{t}"
-            graph.append({"@id": concepts[t], "@type": "Concept", "prefLabel": _lang(CHANNEL_LABEL[t])})
-        desc = c["description"] + (f" Opening hours: {c['opening_hours']}." if c.get("opening_hours") else "")
-        node = {"@id": channel_iris[c["id"]], "@type": "Channel", "identifier": c["id"], "type": concepts[t],
-                "description": _lang(desc)}
+        where = [x for x in [c.get("url")] + c.get("phones", []) + [c.get("email")] if x]
+        if c.get("address"):
+            a = c["address"]
+            where.append(f"{a['street']}, {a['city']}, {a['state']}" + (f" {a['postal_code']}" if a.get("postal_code") else ""))
+        desc = (c["description"] + (f" ({'; '.join(where)})" if where else "")
+                + (f" Opening hours: {c['opening_hours']}." if c.get("opening_hours") else ""))
+        node = {"@id": channel_iris[c["id"]], "@type": "Channel", "identifier": c["id"], "description": _lang(desc)}
+        t = CHANNEL_TYPES.get(c["type"])
+        if t:   # 'assisted' has no match in the EU table, so it carries no type
+            node["type"] = concept(t["uri"], t["label"])
         if c.get("processing_time"):
             node["processingTime"] = c["processing_time"]
         graph.append(node)
@@ -198,11 +289,7 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
         if c.get("value") is not None:
             node["hasValue"] = float(c["value"])
         if c.get("currency"):
-            cur = CURRENCY + c["currency"]
-            node["currency"] = cur
-            if cur not in concepts:
-                concepts[cur] = cur
-                graph.append({"@id": cur, "@type": "Concept", "prefLabel": _lang(c["currency"])})
+            node["currency"] = concept(CURRENCY + c["currency"], c["currency"])
         if c.get("channel"):
             node["ifAccessedThrough"] = channel_iris[c["channel"]]
         graph.append(node)
@@ -212,11 +299,21 @@ def export(doc: Dict[str, Any], base: str | None = None) -> Dict[str, Any]:
 
     events = []
     for kind, cls in (("life_events", "LifeEvent"), ("business_events", "BusinessEvent")):
+        listed = EU_EVENTS[kind.replace("_", "-")]
         for name in svc.get(kind, []):
+            eu = listed.get(name)
             e_iri = iri("event", name)
-            graph.append({"@id": e_iri, "@type": ["Event", cls], "identifier": _slug(name), "title": _lang(name),
-                          "hasRelatedService": [service_iri]})
+            node = {"@id": e_iri, "@type": ["Event", cls], "identifier": _slug(name),
+                    "title": _lang(eu["label"] if eu else name), "hasRelatedService": [service_iri]}
+            if eu:
+                node["type"] = concept(eu["uri"], eu["label"], eu["code"])
+            graph.append(node)
             events.append(e_iri)
+    for name in svc.get("federal_life_experiences", []):
+        e_iri = iri("event", "federal-" + name)
+        graph.append({"@id": e_iri, "@type": ["Event", "LifeEvent"], "identifier": FEDERAL_LX[name]["url"],
+                      "title": _lang(name), "hasRelatedService": [service_iri]})
+        events.append(e_iri)
     if events:
         ps["isGroupedBy"] = events
     for key, prop in (("related_services", "relatedService"), ("requires", "requires")):

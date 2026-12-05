@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate",
+      "@id": "urn:common-agent-roles:de-birth-certificate:service:de-birth-certificate",
       "@type": "PublicService",
       "identifier": "de-0088",
       "title": {
@@ -129,42 +164,44 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/organisation/office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services"
+        "urn:common-agent-roles:de-birth-certificate:organisation:office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware"
+        "urn:common-agent-roles:de-birth-certificate:location:delaware",
+        "urn:common-agent-roles:de-birth-certificate:location:geoid-10"
       ],
       "isReferencedBy": "https://go.delaware.gov/apps/s/department-of-health-and-social-services/vital-statistics/birth-certificate",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-1942"
+        "urn:common-agent-roles:de-birth-certificate:rule:r-id",
+        "urn:common-agent-roles:de-birth-certificate:rule:r-entitled",
+        "urn:common-agent-roles:de-birth-certificate:rule:r-1942"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-id",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-entitled"
+        "urn:common-agent-roles:de-birth-certificate:requirement:req-id",
+        "urn:common-agent-roles:de-birth-certificate:requirement:req-entitled"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/output/out-copy"
+        "urn:common-agent-roles:de-birth-certificate:output:out-copy"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-gode",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-mail",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-dover",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-newark",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-georgetown"
+        "urn:common-agent-roles:de-birth-certificate:channel:ch-gode",
+        "urn:common-agent-roles:de-birth-certificate:channel:ch-mail",
+        "urn:common-agent-roles:de-birth-certificate:channel:ch-dover",
+        "urn:common-agent-roles:de-birth-certificate:channel:ch-newark",
+        "urn:common-agent-roles:de-birth-certificate:channel:ch-georgetown"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/cost/cost-copy"
+        "urn:common-agent-roles:de-birth-certificate:cost:cost-copy"
       ],
       "isGroupedBy": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/birth",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/moving",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/starting-a-job"
+        "urn:common-agent-roles:de-birth-certificate:event:bir",
+        "urn:common-agent-roles:de-birth-certificate:event:mov",
+        "urn:common-agent-roles:de-birth-certificate:event:wor",
+        "urn:common-agent-roles:de-birth-certificate:event:federal-having-a-child-and-early-childhood"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware",
+      "@id": "urn:common-agent-roles:de-birth-certificate:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -172,18 +209,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/organisation/office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services",
+      "@id": "urn:common-agent-roles:de-birth-certificate:organisation:office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware"
+        "urn:common-agent-roles:de-birth-certificate:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id",
+      "@id": "urn:common-agent-roles:de-birth-certificate:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-birth-certificate:rule:r-id",
       "@type": "Rule",
       "identifier": "R-ID",
       "title": {
@@ -196,7 +242,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled",
+      "@id": "urn:common-agent-roles:de-birth-certificate:rule:r-entitled",
       "@type": "Rule",
       "identifier": "R-ENTITLED",
       "title": {
@@ -209,7 +255,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-1942",
+      "@id": "urn:common-agent-roles:de-birth-certificate:rule:r-1942",
       "@type": "Rule",
       "identifier": "R-1942",
       "title": {
@@ -222,7 +268,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-id",
+      "@id": "urn:common-agent-roles:de-birth-certificate:evidence:ev-id",
       "@type": "Evidence",
       "identifier": "EV-ID",
       "title": {
@@ -235,7 +281,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-id",
+      "@id": "urn:common-agent-roles:de-birth-certificate:requirement:req-id",
       "@type": "Requirement",
       "identifier": "REQ-ID",
       "title": {
@@ -243,14 +289,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-id"
+        "urn:common-agent-roles:de-birth-certificate:evidence:ev-id"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id"
+        "urn:common-agent-roles:de-birth-certificate:rule:r-id"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-self",
+      "@id": "urn:common-agent-roles:de-birth-certificate:evidence:ev-self",
       "@type": "Evidence",
       "identifier": "EV-SELF",
       "title": {
@@ -259,7 +305,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-relation",
+      "@id": "urn:common-agent-roles:de-birth-certificate:evidence:ev-relation",
       "@type": "Evidence",
       "identifier": "EV-RELATION",
       "title": {
@@ -268,7 +314,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-auth",
+      "@id": "urn:common-agent-roles:de-birth-certificate:evidence:ev-auth",
       "@type": "Evidence",
       "identifier": "EV-AUTH",
       "title": {
@@ -277,7 +323,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-entitled",
+      "@id": "urn:common-agent-roles:de-birth-certificate:requirement:req-entitled",
       "@type": "Requirement",
       "identifier": "REQ-ENTITLED",
       "title": {
@@ -285,16 +331,16 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-self",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-relation",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-auth"
+        "urn:common-agent-roles:de-birth-certificate:evidence:ev-self",
+        "urn:common-agent-roles:de-birth-certificate:evidence:ev-relation",
+        "urn:common-agent-roles:de-birth-certificate:evidence:ev-auth"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled"
+        "urn:common-agent-roles:de-birth-certificate:rule:r-entitled"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/output/out-copy",
+      "@id": "urn:common-agent-roles:de-birth-certificate:output:out-copy",
       "@type": "Output",
       "identifier": "OUT-COPY",
       "title": {
@@ -303,78 +349,78 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-gode",
+      "@id": "urn:common-agent-roles:de-birth-certificate:channel:ch-gode",
       "@type": "Channel",
       "identifier": "CH-GODE",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "Online through Go DE (needs a myDelaware account)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@id": "http://data.europa.eu/snb/com-channel/c_2f33a877",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Post",
+        "@value": "Postal",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-mail",
+      "@id": "urn:common-agent-roles:de-birth-certificate:channel:ch-mail",
       "@type": "Channel",
       "identifier": "CH-MAIL",
-      "type": "https://www.dotmind.org/standard/channel-type/mail",
       "description": {
         "@value": "By mail to the Office of Vital Statistics",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_2f33a877"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@id": "http://data.europa.eu/snb/com-channel/c_ba4b29ee",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "In person",
+        "@value": "Walk-in centre",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-dover",
+      "@id": "urn:common-agent-roles:de-birth-certificate:channel:ch-dover",
       "@type": "Channel",
       "identifier": "CH-DOVER",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "In person in Dover, 417 Federal Street (302-744-4549)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-newark",
+      "@id": "urn:common-agent-roles:de-birth-certificate:channel:ch-newark",
       "@type": "Channel",
       "identifier": "CH-NEWARK",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "In person in Newark, 258 Chapman Road (302-283-7130)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-georgetown",
+      "@id": "urn:common-agent-roles:de-birth-certificate:channel:ch-georgetown",
       "@type": "Channel",
       "identifier": "CH-GEORGETOWN",
-      "type": "https://www.dotmind.org/standard/channel-type/in_person",
       "description": {
         "@value": "In person in Georgetown, 546 South Bedford Street (302-856-5495)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c_ba4b29ee"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -385,7 +431,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/cost/cost-copy",
+      "@id": "urn:common-agent-roles:de-birth-certificate:cost:cost-copy",
       "@type": "Cost",
       "identifier": "COST-COPY",
       "description": {
@@ -396,48 +442,93 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/birth",
+      "@id": "http://data.europa.eu/ox8/life-event/BIR",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Birth",
+        "@language": "en"
+      },
+      "notation": "BIR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-birth-certificate:event:bir",
       "@type": [
         "Event",
         "LifeEvent"
       ],
-      "identifier": "birth",
+      "identifier": "bir",
       "title": {
         "@value": "Birth",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
-      ]
+        "urn:common-agent-roles:de-birth-certificate:service:de-birth-certificate"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/BIR"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/moving",
+      "@id": "http://data.europa.eu/ox8/life-event/MOV",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Moving",
+        "@language": "en"
+      },
+      "notation": "MOV"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-birth-certificate:event:mov",
       "@type": [
         "Event",
         "LifeEvent"
       ],
-      "identifier": "moving",
+      "identifier": "mov",
       "title": {
         "@value": "Moving",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
-      ]
+        "urn:common-agent-roles:de-birth-certificate:service:de-birth-certificate"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/MOV"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/starting-a-job",
+      "@id": "http://data.europa.eu/ox8/life-event/WOR",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Working",
+        "@language": "en"
+      },
+      "notation": "WOR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-birth-certificate:event:wor",
       "@type": [
         "Event",
         "LifeEvent"
       ],
-      "identifier": "starting-a-job",
+      "identifier": "wor",
       "title": {
-        "@value": "Starting a job",
+        "@value": "Working",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
+        "urn:common-agent-roles:de-birth-certificate:service:de-birth-certificate"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/WOR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-birth-certificate:event:federal-having-a-child-and-early-childhood",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "https://www.performance.gov/cx/life-experiences/having-a-child-and-early-childhood/",
+      "title": {
+        "@value": "Having a Child and Early Childhood",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "urn:common-agent-roles:de-birth-certificate:service:de-birth-certificate"
       ]
     }
   ]

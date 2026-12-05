@@ -1,0 +1,977 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.dotmind.org/standard/common-agent-roles-0.6.schema.json",
+  "title": "Common Agent Roles: AI Service Charter, version 0.6 (draft)",
+  "description": "An AI Service Charter: how the common agent roles are set up for one public service, what they may reach, and where a person decides. See SPEC.md. This schema checks the shape of a charter; the validator also checks its meaning.",
+  "type": "object",
+  "required": [
+    "spec",
+    "id",
+    "name",
+    "interaction",
+    "signoff",
+    "queues",
+    "default_queue",
+    "roles"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {}
+  },
+  "properties": {
+    "spec": {
+      "const": "common-agent-roles/0.6"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "interaction": {
+      "enum": [
+        "apply",
+        "report",
+        "request",
+        "book",
+        "pay",
+        "renew"
+      ]
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "signoff": {
+      "type": "object",
+      "required": [
+        "owner",
+        "decisions_only_a_person_makes",
+        "ai_disclosure",
+        "non_digital_routes",
+        "how_to_challenge",
+        "pause"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/text"
+        },
+        "decisions_only_a_person_makes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "ai_disclosure": {
+          "$ref": "#/$defs/text"
+        },
+        "non_digital_routes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "how_to_challenge": {
+          "$ref": "#/$defs/text"
+        },
+        "pause": {
+          "type": "object",
+          "required": [
+            "who_can_pause",
+            "fallback_message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "who_can_pause": {
+              "$ref": "#/$defs/text"
+            },
+            "fallback_message": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/language"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "ai_disclosure",
+              "fallback_message",
+              "how_to_challenge"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ai_disclosure": {
+                "$ref": "#/$defs/text"
+              },
+              "fallback_message": {
+                "$ref": "#/$defs/text"
+              },
+              "how_to_challenge": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "The service's identifier in the agency's catalog, if it has one"
+        },
+        "described_at": {
+          "type": "string",
+          "format": "uri",
+          "description": "An existing description of the service in a public catalog (CPSV-AP or similar)"
+        },
+        "competent_authority": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "identifier": {
+                "type": "string"
+              },
+              "area": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "area"
+            ]
+          }
+        },
+        "area": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Where the service applies"
+        },
+        "processing_time": {
+          "type": "string",
+          "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+          "description": "An ISO 8601 duration, such as P30D or PT2H"
+        },
+        "life_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "A code from the EU's Life Events vocabulary (codelists/), or a label"
+        },
+        "business_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "A code from the EU's Business Events vocabulary (codelists/), or a label"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "patternProperties": {
+                    "^x-": {}
+                  },
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Where to get the form or document"
+                    },
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                        "description": "A BCP 47 language tag, such as en or es"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "channel": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "id",
+              "description"
+            ]
+          }
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "type": {
+                "enum": [
+                  "online",
+                  "app",
+                  "phone",
+                  "in_person",
+                  "mail",
+                  "email",
+                  "assisted"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opening_hours": {
+                "type": "string"
+              },
+              "processing_time": {
+                "type": "string",
+                "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+                "description": "An ISO 8601 duration, such as P30D or PT2H"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "address": {
+                "type": "object",
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
+                },
+                "properties": {
+                  "street": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "city": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "postal_code": {
+                    "type": "string",
+                    "pattern": "^\\d{5}(-\\d{4})?$"
+                  }
+                },
+                "required": [
+                  "street",
+                  "city",
+                  "state"
+                ]
+              },
+              "languages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                  "description": "A BCP 47 language tag, such as en or es"
+                }
+              },
+              "phones": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(\\+?1[-. ]?)?\\(?\\d{3}\\)?[-. ]?\\d{3}[-. ]?\\d{4}( (x|ext\\.?|extension) ?\\d+)?$"
+                },
+                "description": "Phone numbers, as written by the agency"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "description"
+            ]
+          }
+        },
+        "legal_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Ids of sources that are laws, regulations or policy manuals"
+        },
+        "related_services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Services whose output this one needs"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive",
+            "defunct",
+            "temporarily closed"
+          ],
+          "description": "Whether the service is running (the values of HSDS 3.0 service status)"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+            "description": "A BCP 47 language tag, such as en or es"
+          },
+          "description": "The languages the service itself is offered in"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "area_codes": {
+          "type": "array",
+          "description": "Census geographic codes (GEOID) for where the service applies: a 2-digit state, 5-digit county or 7-digit place code",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^\\d{2}(\\d{3}|\\d{5})?$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "code",
+              "name"
+            ]
+          }
+        },
+        "assistance_listings": {
+          "type": "array",
+          "description": "Federal programs behind the service, by their Assistance Listing number on SAM.gov",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "number": {
+                "type": "string",
+                "pattern": "^\\d{2}\\.\\d{3}$"
+              },
+              "program": {
+                "type": "string",
+                "minLength": 1
+              },
+              "agency": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "number",
+              "program",
+              "agency"
+            ]
+          }
+        },
+        "federal_life_experiences": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Having a Child and Early Childhood",
+              "Facing a Financial Shock",
+              "Recovering from a Disaster",
+              "Navigating Transition to Civilian Life",
+              "Approaching Retirement",
+              "Transitioning to Adulthood",
+              "Seeking Employment after Service"
+            ]
+          },
+          "description": "Federal customer life experiences (OMB Circular A-11 Section 280) the service is part of"
+        },
+        "contact_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
+            },
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "hours": {
+                "type": "string"
+              },
+              "languages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                  "description": "A BCP 47 language tag, such as en or es"
+                }
+              },
+              "phones": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(\\+?1[-. ]?)?\\(?\\d{3}\\)?[-. ]?\\d{3}[-. ]?\\d{4}( (x|ext\\.?|extension) ?\\d+)?$"
+                },
+                "description": "Phone numbers, as written by the agency"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        }
+      },
+      "required": [
+        "competent_authority"
+      ],
+      "description": "What the service is, in the terms of the EU's Core Public Service Vocabulary Application Profile (CPSV-AP): who is responsible, what it requires and produces, what it costs, its channels and how long it takes. Exportable as CPSV-AP."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "requirement": {
+            "$ref": "#/$defs/id",
+            "description": "The requirement in service.requirements that this rule checks"
+          }
+        }
+      }
+    },
+    "queues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "description": {
+            "type": "string"
+          },
+          "staff_confirms": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "default_queue": {
+      "$ref": "#/$defs/id"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "language": {
+            "$ref": "#/$defs/language"
+          },
+          "staff_only": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}$"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "guide",
+          "collect",
+          "verify",
+          "route",
+          "prepare",
+          "communicate",
+          "learn"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "does": {
+            "type": "string"
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,40}\\.[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "person_decides": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-": {}
+        },
+        "properties": {
+          "id": {
+            "enum": [
+              "flag_rate",
+              "overrides",
+              "wrong_flags",
+              "time_to_decision",
+              "completion_by_channel",
+              "appeals"
+            ]
+          },
+          "max_gap": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reviewer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "payments": {
+      "type": "object",
+      "description": "Where residents pay, and which system tools move money. No role may be given a money tool.",
+      "required": [
+        "where_to_pay"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "where_to_pay": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The agency's own payment page or office. Agents send residents here and never take payment details themselves."
+        },
+        "money_tools": {
+          "type": "array",
+          "description": "Tools, as system.tool, that take payments, refund, waive or credit, or change what someone owes.",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}\\.[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "risk": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          },
+          "properties": {
+            "tier": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "opting_out": {
+              "type": "string",
+              "description": "What happens if a resident doesn't want to use the agents"
+            }
+          },
+          "required": [
+            "tier"
+          ]
+        },
+        "impact_assessment": {
+          "type": "string",
+          "description": "Link to, or name of, the algorithmic impact assessment"
+        },
+        "factsheet": {
+          "type": "string",
+          "description": "Link to the AI FactSheet for the model and vendor"
+        },
+        "public_listing": {
+          "type": "string",
+          "description": "The service's entry in the agency's public AI inventory"
+        },
+        "incidents": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          },
+          "properties": {
+            "report_to": {
+              "type": "string"
+            },
+            "within": {
+              "type": "string"
+            },
+            "residents_told": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "report_to",
+            "within"
+          ]
+        },
+        "records": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          },
+          "properties": {
+            "cases_kept_for": {
+              "type": "string"
+            },
+            "audit_kept_for": {
+              "type": "string"
+            }
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          },
+          "properties": {
+            "data_collected": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "shared_with": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "staff_training": {
+          "type": "string"
+        },
+        "accessibility": {
+          "type": "string"
+        }
+      },
+      "description": "The agency's own governance records for this service: risk tier, impact assessment, FactSheet, public listing, incident plan, records, privacy, training and accessibility."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+ "sources": {
+  "assistance_listings": "https://fpi.omb.gov/program/<number> (Federal Program Inventory; same numbers as SAM.gov Assistance Listings), checked 2026-12-05",
+  "federal_life_experiences": "https://www.performance.gov/cx/projects/ : only where the life experience's description names the need (food, health insurance, job loss; Medicaid for having a child)"
+ },
+ "listings": {
+  "10.551": {
+   "program": "Supplemental Nutrition Assistance Program",
+   "agency": "Department of Agriculture"
+  },
+  "10.557": {
+   "program": "WIC Special Supplemental Nutrition Program for Women, Infants, and Children",
+   "agency": "Department of Agriculture"
+  },
+  "17.225": {
+   "program": "Unemployment Insurance",
+   "agency": "Department of Labor"
+  },
+  "93.558": {
+   "program": "Temporary Assistance for Needy Families",
+   "agency": "Department of Health and Human Services"
+  },
+  "93.566": {
+   "program": "Refugee and Entrant Assistance State/Replacement Designee Administered Programs",
+   "agency": "Department of Health and Human Services"
+  },
+  "93.568": {
+   "program": "Low-Income Home Energy Assistance",
+   "agency": "Department of Health and Human Services"
+  },
+  "93.575": {
+   "program": "Child Care and Development Block Grant",
+   "agency": "Department of Health and Human Services"
+  },
+  "93.596": {
+   "program": "Child Care Mandatory and Matching Funds of the Child Care and Development Fund",
+   "agency": "Department of Health and Human Services"
+  },
+  "93.778": {
+   "program": "Medical Assistance Program",
+   "agency": "Department of Health and Human Services"
+  }
+ },
+ "services": {
+  "de-0097": {
+   "assistance_listings": [
+    "17.225"
+   ]
+  },
+  "de-0301": {
+   "assistance_listings": [
+    "17.225"
+   ],
+   "federal_life_experiences": [
+    "Facing a Financial Shock"
+   ]
+  },
+  "de-0302": {
+   "assistance_listings": [
+    "17.225"
+   ],
+   "federal_life_experiences": [
+    "Facing a Financial Shock"
+   ]
+  },
+  "de-0303": {
+   "assistance_listings": [
+    "17.225"
+   ]
+  },
+  "de-0305": {
+   "assistance_listings": [
+    "17.225"
+   ]
+  },
+  "de-0306": {
+   "assistance_listings": [
+    "17.225"
+   ]
+  },
+  "de-0307": {
+   "assistance_listings": [
+    "17.225"
+   ]
+  },
+  "de-0399": {
+   "assistance_listings": [
+    "17.225"
+   ],
+   "federal_life_experiences": [
+    "Facing a Financial Shock"
+   ]
+  },
+  "de-0358": {
+   "assistance_listings": [
+    "93.575",
+    "93.596"
+   ]
+  },
+  "de-0364": {
+   "assistance_listings": [
+    "93.568"
+   ]
+  },
+  "de-0365": {
+   "assistance_listings": [
+    "93.778"
+   ],
+   "federal_life_experiences": [
+    "Facing a Financial Shock",
+    "Having a Child and Early Childhood"
+   ]
+  },
+  "de-0368": {
+   "assistance_listings": [
+    "93.566"
+   ]
+  },
+  "de-0372": {
+   "assistance_listings": [
+    "10.551"
+   ],
+   "federal_life_experiences": [
+    "Facing a Financial Shock"
+   ]
+  },
+  "de-0373": {
+   "assistance_listings": [
+    "93.558"
+   ]
+  },
+  "de-0543": {
+   "assistance_listings": [
+    "10.557"
+   ]
+  }
+ }
+}

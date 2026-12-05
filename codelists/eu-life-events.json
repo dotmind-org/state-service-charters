@@ -1,0 +1,85 @@
+{
+ "title": "Life Events Vocabulary (EU Publications Office), as recommended by CPSV-AP 3.2 for LifeEvent dct:type",
+ "source": "http://data.europa.eu/ox8/life-event/LE",
+ "retrieved": "2026-12-05",
+ "concepts": [
+  {
+   "code": "BIR",
+   "uri": "http://data.europa.eu/ox8/life-event/BIR",
+   "label": "Birth",
+   "definition": "This life event groups public services related to being or becoming a caretaker for a child, for instance in case of giving birth, adopting, receiving a foster child, etc."
+  },
+  {
+   "code": "BSC",
+   "uri": "http://data.europa.eu/ox8/life-event/BSC",
+   "label": "Becoming a (social) caretaker",
+   "definition": "This life event groups public services related to the situation where you need to take care of another person (other than when you get a child), for instance for an elder, a disabled person, etc."
+  },
+  {
+   "code": "CRS",
+   "uri": "http://data.europa.eu/ox8/life-event/CRS",
+   "label": "Changing relationship status",
+   "definition": "This life event groups public services related to a person’s official relationship, for instance marriage, registered partnership, divorce, etc."
+  },
+  {
+   "code": "DRE",
+   "uri": "http://data.europa.eu/ox8/life-event/DRE",
+   "label": "Death of a relative",
+   "definition": "This life event groups public services that relate to when a relative passes away, and covers the public services directly related to the decease of that person (for instance notifying the authorities, arranging the funeral…), as well as related to settling inheritance and donations."
+  },
+  {
+   "code": "DRV",
+   "uri": "http://data.europa.eu/ox8/life-event/DRV",
+   "label": "Driving a vehicle",
+   "definition": "This life event groups public services related to driving a vehicle, for instance car, motorcycle, etc. Some example public services are getting your local driver license, following driving lessons, registering your car, etc."
+  },
+  {
+   "code": "FCR",
+   "uri": "http://data.europa.eu/ox8/life-event/FCR",
+   "label": "Facing a crime",
+   "definition": "This life event groups public services related to a crime, for instance in case you are the committer of that crime, or the victim or witness of a particular crime."
+  },
+  {
+   "code": "FEHP",
+   "uri": "http://data.europa.eu/ox8/life-event/FEHP",
+   "label": "Facing an emergency / health problem",
+   "definition": "This life event groups public services related to when someone faces an emergency, for instance in the case of an accident, or a severe health problem, for instance getting disabled."
+  },
+  {
+   "code": "GMS",
+   "uri": "http://data.europa.eu/ox8/life-event/GMS",
+   "label": "Going into military service",
+   "definition": "This life event groups public services related to taking up a mandatory military or civil service."
+  },
+  {
+   "code": "MOV",
+   "uri": "http://data.europa.eu/ox8/life-event/MOV",
+   "label": "Moving",
+   "definition": "This life events groups public services related to registering a change of address, moving from one country to another, travelling abroad, getting an international passport or international driving license, getting a visa, getting vaccination, etc."
+  },
+  {
+   "code": "RES",
+   "uri": "http://data.europa.eu/ox8/life-event/RES",
+   "label": "Residence",
+   "definition": "This life event groups public services related to a person’s place of living, for instance, buying a house or a piece of land, building, renting a house or apartment, etc."
+  },
+  {
+   "code": "RET",
+   "uri": "http://data.europa.eu/ox8/life-event/RET",
+   "label": "Retiring",
+   "definition": "This life event groups public services related to when someone retires from his job or becomes a senior."
+  },
+  {
+   "code": "STU",
+   "uri": "http://data.europa.eu/ox8/life-event/STU",
+   "label": "Studying",
+   "definition": "This life event groups any public service related to education, education financing, certificates, diplomas in preschool education, elementary school, higher education, university, etc."
+  },
+  {
+   "code": "WOR",
+   "uri": "http://data.europa.eu/ox8/life-event/WOR",
+   "label": "Working",
+   "definition": "This life event groups public services related to working, for example when someone is looking for a new job, starts, quits or loses a job, changes professional circumstances, etc."
+  }
+ ]
+}

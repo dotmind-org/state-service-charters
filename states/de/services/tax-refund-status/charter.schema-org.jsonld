@@ -1,0 +1,63 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Check on a state income tax refund",
+  "description": "Find out how to check on a Delaware personal income tax refund, and how long refunds take.",
+  "url": "https://tax.delaware.gov/rptp/portal/individual/checkrefundstatus/",
+  "identifier": [
+    "de-0223"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Division of Revenue, Delaware Department of Finance"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "The Delaware Taxpayer Portal at tax.delaware.gov",
+      "name": "Web",
+      "processingTime": "P12W"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "Division of Revenue, 302-577-8200 or 800-292-7826",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-577-8200"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "800-292-7826"
+        }
+      ],
+      "processingTime": "P12W"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "No fee",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "The refund's status, from the Taxpayer Portal"
+    }
+  ]
+}

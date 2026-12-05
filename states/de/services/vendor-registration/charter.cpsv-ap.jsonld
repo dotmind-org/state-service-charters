@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/service/de-vendor-registration",
+      "@id": "urn:common-agent-roles:de-vendor-registration:service:de-vendor-registration",
       "@type": "PublicService",
       "identifier": "de-0313",
       "title": {
@@ -129,37 +164,38 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/organisation/government-support-services-delaware-office-of-management-and-budget"
+        "urn:common-agent-roles:de-vendor-registration:organisation:government-support-services-delaware-office-of-management-and-budget"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware"
+        "urn:common-agent-roles:de-vendor-registration:location:delaware",
+        "urn:common-agent-roles:de-vendor-registration:location:geoid-10"
       ],
       "isReferencedBy": "https://mymarketplace.delaware.gov/vendors/vendor-registration.shtml",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-no-w9"
+        "urn:common-agent-roles:de-vendor-registration:rule:r-not-approval",
+        "urn:common-agent-roles:de-vendor-registration:rule:r-no-w9"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/requirement/req-business"
+        "urn:common-agent-roles:de-vendor-registration:requirement:req-business"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-alerts",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-supplier"
+        "urn:common-agent-roles:de-vendor-registration:output:out-alerts",
+        "urn:common-agent-roles:de-vendor-registration:output:out-supplier"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-market",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-esupplier",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-phone"
+        "urn:common-agent-roles:de-vendor-registration:channel:ch-market",
+        "urn:common-agent-roles:de-vendor-registration:channel:ch-esupplier",
+        "urn:common-agent-roles:de-vendor-registration:channel:ch-phone"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/cost/cost-none"
+        "urn:common-agent-roles:de-vendor-registration:cost:cost-none"
       ],
       "isGroupedBy": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/event/selling-to-government"
+        "urn:common-agent-roles:de-vendor-registration:event:papp"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware",
+      "@id": "urn:common-agent-roles:de-vendor-registration:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -167,18 +203,27 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/organisation/government-support-services-delaware-office-of-management-and-budget",
+      "@id": "urn:common-agent-roles:de-vendor-registration:organisation:government-support-services-delaware-office-of-management-and-budget",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Government Support Services, Delaware Office of Management and Budget",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware"
+        "urn:common-agent-roles:de-vendor-registration:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval",
+      "@id": "urn:common-agent-roles:de-vendor-registration:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-vendor-registration:rule:r-not-approval",
       "@type": "Rule",
       "identifier": "R-NOT-APPROVAL",
       "title": {
@@ -191,7 +236,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-no-w9",
+      "@id": "urn:common-agent-roles:de-vendor-registration:rule:r-no-w9",
       "@type": "Rule",
       "identifier": "R-NO-W9",
       "title": {
@@ -204,7 +249,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-tax-id",
+      "@id": "urn:common-agent-roles:de-vendor-registration:evidence:ev-tax-id",
       "@type": "Evidence",
       "identifier": "EV-TAX-ID",
       "title": {
@@ -213,7 +258,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-codes",
+      "@id": "urn:common-agent-roles:de-vendor-registration:evidence:ev-codes",
       "@type": "Evidence",
       "identifier": "EV-CODES",
       "title": {
@@ -222,7 +267,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/requirement/req-business",
+      "@id": "urn:common-agent-roles:de-vendor-registration:requirement:req-business",
       "@type": "Requirement",
       "identifier": "REQ-BUSINESS",
       "title": {
@@ -230,15 +275,15 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-tax-id",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-codes"
+        "urn:common-agent-roles:de-vendor-registration:evidence:ev-tax-id",
+        "urn:common-agent-roles:de-vendor-registration:evidence:ev-codes"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval"
+        "urn:common-agent-roles:de-vendor-registration:rule:r-not-approval"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-alerts",
+      "@id": "urn:common-agent-roles:de-vendor-registration:output:out-alerts",
       "@type": "Output",
       "identifier": "OUT-ALERTS",
       "title": {
@@ -247,7 +292,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-supplier",
+      "@id": "urn:common-agent-roles:de-vendor-registration:output:out-supplier",
       "@type": "Output",
       "identifier": "OUT-SUPPLIER",
       "title": {
@@ -256,50 +301,50 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-market",
+      "@id": "urn:common-agent-roles:de-vendor-registration:channel:ch-market",
       "@type": "Channel",
       "identifier": "CH-MARKET",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "MyMarketplace vendor registration",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-esupplier",
+      "@id": "urn:common-agent-roles:de-vendor-registration:channel:ch-esupplier",
       "@type": "Channel",
       "identifier": "CH-ESUPPLIER",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "The State's eSupplier Portal",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-phone",
+      "@id": "urn:common-agent-roles:de-vendor-registration:channel:ch-phone",
       "@type": "Channel",
       "identifier": "CH-PHONE",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Government Support Services, 302-857-4550",
+        "@value": "Government Support Services, 302-857-4550 (302-857-4550)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -310,7 +355,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/cost/cost-none",
+      "@id": "urn:common-agent-roles:de-vendor-registration:cost:cost-none",
       "@type": "Cost",
       "identifier": "COST-NONE",
       "description": {
@@ -321,19 +366,29 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/event/selling-to-government",
+      "@id": "http://data.europa.eu/m58/business-event/PAPP",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Participating in public procurement",
+        "@language": "en"
+      },
+      "notation": "PAPP"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-vendor-registration:event:papp",
       "@type": [
         "Event",
         "BusinessEvent"
       ],
-      "identifier": "selling-to-government",
+      "identifier": "papp",
       "title": {
-        "@value": "Selling to government",
+        "@value": "Participating in public procurement",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/service/de-vendor-registration"
-      ]
+        "urn:common-agent-roles:de-vendor-registration:service:de-vendor-registration"
+      ],
+      "type": "http://data.europa.eu/m58/business-event/PAPP"
     }
   ]
 }

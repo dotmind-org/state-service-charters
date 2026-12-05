@@ -1,0 +1,42 @@
+{
+ "title": "Federal customer life experiences designated under OMB Circular A-11 Section 280 and Executive Order 14058",
+ "source": "https://www.performance.gov/cx/projects/",
+ "retrieved": "2026-12-05",
+ "concepts": [
+  {
+   "label": "Having a Child and Early Childhood",
+   "cycle": "2022",
+   "url": "https://www.performance.gov/cx/life-experiences/having-a-child-and-early-childhood/"
+  },
+  {
+   "label": "Facing a Financial Shock",
+   "cycle": "2022",
+   "url": "https://www.performance.gov/cx/life-experiences/facing-a-financial-shock/"
+  },
+  {
+   "label": "Recovering from a Disaster",
+   "cycle": "2022",
+   "url": "https://www.performance.gov/cx/life-experiences/recovering-from-a-disaster/"
+  },
+  {
+   "label": "Navigating Transition to Civilian Life",
+   "cycle": "2022",
+   "url": "https://www.performance.gov/cx/life-experiences/navigating-the-transition-to-civilian-life/"
+  },
+  {
+   "label": "Approaching Retirement",
+   "cycle": "2022",
+   "url": "https://www.performance.gov/cx/life-experiences/approaching-retirement/"
+  },
+  {
+   "label": "Transitioning to Adulthood",
+   "cycle": "2020",
+   "url": "https://www.performance.gov/cx/projects/transitioning-to-adulthood/"
+  },
+  {
+   "label": "Seeking Employment after Service",
+   "cycle": "2018",
+   "url": "https://www.performance.gov/cx/projects/"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+  "organization_id": "35aab3eb-30c2-5e08-91fb-ed7689f07502",
+  "name": "Request a Delaware birth certificate",
+  "description": "Ask for a certified copy of a Delaware birth certificate, for yourself, your child or a close family member.",
+  "status": "active",
+  "url": "https://go.delaware.gov/apps/s/department-of-health-and-social-services/vital-statistics/birth-certificate",
+  "eligibility_description": "Photo identification; Entitled to the record",
+  "application_process": "Online through Go DE (needs a myDelaware account). By mail to the Office of Vital Statistics. In person in Dover, 417 Federal Street (302-744-4549). In person in Newark, 258 Chapman Road (302-283-7130). In person in Georgetown, 546 South Bedford Street (302-856-5495).",
+  "fees_description": "$25 for each certified copy.",
+  "organization": {
+    "id": "35aab3eb-30c2-5e08-91fb-ed7689f07502",
+    "name": "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services",
+    "description": "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services"
+  },
+  "service_areas": [
+    {
+      "id": "a30e7ce3-e099-5199-a35b-66eb9bc82a1a",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "name": "Delaware"
+    },
+    {
+      "id": "614b670a-0930-5016-8634-7913bd6a50b1",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "73007334-42e4-565f-8114-dcb9e4728b15",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "document": "A photo ID, such as a driver's license, state ID or passport"
+    },
+    {
+      "id": "f969dc56-10c8-58c0-8852-46f24d5fb92b",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "document": "Your own or your child's record: your ID is enough"
+    },
+    {
+      "id": "73fa235c-f4b7-59c3-809d-60c6a8f25a61",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "document": "Proof of relationship, such as a birth or marriage certificate"
+    },
+    {
+      "id": "d36946d6-93a0-5dcd-a3ce-a3893776a617",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "document": "The office's authorization form, for someone acting for you"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "5f88fd94-3f6c-5be7-9ec8-39c50461200a",
+      "service_id": "783598a1-b101-5f1f-9ebd-a7b6ec4cce42",
+      "option": "$25 for each certified copy",
+      "amount": 25.0,
+      "currency": "USD"
+    }
+  ]
+}

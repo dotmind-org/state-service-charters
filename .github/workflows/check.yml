@@ -9,4 +9,5 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r tools/requirements.txt
       - run: python tools/validate_charter.py blueprints/*/charter.yaml states/*/services/*/charter.yaml
-      - run: for f in blueprints/*/charter.yaml states/*/services/*/charter.yaml; do python tools/export_cpsv_ap.py "$f" > /dev/null; done
+      - run: for f in blueprints/*/charter.yaml states/*/services/*/charter.yaml; do python tools/export_cpsv_ap.py "$f" > /dev/null && python tools/export_schema_org.py "$f" > /dev/null; done
+      - run: for f in states/*/services/*/charter.yaml; do python tools/export_hsds.py "$f" > /dev/null; done

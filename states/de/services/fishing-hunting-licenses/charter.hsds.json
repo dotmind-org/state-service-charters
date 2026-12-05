@@ -1,0 +1,83 @@
+{
+  "id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+  "organization_id": "aae3d0de-5147-5c79-9c4b-771bbfb19171",
+  "name": "Fishing and hunting licenses",
+  "description": "Find out which fishing, hunting or trapping license and stamps you need, and how to get them.",
+  "status": "active",
+  "url": "https://dnrec.delaware.gov/fish-wildlife/licenses/",
+  "eligibility_description": "A FIN number, for anyone 16 or older fishing in tidal waters; Hunter education, if born after January 1, 1967; Trapping education, if born after January 1, 1978",
+  "application_process": "Online through Digital DNREC. From a license agent, such as a sporting goods store. At the licensing desk, 89 Kings Highway SW, Dover. The licensing coordinator, 302-739-9918.",
+  "fees_description": "Trout stamp, residents 16 to 64: $4.20. Trout stamp, ages 12 to 15: $2.10. Trout stamp, non-residents: $6.20. Delaware waterfowl stamp: $15. FIN number: free.",
+  "organization": {
+    "id": "aae3d0de-5147-5c79-9c4b-771bbfb19171",
+    "name": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
+    "description": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "service_areas": [
+    {
+      "id": "74ae76d5-c30c-518f-8e15-679e4956ead8",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "name": "Delaware"
+    },
+    {
+      "id": "7dcc87ab-703c-57d5-b79a-889668f4eef5",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "aad31d5f-558d-5a92-bfd7-ddebf36cbf3e",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "document": "A Fisherman Information Network (FIN) number, free"
+    },
+    {
+      "id": "932d7f31-9954-5dbb-8017-9459814272b7",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "document": "A Hunter Safety Number, from a hunter education course"
+    },
+    {
+      "id": "b2440e71-fa96-5783-8060-e16c85c387ae",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "document": "A trapping education course certificate"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "e8b646dd-993b-5156-afea-e829aef3bde8",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "option": "Trout stamp, residents 16 to 64: $4.20",
+      "amount": 4.2,
+      "currency": "USD"
+    },
+    {
+      "id": "f8dd1d91-e574-5a0f-96dd-3f489f50aa0e",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "option": "Trout stamp, ages 12 to 15: $2.10",
+      "amount": 2.1,
+      "currency": "USD"
+    },
+    {
+      "id": "10d46b4d-bcd1-5089-b127-6aef2a197e33",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "option": "Trout stamp, non-residents: $6.20",
+      "amount": 6.2,
+      "currency": "USD"
+    },
+    {
+      "id": "856c1958-3ba0-5957-9af9-5b36c85fc28e",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "option": "Delaware waterfowl stamp: $15",
+      "amount": 15.0,
+      "currency": "USD"
+    },
+    {
+      "id": "ee71451e-d0a9-5d3f-924d-1d5b0b378894",
+      "service_id": "f5b27959-d860-5133-94c0-f17e098c4d3c",
+      "option": "FIN number: free",
+      "amount": 0.0,
+      "currency": "USD"
+    }
+  ]
+}

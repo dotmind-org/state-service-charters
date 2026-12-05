@@ -1,4 +1,4 @@
-# Pay a bill from DNREC: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Pay a bill from DNREC: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by DNREC. Facts, fees and channels must be checked by the agency, and every message,
@@ -7,7 +7,7 @@
 # The public pages say little about this portal; this draft is thinner than the others and needs
 # the most agency input (what bills it covers, payment options, who answers questions).
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-dnrec-billing
 name: Pay a bill from DNREC
 interaction: pay
@@ -42,6 +42,9 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
   requirements:
     - id: REQ-BILL
       name: A DNREC bill
@@ -61,6 +64,7 @@ service:
     - id: CH-PHONE
       type: phone
       description: DNREC, 302-739-9000
+      phones: [302-739-9000]
     - id: CH-PROGRAM
       type: phone
       description: The DNREC program named on the bill

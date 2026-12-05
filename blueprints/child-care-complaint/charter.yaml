@@ -1,8 +1,8 @@
-# Make a complaint about a child care provider: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# Make a complaint about a child care provider: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.6).
 # State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
 # x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: blueprint-child-care-complaint
 name: Make a complaint about a child care provider
 interaction: report
@@ -32,8 +32,7 @@ service:
   area:
     - '[STATE]'
   life_events:
-    - Having a baby
-    - Childcare
+    - BIR
   requirements:
     - id: REQ-PROVIDER
       name: Which provider, and what happened
@@ -171,5 +170,6 @@ x-blueprint:
     - '[WEBSITE]'
     - '[OWNER]'
     - '[LAW]'
+    - 'service.area_codes: add the state''s 2-digit Census code (GEOID), from the Census Bureau'
     - '[ABUSE LINE]'
   note: Replace every [BRACKETED] part with the state's own facts, set illustrative to false only once the agency has signed off.

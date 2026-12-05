@@ -1,0 +1,60 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Pay a bill from DNREC",
+  "description": "Find out how to pay a bill from the Department of Natural Resources and Environmental Control, and who to ask about it.",
+  "url": "https://dnrecbilling.dnrec.delaware.gov/",
+  "identifier": [
+    "de-0100"
+  ],
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "Delaware Department of Natural Resources and Environmental Control"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Delaware",
+      "identifier": "10"
+    }
+  ],
+  "availableChannel": [
+    {
+      "@type": "ServiceChannel",
+      "description": "DNREC's billing portal, with Pay with Go DE",
+      "name": "Web"
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "DNREC, 302-739-9000",
+      "name": "Phone",
+      "servicePhone": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "302-739-9000"
+        }
+      ]
+    },
+    {
+      "@type": "ServiceChannel",
+      "description": "The DNREC program named on the bill",
+      "name": "Phone"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "The amount on the bill"
+    }
+  ],
+  "produces": [
+    {
+      "@type": "Thing",
+      "name": "A payment receipt"
+    }
+  ]
+}

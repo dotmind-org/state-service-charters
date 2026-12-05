@@ -1,4 +1,4 @@
-# File a claim for unemployment insurance: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# File a claim for unemployment insurance: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Division of Unemployment Insurance. Facts, fees and channels must be checked by the agency, and every message,
@@ -6,7 +6,7 @@
 # the agents can't file a claim, see one, or decide anything about it.
 # Agents never ask for a Social Security number: residents give it only in the Department's own claim system.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 id: de-unemployment-claim
 name: File a claim for unemployment insurance
 interaction: apply
@@ -42,8 +42,18 @@ service:
       area: Delaware
   area:
     - Delaware
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  assistance_listings:
+    - {number: "17.225", program: Unemployment Insurance, agency: Department of Labor}
+  federal_life_experiences: [Facing a Financial Shock]
+  contact_points:
+    - id: CP-APPEALS
+      name: "Appeals Unit"
+      email: DOL_DUI_APPEALS_REQUEST@delaware.gov
   life_events:
-    - Losing a job
+    - WOR
   requirements:
     - id: REQ-NO-FAULT
       name: Out of work through no fault of your own
@@ -86,18 +96,23 @@ service:
     - id: CH-WILM
       type: in_person
       description: Wilmington office, 4425 North Market Street
+      address: {street: "4425 North Market Street", city: Wilmington, state: DE}
     - id: CH-NEWARK
       type: in_person
       description: Newark office, 252 Chapman Road, Suite 252
+      address: {street: "252 Chapman Road, Suite 252", city: Newark, state: DE}
     - id: CH-DOVER
       type: in_person
       description: Dover office, 655 South Bay Road, Suite 2H
+      address: {street: "655 South Bay Road, Suite 2H", city: Dover, state: DE}
     - id: CH-GTOWN
       type: in_person
       description: Georgetown office, 8 Georgetown Plaza, Suite 2
+      address: {street: "8 Georgetown Plaza, Suite 2", city: Georgetown, state: DE}
     - id: CH-PHONE
       type: phone
       description: Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)
+      phones: [302-761-8446]
 
 sources:
   - id: guide

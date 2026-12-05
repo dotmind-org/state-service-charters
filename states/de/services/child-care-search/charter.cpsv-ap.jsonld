@@ -7,6 +7,41 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "locn": "http://www.w3.org/ns/locn#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "time": "http://www.w3.org/2006/time#",
+    "ContactPoint": "m8g:ContactPoint",
+    "Document": "foaf:Document",
+    "TemporalEntity": "time:TemporalEntity",
+    "LinguisticSystem": "dct:LinguisticSystem",
+    "language": {
+      "@id": "dct:language",
+      "@type": "@id"
+    },
+    "keyword": "dcat:keyword",
+    "notation": "skos:notation",
+    "isClassifiedBy": {
+      "@id": "m8g:isClassifiedBy",
+      "@type": "@id"
+    },
+    "contactPoint": {
+      "@id": "m8g:contactPoint",
+      "@type": "@id"
+    },
+    "contactPage": {
+      "@id": "m8g:contactPage",
+      "@type": "@id"
+    },
+    "openingHours": {
+      "@id": "m8g:openingHours",
+      "@type": "@id"
+    },
+    "telephone": "m8g:telephone",
+    "email": "m8g:email",
+    "page": {
+      "@id": "foaf:page",
+      "@type": "@id"
+    },
     "PublicService": "cpsv:PublicService",
     "PublicOrganisation": "m8g:PublicOrganisation",
     "Requirement": "m8g:Requirement",
@@ -117,7 +152,7 @@
   },
   "@graph": [
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search",
+      "@id": "urn:common-agent-roles:de-child-care-search:service:de-child-care-search",
       "@type": "PublicService",
       "identifier": "de-0155",
       "title": {
@@ -129,38 +164,42 @@
         "@language": "en"
       },
       "hasCompetentAuthority": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/organisation/office-of-child-care-licensing-delaware-department-of-education"
+        "urn:common-agent-roles:de-child-care-search:organisation:office-of-child-care-licensing-delaware-department-of-education"
       ],
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware"
+        "urn:common-agent-roles:de-child-care-search:location:delaware",
+        "urn:common-agent-roles:de-child-care-search:location:geoid-10"
+      ],
+      "contactPoint": [
+        "urn:common-agent-roles:de-child-care-search:contact:cp-abuse"
       ],
       "isReferencedBy": "https://education.delaware.gov/families/birth-age-5/occl/search_for_licensed_child_care/",
       "follows": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-safety"
+        "urn:common-agent-roles:de-child-care-search:rule:r-licensed",
+        "urn:common-agent-roles:de-child-care-search:rule:r-safety"
       ],
       "holdsRequirement": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/requirement/req-area"
+        "urn:common-agent-roles:de-child-care-search:requirement:req-area"
       ],
       "produces": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/output/out-list"
+        "urn:common-agent-roles:de-child-care-search:output:out-list"
       ],
       "hasChannel": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-search",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ncc",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ks",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-cff"
+        "urn:common-agent-roles:de-child-care-search:channel:ch-search",
+        "urn:common-agent-roles:de-child-care-search:channel:ch-phone-ncc",
+        "urn:common-agent-roles:de-child-care-search:channel:ch-phone-ks",
+        "urn:common-agent-roles:de-child-care-search:channel:ch-cff"
       ],
       "hasCost": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/cost/cost-none"
+        "urn:common-agent-roles:de-child-care-search:cost:cost-none"
       ],
       "isGroupedBy": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/having-a-baby",
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/childcare"
+        "urn:common-agent-roles:de-child-care-search:event:bir",
+        "urn:common-agent-roles:de-child-care-search:event:bir"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware",
+      "@id": "urn:common-agent-roles:de-child-care-search:location:delaware",
       "@type": "Location",
       "geographicName": {
         "@value": "Delaware",
@@ -168,18 +207,43 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/organisation/office-of-child-care-licensing-delaware-department-of-education",
+      "@id": "urn:common-agent-roles:de-child-care-search:organisation:office-of-child-care-licensing-delaware-department-of-education",
       "@type": "PublicOrganisation",
       "prefLabel": {
         "@value": "Office of Child Care Licensing, Delaware Department of Education",
         "@language": "en"
       },
       "spatial": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware"
+        "urn:common-agent-roles:de-child-care-search:location:delaware"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed",
+      "@id": "urn:common-agent-roles:de-child-care-search:location:geoid-10",
+      "@type": "Location",
+      "identifier": "10",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-child-care-search:hours:cp-abuse",
+      "@type": "TemporalEntity",
+      "description": {
+        "@value": "24 hours",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "urn:common-agent-roles:de-child-care-search:contact:cp-abuse",
+      "@type": "ContactPoint",
+      "openingHours": "urn:common-agent-roles:de-child-care-search:hours:cp-abuse",
+      "telephone": [
+        "1-800-292-9582"
+      ]
+    },
+    {
+      "@id": "urn:common-agent-roles:de-child-care-search:rule:r-licensed",
       "@type": "Rule",
       "identifier": "R-LICENSED",
       "title": {
@@ -192,7 +256,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-safety",
+      "@id": "urn:common-agent-roles:de-child-care-search:rule:r-safety",
       "@type": "Rule",
       "identifier": "R-SAFETY",
       "title": {
@@ -205,7 +269,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/evidence/ev-area",
+      "@id": "urn:common-agent-roles:de-child-care-search:evidence:ev-area",
       "@type": "Evidence",
       "identifier": "EV-AREA",
       "title": {
@@ -214,7 +278,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/requirement/req-area",
+      "@id": "urn:common-agent-roles:de-child-care-search:requirement:req-area",
       "@type": "Requirement",
       "identifier": "REQ-AREA",
       "title": {
@@ -222,14 +286,14 @@
         "@language": "en"
       },
       "hasSupportingEvidence": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/evidence/ev-area"
+        "urn:common-agent-roles:de-child-care-search:evidence:ev-area"
       ],
       "fulfils": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed"
+        "urn:common-agent-roles:de-child-care-search:rule:r-licensed"
       ]
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/output/out-list",
+      "@id": "urn:common-agent-roles:de-child-care-search:output:out-list",
       "@type": "Output",
       "identifier": "OUT-LIST",
       "title": {
@@ -238,60 +302,60 @@
       }
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Website",
+        "@value": "Web",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-search",
+      "@id": "urn:common-agent-roles:de-child-care-search:channel:ch-search",
       "@type": "Channel",
       "identifier": "CH-SEARCH",
-      "type": "https://www.dotmind.org/standard/channel-type/online",
       "description": {
         "@value": "OCCL's online child care search",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/b37115f83e"
     },
     {
-      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579",
       "@type": "Concept",
       "prefLabel": {
-        "@value": "Telephone",
+        "@value": "Phone",
         "@language": "en"
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ncc",
+      "@id": "urn:common-agent-roles:de-child-care-search:channel:ch-phone-ncc",
       "@type": "Channel",
       "identifier": "CH-PHONE-NCC",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Office of Child Care Licensing, New Castle County, 302-892-5800",
+        "@value": "Office of Child Care Licensing, New Castle County, 302-892-5800 (302-892-5800)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ks",
+      "@id": "urn:common-agent-roles:de-child-care-search:channel:ch-phone-ks",
       "@type": "Channel",
       "identifier": "CH-PHONE-KS",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236",
+        "@value": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236 (302-739-5487; 1-800-822-2236)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-cff",
+      "@id": "urn:common-agent-roles:de-child-care-search:channel:ch-cff",
       "@type": "Channel",
       "identifier": "CH-CFF",
-      "type": "https://www.dotmind.org/standard/channel-type/phone",
       "description": {
-        "@value": "Children & Families First, for a list of providers, 1-800-734-2388",
+        "@value": "Children & Families First, for a list of providers, 1-800-734-2388 (1-800-734-2388)",
         "@language": "en"
-      }
+      },
+      "type": "http://data.europa.eu/snb/com-channel/c05134f579"
     },
     {
       "@id": "http://publications.europa.eu/resource/authority/currency/USD",
@@ -302,7 +366,7 @@
       }
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/cost/cost-none",
+      "@id": "urn:common-agent-roles:de-child-care-search:cost:cost-none",
       "@type": "Cost",
       "identifier": "COST-NONE",
       "description": {
@@ -313,34 +377,45 @@
       "currency": "http://publications.europa.eu/resource/authority/currency/USD"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/having-a-baby",
-      "@type": [
-        "Event",
-        "LifeEvent"
-      ],
-      "identifier": "having-a-baby",
-      "title": {
-        "@value": "Having a baby",
+      "@id": "http://data.europa.eu/ox8/life-event/BIR",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Birth",
         "@language": "en"
       },
-      "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search"
-      ]
+      "notation": "BIR"
     },
     {
-      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/childcare",
+      "@id": "urn:common-agent-roles:de-child-care-search:event:bir",
       "@type": [
         "Event",
         "LifeEvent"
       ],
-      "identifier": "childcare",
+      "identifier": "bir",
       "title": {
-        "@value": "Childcare",
+        "@value": "Birth",
         "@language": "en"
       },
       "hasRelatedService": [
-        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search"
-      ]
+        "urn:common-agent-roles:de-child-care-search:service:de-child-care-search"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/BIR"
+    },
+    {
+      "@id": "urn:common-agent-roles:de-child-care-search:event:bir",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "bir",
+      "title": {
+        "@value": "Birth",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "urn:common-agent-roles:de-child-care-search:service:de-child-care-search"
+      ],
+      "type": "http://data.europa.eu/ox8/life-event/BIR"
     }
   ]
 }

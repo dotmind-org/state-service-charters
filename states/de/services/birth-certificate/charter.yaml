@@ -1,11 +1,11 @@
-# Request a Delaware birth certificate: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# Request a Delaware birth certificate: a DRAFT AI Service Charter (Common Agent Roles 0.6),
 # from the State Service Charters catalog.
 # Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
 # by the Office of Vital Statistics. Facts, fees and channels must be checked by the agency, and
 # every message, rule and decision list signed off by its owner, before any use. No systems are
 # connected: the agents can't look up or issue records.
 
-spec: common-agent-roles/0.3
+spec: common-agent-roles/0.6
 
 id: de-birth-certificate
 name: Request a Delaware birth certificate
@@ -43,7 +43,11 @@ service:
   competent_authority:
     - {name: "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services", area: Delaware}
   area: [Delaware]
-  life_events: [Birth, Moving, Starting a job]
+  status: active
+  area_codes:
+    - {code: "10", name: Delaware}
+  federal_life_experiences: [Having a Child and Early Childhood]
+  life_events: [BIR, MOV, WOR]
   requirements:
     - id: REQ-ID
       name: Photo identification

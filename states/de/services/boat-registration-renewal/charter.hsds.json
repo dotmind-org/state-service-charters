@@ -1,0 +1,96 @@
+{
+  "id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+  "organization_id": "902042da-1657-51e9-b0c3-bdd052caf709",
+  "name": "Renew a boat registration",
+  "description": "Renew a Delaware boat registration, and find out what it costs.",
+  "status": "active",
+  "url": "https://de-dnrec.my.salesforce-sites.com/boatreg/",
+  "email": "DNRECBoatReg@delaware.gov",
+  "eligibility_description": "A boat registered in Delaware",
+  "application_process": "Online through the DNREC boat registration site. At a boat registration agent, such as a marina or marine store. DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916). By mail with the boat registration application.",
+  "fees_description": "Class A, under 16 feet: $20 a year or $60 for 3 years. Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years. Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years. Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years. Class 4, 65 feet or more: $120 a year or $360 for 3 years.",
+  "organization": {
+    "id": "902042da-1657-51e9-b0c3-bdd052caf709",
+    "name": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
+    "description": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control"
+  },
+  "phones": [
+    {
+      "id": "d8e31678-24cf-5ea4-a1cd-c7418c6e8988",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "number": "302-739-9916",
+      "description": "DNREC Boat Registration Office"
+    },
+    {
+      "id": "59e6510b-e46a-554f-ab18-dafbe01c5b34",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "number": "302-739-9916",
+      "description": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "851bb45c-ad98-52f6-8c6e-0be40bd94226",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "name": "DNREC Boat Registration Office",
+      "email": "DNRECBoatReg@delaware.gov"
+    }
+  ],
+  "service_areas": [
+    {
+      "id": "65d61097-e487-52c2-b419-13bac6386228",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "name": "Delaware"
+    },
+    {
+      "id": "844f9998-fa80-5d16-b859-d44a526145ca",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "name": "Delaware",
+      "description": "Census GEOID 10"
+    }
+  ],
+  "required_documents": [
+    {
+      "id": "7a07b0ec-3e12-5c55-ae4a-6716bbfe62a4",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "document": "Your current registration card or number"
+    }
+  ],
+  "cost_options": [
+    {
+      "id": "5a2ee27e-171f-5b32-82d6-dcf97262ae49",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "option": "Class A, under 16 feet: $20 a year or $60 for 3 years",
+      "amount": 20.0,
+      "currency": "USD"
+    },
+    {
+      "id": "1598d16f-82a6-58af-a747-5208a0d1adad",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "option": "Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years",
+      "amount": 40.0,
+      "currency": "USD"
+    },
+    {
+      "id": "fe314494-f9fd-5ae7-9c42-8112ee6b032a",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "option": "Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years",
+      "amount": 60.0,
+      "currency": "USD"
+    },
+    {
+      "id": "a300a116-4b00-55d1-88d4-2f34401882e9",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "option": "Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years",
+      "amount": 100.0,
+      "currency": "USD"
+    },
+    {
+      "id": "c9d3c519-61eb-589b-9b8a-14dceb4eb6dc",
+      "service_id": "63211b69-16f8-5985-9cfd-6017e74d9d13",
+      "option": "Class 4, 65 feet or more: $120 a year or $360 for 3 years",
+      "amount": 120.0,
+      "currency": "USD"
+    }
+  ]
+}
