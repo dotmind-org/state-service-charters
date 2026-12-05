@@ -1,0 +1,444 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate",
+      "@type": "PublicService",
+      "identifier": "de-0088",
+      "title": {
+        "@value": "Request a Delaware birth certificate",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Ask for a certified copy of a Delaware birth certificate, for yourself, your child or a close family member.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/organisation/office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware"
+      ],
+      "isReferencedBy": "https://go.delaware.gov/apps/s/department-of-health-and-social-services/vital-statistics/birth-certificate",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-1942"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-id",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-entitled"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/output/out-copy"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-gode",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-mail",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-dover",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-newark",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-georgetown"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/cost/cost-copy"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/birth",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/moving",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/starting-a-job"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/organisation/office-of-vital-statistics-division-of-public-health-delaware-department-of-health-and-social-services",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Office of Vital Statistics, Division of Public Health, Delaware Department of Health and Social Services",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id",
+      "@type": "Rule",
+      "identifier": "R-ID",
+      "title": {
+        "@value": "R-ID",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Every request needs a photo ID; a copy is enough by mail.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled",
+      "@type": "Rule",
+      "identifier": "R-ENTITLED",
+      "title": {
+        "@value": "R-ENTITLED",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "A request for someone other than yourself or your child needs proof of relationship, or the authorization form.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-1942",
+      "@type": "Rule",
+      "identifier": "R-1942",
+      "title": {
+        "@value": "R-1942",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "The office holds records from 1942 onward; older ones are at the Delaware Public Archives.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-id",
+      "@type": "Evidence",
+      "identifier": "EV-ID",
+      "title": {
+        "@value": "A photo ID, such as a driver's license, state ID or passport",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "A copy, if asking by mail",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-id",
+      "@type": "Requirement",
+      "identifier": "REQ-ID",
+      "title": {
+        "@value": "Photo identification",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-id"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-id"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-self",
+      "@type": "Evidence",
+      "identifier": "EV-SELF",
+      "title": {
+        "@value": "Your own or your child's record: your ID is enough",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-relation",
+      "@type": "Evidence",
+      "identifier": "EV-RELATION",
+      "title": {
+        "@value": "Proof of relationship, such as a birth or marriage certificate",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-auth",
+      "@type": "Evidence",
+      "identifier": "EV-AUTH",
+      "title": {
+        "@value": "The office's authorization form, for someone acting for you",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/requirement/req-entitled",
+      "@type": "Requirement",
+      "identifier": "REQ-ENTITLED",
+      "title": {
+        "@value": "Entitled to the record",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-self",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-relation",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/evidence/ev-auth"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/rule/r-entitled"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/output/out-copy",
+      "@type": "Output",
+      "identifier": "OUT-COPY",
+      "title": {
+        "@value": "A certified copy of the birth certificate",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-gode",
+      "@type": "Channel",
+      "identifier": "CH-GODE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online through Go DE (needs a myDelaware account)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Post",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-mail",
+      "@type": "Channel",
+      "identifier": "CH-MAIL",
+      "type": "https://www.dotmind.org/standard/channel-type/mail",
+      "description": {
+        "@value": "By mail to the Office of Vital Statistics",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-dover",
+      "@type": "Channel",
+      "identifier": "CH-DOVER",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "In person in Dover, 417 Federal Street (302-744-4549)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-newark",
+      "@type": "Channel",
+      "identifier": "CH-NEWARK",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "In person in Newark, 258 Chapman Road (302-283-7130)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/channel/ch-georgetown",
+      "@type": "Channel",
+      "identifier": "CH-GEORGETOWN",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "In person in Georgetown, 546 South Bedford Street (302-856-5495)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/cost/cost-copy",
+      "@type": "Cost",
+      "identifier": "COST-COPY",
+      "description": {
+        "@value": "$25 for each certified copy",
+        "@language": "en"
+      },
+      "hasValue": 25.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/birth",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "birth",
+      "title": {
+        "@value": "Birth",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/moving",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "moving",
+      "title": {
+        "@value": "Moving",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/event/starting-a-job",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "starting-a-job",
+      "title": {
+        "@value": "Starting a job",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-birth-certificate/service/de-birth-certificate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+# Renew a vehicle registration: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
+# x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
+
+spec: common-agent-roles/0.3
+id: blueprint-vehicle-registration-renewal
+name: Renew a vehicle registration
+interaction: renew
+description: Find out how to renew a vehicle registration, whether you need an inspection, and what to bring.
+illustrative: true
+
+signoff:
+  owner: '[OWNER: the agency official who signs off this service]'
+  decisions_only_a_person_makes:
+    - Whether a vehicle passes inspection
+    - Refunds, waivers and fee questions
+    - Every message about a registration problem
+  ai_disclosure: You're using an automated assistant. It can explain how this works and take your request, but staff decide.
+  non_digital_routes:
+    - Call [PHONE] to talk to a person
+    - Visit [OFFICES]
+  how_to_challenge: If you disagree with what was decided, reply or call us. Someone who didn't make the first decision looks at it again.
+  pause:
+    who_can_pause: '[OWNER] or the agency''s AI lead'
+    fallback_message: Our online assistant isn't available. You can still use [WEBSITE], or call [PHONE].
+
+service:
+  competent_authority:
+    - name: '[AGENCY: the state''s motor vehicle agency]'
+      area: '[STATE]'
+  area:
+    - '[STATE]'
+  requirements:
+    - id: REQ-INSURANCE
+      name: Valid insurance
+      evidence:
+        - id: EV-INSURANCE
+          name: Your insurance card
+    - id: REQ-INSPECTION
+      name: An inspection, where the state requires one
+      evidence:
+        - id: EV-INSPECTION
+          name: A passing inspection
+  outputs:
+    - id: OUT-REG
+      name: A renewed registration card and sticker
+  costs:
+    - id: COST-REG
+      description: 'Registration: [FEE]'
+    - id: COST-LATE
+      description: 'Late renewal: [LATE FEE]'
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: '[WEBSITE]'
+    - id: CH-PHONE
+      type: phone
+      description: '[PHONE]'
+    - id: CH-OFFICE
+      type: in_person
+      description: '[OFFICES]'
+  legal_sources:
+    - law
+
+sources:
+  - id: guide
+    title: 'Renew a vehicle registration: plain-language summary (blueprint)'
+    path: sources/guide.md
+  - id: law
+    title: '[LAW: the state law or regulation that governs this service]'
+    text: '[A one-line summary of what the law sets out, with a link to the law itself.]'
+
+rules:
+  - id: R-WINDOW
+    text: Registrations can be renewed up to [RENEWAL WINDOW] before they expire.
+    requirement: REQ-INSURANCE
+  - id: R-INSPECTION
+    text: '[INSPECTION RULE]'
+    requirement: REQ-INSPECTION
+
+queues:
+  - id: standard
+    name: Requests to handle
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. Staff will follow up.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+payments:
+  where_to_pay: '[WHERE TO PAY: the agency''s own payment page or office]'
+
+roles:
+  guide:
+    does: Explains the service from the sources; offers a phone number or office whenever someone wants a person.
+    uses:
+      - guide
+      - R-WINDOW
+      - R-INSPECTION
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes the request and anything the resident wants to send, and says what's still needed.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated until the agency adds checks; staff check everything.
+    uses:
+      - R-WINDOW
+      - R-INSPECTION
+    person_decides: Staff decide.
+  route:
+    does: Sends every case to a person.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff.
+    uses:
+      - R-WINDOW
+      - R-INSPECTION
+    person_decides: Staff decide.
+  communicate:
+    does: Confirms it was received.
+    uses: []
+    person_decides: Staff approve every message.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: '[OWNER] decides what to change.'
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: '[OWNER], monthly'
+
+governance:
+  risk:
+    tier: low
+    reason: '[Why this tier, in the agency''s words]'
+    opting_out: Call [PHONE] or visit [OFFICES]; the agents aren't involved.
+  impact_assessment: '[Link to the agency''s impact assessment]'
+  incidents:
+    report_to: '[OWNER] and the agency''s AI lead'
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: '[The agency''s records schedule]'
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The request
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app
+
+x-blueprint:
+  fill_in:
+    - '[STATE]'
+    - '[AGENCY]'
+    - '[PHONE]'
+    - '[OFFICES]'
+    - '[WEBSITE]'
+    - '[OWNER]'
+    - '[LAW]'
+    - '[FEE]'
+    - '[LATE FEE]'
+    - '[RENEWAL WINDOW]'
+    - '[INSPECTION RULE]'
+  note: Replace every [BRACKETED] part with the state's own facts, set illustrative to false only once the agency has signed off.

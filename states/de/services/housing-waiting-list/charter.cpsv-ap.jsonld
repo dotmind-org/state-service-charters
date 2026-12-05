@@ -1,0 +1,395 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/service/de-housing-waiting-list",
+      "@type": "PublicService",
+      "identifier": "de-0283",
+      "title": {
+        "@value": "Apply for public housing or a housing voucher",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to apply to Delaware's waiting list for public housing and Housing Choice Vouchers.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/organisation/delaware-state-housing-authority"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/location/delaware"
+      ],
+      "isReferencedBy": "https://secure.destatehousing.com/",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-income",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-update"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-income",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-household",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-contact"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/output/out-waitlist",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/output/out-offer"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-help",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-dsha",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-office"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/cost/cost-none"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/event/finding-a-home"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/organisation/delaware-state-housing-authority",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Delaware State Housing Authority",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-income",
+      "@type": "Rule",
+      "identifier": "R-INCOME",
+      "title": {
+        "@value": "R-INCOME",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Eligibility depends on household income and size; staff decide.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-update",
+      "@type": "Rule",
+      "identifier": "R-UPDATE",
+      "title": {
+        "@value": "R-UPDATE",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Applicants must keep their application up to date or may be removed from the list.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-income",
+      "@type": "Evidence",
+      "identifier": "EV-INCOME",
+      "title": {
+        "@value": "Proof of income for everyone in the household",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-income",
+      "@type": "Requirement",
+      "identifier": "REQ-INCOME",
+      "title": {
+        "@value": "A household income within the limits",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-income"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-income"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-members",
+      "@type": "Evidence",
+      "identifier": "EV-MEMBERS",
+      "title": {
+        "@value": "Names and dates of birth of household members",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-household",
+      "@type": "Requirement",
+      "identifier": "REQ-HOUSEHOLD",
+      "title": {
+        "@value": "Who lives in the household",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-members"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-contact",
+      "@type": "Evidence",
+      "identifier": "EV-CONTACT",
+      "title": {
+        "@value": "A phone number, email or address where you can be reached",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/requirement/req-contact",
+      "@type": "Requirement",
+      "identifier": "REQ-CONTACT",
+      "title": {
+        "@value": "Up-to-date contact details",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/evidence/ev-contact"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/rule/r-update"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/output/out-waitlist",
+      "@type": "Output",
+      "identifier": "OUT-WAITLIST",
+      "title": {
+        "@value": "A place on the waiting list",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/output/out-offer",
+      "@type": "Output",
+      "identifier": "OUT-OFFER",
+      "title": {
+        "@value": "An offer of housing or a voucher, when one comes up",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online at Delaware.AffordableHousing.com",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-help",
+      "@type": "Channel",
+      "identifier": "CH-HELP",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Application help line, 855-301-5920 (TTY and translation available)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-dsha",
+      "@type": "Channel",
+      "identifier": "CH-DSHA",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Delaware State Housing Authority, 302-739-4263 or 888-363-8808",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/channel/ch-office",
+      "@type": "Channel",
+      "identifier": "CH-OFFICE",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Delaware State Housing Authority, 18 The Green, Dover",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee to apply",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/event/finding-a-home",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "finding-a-home",
+      "title": {
+        "@value": "Finding a home",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-housing-waiting-list/service/de-housing-waiting-list"
+      ]
+    }
+  ]
+}

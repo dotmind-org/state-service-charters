@@ -1,0 +1,160 @@
+# Fishing and hunting licenses: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by DNREC. Facts, fees and channels must be checked by the agency, and every message, rule and
+# decision list signed off by its owner, before any use. No systems are connected: the agents
+# can't sell a license, take a payment or look up an education record.
+
+spec: common-agent-roles/0.3
+
+id: de-fishing-hunting-licenses
+name: Fishing and hunting licenses
+interaction: apply
+description: Find out which fishing, hunting or trapping license and stamps you need, and how to get them.
+illustrative: true
+
+signoff:
+  owner: "To be named by the DNREC Division of Fish and Wildlife (draft: no owner has signed off)"
+  decisions_only_a_person_makes:
+    - Whether someone can be licensed when a record is missing or in question
+    - Whether an education course from elsewhere counts
+    - Refunds and fee questions
+    - Every message that tells a resident they can't get a license
+  ai_disclosure: "You're using an automated assistant. It can explain which licenses and stamps you need and how to get them, but staff at the Division of Fish and Wildlife decide any question about your license."
+  non_digital_routes:
+    - Buy from a license agent, such as a sporting goods store
+    - Buy at the licensing desk at 89 Kings Highway SW, Dover
+    - Call the licensing coordinator to talk to a person
+  how_to_challenge: "If you disagree with what was decided, reply or call the licensing coordinator. A supervisor looks at it again."
+  pause:
+    who_can_pause: The Division of Fish and Wildlife licensing manager or DNREC's AI lead
+    fallback_message: "Our online assistant isn't available. You can still buy licenses online, from a license agent or at the licensing desk in Dover."
+  translations:
+    es:
+      ai_disclosure: "Está usando un asistente automático. Puede explicarle qué licencias y sellos necesita y cómo obtenerlos, pero el personal de la División de Pesca y Vida Silvestre decide cualquier duda sobre su licencia."
+      fallback_message: "Nuestro asistente en línea no está disponible. Puede comprar licencias en línea, con un agente autorizado o en la oficina de licencias en Dover."
+      how_to_challenge: "Si no está de acuerdo con lo decidido, responda o llame a la coordinación de licencias. Un supervisor lo revisará de nuevo."
+
+service:
+  # From public pages, December 2026. Draft: to be checked by the agency.
+  identifier: de-0208
+  described_at: https://dnrec.delaware.gov/fish-wildlife/licenses/
+  competent_authority:
+    - {name: "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control", area: Delaware}
+  area: [Delaware]
+  requirements:
+    - id: REQ-FIN
+      name: A FIN number, for anyone 16 or older fishing in tidal waters
+      evidence:
+        - {id: EV-FIN, name: "A Fisherman Information Network (FIN) number, free"}
+    - id: REQ-HUNTER-ED
+      name: Hunter education, if born after January 1, 1967
+      evidence:
+        - {id: EV-HSN, name: "A Hunter Safety Number, from a hunter education course"}
+    - id: REQ-TRAPPER-ED
+      name: Trapping education, if born after January 1, 1978
+      evidence:
+        - {id: EV-TRAPPER, name: "A trapping education course certificate"}
+  outputs:
+    - {id: OUT-LICENSE, name: "A fishing, hunting or trapping license, or a stamp"}
+  costs:
+    - {id: COST-TROUT-RES, description: "Trout stamp, residents 16 to 64: $4.20", value: 4.20, currency: USD}
+    - {id: COST-TROUT-YOUTH, description: "Trout stamp, ages 12 to 15: $2.10", value: 2.10, currency: USD}
+    - {id: COST-TROUT-NONRES, description: "Trout stamp, non-residents: $6.20", value: 6.20, currency: USD}
+    - {id: COST-WATERFOWL, description: "Delaware waterfowl stamp: $15", value: 15, currency: USD}
+    - {id: COST-FIN, description: "FIN number: free", value: 0, currency: USD}
+  channels:
+    - {id: CH-DIGITAL, type: online, description: Online through Digital DNREC}
+    - {id: CH-AGENT, type: in_person, description: "From a license agent, such as a sporting goods store"}
+    - {id: CH-DESK, type: in_person, description: "At the licensing desk, 89 Kings Highway SW, Dover"}
+    - {id: CH-PHONE, type: phone, description: "The licensing coordinator, 302-739-9918"}
+
+sources:
+  - id: fw-guide
+    title: Fishing and hunting licenses in Delaware, a plain-language summary (draft)
+    url: https://dnrec.delaware.gov/fish-wildlife/licenses/
+    path: sources/guide.md
+
+rules:
+  - id: R-FIN
+    text: Anyone 16 or older fishing in tidal waters needs a free FIN number.
+    requirement: REQ-FIN
+  - id: R-HUNTER-ED
+    text: Anyone born after January 1, 1967 needs hunter education to buy a hunting license.
+    requirement: REQ-HUNTER-ED
+  - id: R-TRAPPER-ED
+    text: Anyone born after January 1, 1978 needs trapping education to buy a trapping license.
+    requirement: REQ-TRAPPER-ED
+
+queues:
+  - id: standard
+    name: License questions
+  - id: needs_help
+    name: A person picks this up
+default_queue: needs_help
+
+messages:
+  - id: question_received
+    text: "Thanks, we've got your question. Your reference number is {case_number}. Staff at the Division of Fish and Wildlife will get back to you."
+  - id: question_received_es
+    language: es
+    text: "Gracias, recibimos su pregunta. Su número de referencia es {case_number}. El personal de la División de Pesca y Vida Silvestre le responderá."
+  - id: license_update
+    staff_only: true
+    text: "Update on {case_number}: {outcome}. {reasons}"
+
+payments:
+  where_to_pay: "Digital DNREC, a license agent, or the licensing desk in Dover"
+
+roles:
+  guide:
+    does: Explains which licenses, stamps and education are needed and where to buy them; offers the licensing coordinator whenever someone wants a person.
+    uses: [fw-guide, R-FIN, R-HUNTER-ED, R-TRAPPER-ED]
+    person_decides: The resident decides what to buy.
+  collect:
+    does: Takes a question that needs staff, such as a missing education record, with any certificate the resident has.
+    uses: [fw-guide]
+    person_decides: The resident chooses what to send. Nothing is refused.
+  verify:
+    does: Nothing automated in this draft; staff check education records.
+    uses: [R-HUNTER-ED, R-TRAPPER-ED]
+    person_decides: Staff decide whether a record or course counts.
+  route:
+    does: Sends questions to licensing staff; anything unclear goes to a person.
+    uses: []
+    person_decides: Staff can move any question.
+  prepare:
+    does: Writes a short summary of the question for staff.
+    uses: []
+    person_decides: Staff decide the answer.
+  communicate:
+    does: Confirms the question was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; answers about a license come from staff.
+  learn:
+    does: Tracks how long questions wait and whether that differs by language or channel.
+    person_decides: The licensing manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by: [language, channel]
+    reviewer: "Licensing manager, monthly (draft)"
+
+governance:
+  risk:
+    tier: low
+    reason: "Explains licenses and takes questions; staff decide anything about a person's license."
+    opting_out: "Buy from a license agent, at the licensing desk or by phone; the agents aren't involved."
+  impact_assessment: "To be completed by the agency"
+  incidents:
+    report_to: The licensing manager and DNREC's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected: [Name, "Date of birth, where education rules depend on it", Contact details]
+    shared_with: ["Nobody outside the agency, except the AI model provider under contract"]
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

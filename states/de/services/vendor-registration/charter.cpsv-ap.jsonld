@@ -1,0 +1,339 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/service/de-vendor-registration",
+      "@type": "PublicService",
+      "identifier": "de-0313",
+      "title": {
+        "@value": "Register to sell to the State",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how a business registers to hear about State contracts and to be paid by the State.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/organisation/government-support-services-delaware-office-of-management-and-budget"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware"
+      ],
+      "isReferencedBy": "https://mymarketplace.delaware.gov/vendors/vendor-registration.shtml",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-no-w9"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/requirement/req-business"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-alerts",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-supplier"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-market",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-esupplier",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-phone"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/cost/cost-none"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/event/selling-to-government"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/organisation/government-support-services-delaware-office-of-management-and-budget",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Government Support Services, Delaware Office of Management and Budget",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval",
+      "@type": "Rule",
+      "identifier": "R-NOT-APPROVAL",
+      "title": {
+        "@value": "R-NOT-APPROVAL",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Registering doesn't make a business an approved vendor or give it a contract.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-no-w9",
+      "@type": "Rule",
+      "identifier": "R-NO-W9",
+      "title": {
+        "@value": "R-NO-W9",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "The State doesn't accept Form W-9; suppliers register in the eSupplier Portal.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-tax-id",
+      "@type": "Evidence",
+      "identifier": "EV-TAX-ID",
+      "title": {
+        "@value": "Your business's tax ID and address",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-codes",
+      "@type": "Evidence",
+      "identifier": "EV-CODES",
+      "title": {
+        "@value": "The kinds of goods or services you sell",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/requirement/req-business",
+      "@type": "Requirement",
+      "identifier": "REQ-BUSINESS",
+      "title": {
+        "@value": "Business details",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-tax-id",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/evidence/ev-codes"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/rule/r-not-approval"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-alerts",
+      "@type": "Output",
+      "identifier": "OUT-ALERTS",
+      "title": {
+        "@value": "Alerts about opportunities",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/output/out-supplier",
+      "@type": "Output",
+      "identifier": "OUT-SUPPLIER",
+      "title": {
+        "@value": "A supplier record, so the State can pay you",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-market",
+      "@type": "Channel",
+      "identifier": "CH-MARKET",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "MyMarketplace vendor registration",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-esupplier",
+      "@type": "Channel",
+      "identifier": "CH-ESUPPLIER",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "The State's eSupplier Portal",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Government Support Services, 302-857-4550",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee to register",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/event/selling-to-government",
+      "@type": [
+        "Event",
+        "BusinessEvent"
+      ],
+      "identifier": "selling-to-government",
+      "title": {
+        "@value": "Selling to government",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-vendor-registration/service/de-vendor-registration"
+      ]
+    }
+  ]
+}

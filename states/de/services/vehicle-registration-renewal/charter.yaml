@@ -1,0 +1,196 @@
+# Renew a vehicle registration: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the Division of Motor Vehicles. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't renew a registration, see a record or take a payment.
+# Fees: the DMV fee page didn't show amounts when read; the $40 and $20 figures come from the DMV's
+# form MV210A (November 2025) and 21 Del. C. The agency must confirm them.
+
+spec: common-agent-roles/0.3
+id: de-vehicle-registration-renewal
+name: Renew a vehicle registration
+interaction: renew
+description: Find out how to renew a vehicle registration with the DMV, whether you need an inspection, and what to bring.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the Division of Motor Vehicles (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - Whether a vehicle passes inspection
+    - Refunds, waivers and fee questions
+    - Every message about a registration problem
+  ai_disclosure: You're using an automated assistant. It can explain when to renew and what you need, but DMV staff decide inspections and any registration question.
+  non_digital_routes:
+    - Renew at any DMV facility or its drive-thru
+    - Renew by mail with a renewal package
+    - Call a DMV facility
+  how_to_challenge: If you disagree with what was decided, reply or call us. Someone who didn't make the first decision looks at it again.
+  pause:
+    who_can_pause: The DMV manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still renew online, at any DMV drive-thru or office, or by mail.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cuándo renovar y qué necesita, pero el personal del DMV deciden las inspecciones y cualquier duda sobre el registro.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede renovar en línea, en cualquier oficina o ventanilla del DMV, o por correo.
+      how_to_challenge: Si no está de acuerdo con lo decidido, responda o llámenos. Otra persona, que no tomó la primera decisión, lo revisará de nuevo.
+
+service:
+  identifier: de-0116
+  described_at: https://dmv.de.gov/VehicleServices/registration/index.shtml
+  competent_authority:
+    - name: Division of Motor Vehicles, Delaware Department of Transportation
+      area: Delaware
+  area:
+    - Delaware
+  requirements:
+    - id: REQ-INSURANCE
+      name: Valid Delaware liability insurance
+      evidence:
+        - id: EV-INSURANCE
+          name: Your Delaware insurance card
+    - id: REQ-INSPECTION
+      name: A passing inspection, unless the vehicle is new enough
+      evidence:
+        - id: EV-INSPECTION
+          name: A passing inspection at a DMV facility
+    - id: REQ-ODOMETER
+      name: The odometer reading
+      evidence:
+        - id: EV-ODOMETER
+          name: The vehicle's odometer reading
+  outputs:
+    - id: OUT-REG
+      name: A renewed registration card and sticker
+  costs:
+    - id: COST-CAR
+      description: 'Car registration: $40 a year'
+      value: 40
+      currency: USD
+    - id: COST-LATE
+      description: 'Late renewal fee: $20'
+      value: 20
+      currency: USD
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: Online through DMV Online Services
+    - id: CH-DRIVE
+      type: in_person
+      description: Drive-thru renewal at any DMV facility
+    - id: CH-WILM
+      type: in_person
+      description: Wilmington DMV, 302-434-3200
+    - id: CH-DELCITY
+      type: in_person
+      description: Delaware City DMV, 302-326-5000
+    - id: CH-DOVER
+      type: in_person
+      description: Dover DMV, 302-744-2500
+    - id: CH-GTOWN
+      type: in_person
+      description: Georgetown DMV, 302-853-1000
+    - id: CH-MAIL
+      type: mail
+      description: By mail, for vehicles sent a renewal package
+
+sources:
+  - id: guide
+    title: Renewing a vehicle registration in Delaware, a plain-language summary (draft)
+    url: https://dmv.de.gov/VehicleServices/registration/index.shtml
+    path: sources/guide.md
+
+rules:
+  - id: R-90-DAYS
+    text: Registrations can be renewed up to 90 days before they expire.
+    requirement: REQ-INSURANCE
+  - id: R-INSPECTION
+    text: Vehicles older than the six newest model years need a passing inspection first.
+    requirement: REQ-INSPECTION
+
+queues:
+  - id: standard
+    name: Registration questions
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. DMV staff will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El personal del DMV le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+payments:
+  where_to_pay: DMV Online Services, any DMV facility or drive-thru, or by mail with a renewal package
+
+roles:
+  guide:
+    does: Explains when to renew, whether an inspection is needed and what to bring; offers a DMV facility whenever someone wants a person.
+    uses:
+      - guide
+      - R-90-DAYS
+      - R-INSPECTION
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes a question that needs staff.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; DMV staff check everything.
+    uses:
+      - R-90-DAYS
+      - R-INSPECTION
+    person_decides: DMV staff and inspectors decide.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-90-DAYS
+      - R-INSPECTION
+    person_decides: DMV staff decide every registration question.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The DMV manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: DMV manager, monthly (draft)
+
+governance:
+  risk:
+    tier: low
+    reason: Explains renewal; DMV staff decide inspections and registration questions.
+    opting_out: Renew at a DMV facility, its drive-thru or by mail; the agents aren't involved.
+  impact_assessment: To be completed by the agency
+  incidents:
+    report_to: The DMV manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The question asked
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

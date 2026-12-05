@@ -1,0 +1,383 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/service/de-foia-request",
+      "@type": "PublicService",
+      "identifier": "de-0213",
+      "title": {
+        "@value": "Ask for public records (FOIA)",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to ask a State agency for public records under the Freedom of Information Act.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/organisation/state-of-delaware-agencies-under-29-del-c-ch-100"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware"
+      ],
+      "isReferencedBy": "https://delaware.gov/freedom-of-information-act/",
+      "hasLegalResource": [
+        "https://delcode.delaware.gov/title29/c100/"
+      ],
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-15-days",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-fees"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/requirement/req-written"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/output/out-response"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-email",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-mail",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-phone"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-copies",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-admin"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/organisation/state-of-delaware-agencies-under-29-del-c-ch-100",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "State of Delaware agencies, under 29 Del. C. ch. 100",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://delcode.delaware.gov/title29/c100/",
+      "@type": "LegalResource",
+      "identifier": "foia-law",
+      "title": {
+        "@value": "29 Del. C. ch. 100, Freedom of Information Act",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written",
+      "@type": "Rule",
+      "identifier": "R-WRITTEN",
+      "title": {
+        "@value": "R-WRITTEN",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "A FOIA request must be in writing.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://delcode.delaware.gov/title29/c100/"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-15-days",
+      "@type": "Rule",
+      "identifier": "R-15-DAYS",
+      "title": {
+        "@value": "R-15-DAYS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "The agency responds within 15 business days, or says it needs more time with an estimate.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://delcode.delaware.gov/title29/c100/"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-fees",
+      "@type": "Rule",
+      "identifier": "R-FEES",
+      "title": {
+        "@value": "R-FEES",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Copy and administrative fees follow 29 Del. C. § 10003(m); staff decide them.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://delcode.delaware.gov/title29/c100/"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-form",
+      "@type": "Evidence",
+      "identifier": "EV-FORM",
+      "title": {
+        "@value": "The State's FOIA request form, online or PDF",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-detail",
+      "@type": "Evidence",
+      "identifier": "EV-DETAIL",
+      "title": {
+        "@value": "A description of the records: kind, dates, people, subject",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/requirement/req-written",
+      "@type": "Requirement",
+      "identifier": "REQ-WRITTEN",
+      "title": {
+        "@value": "A written request",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-form",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/evidence/ev-detail"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/rule/r-written"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/output/out-response",
+      "@type": "Output",
+      "identifier": "OUT-RESPONSE",
+      "title": {
+        "@value": "Records, a refusal with reasons, or a time estimate, within 15 business days",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "The State's online FOIA request form",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/email",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "E-mail",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-email",
+      "@type": "Channel",
+      "identifier": "CH-EMAIL",
+      "type": "https://www.dotmind.org/standard/channel-type/email",
+      "description": {
+        "@value": "The PDF form, emailed to the agency's FOIA coordinator",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Post",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-mail",
+      "@type": "Channel",
+      "identifier": "CH-MAIL",
+      "type": "https://www.dotmind.org/standard/channel-type/mail",
+      "description": {
+        "@value": "The PDF form, mailed to the agency",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "The agency's FOIA coordinator, listed on the State's FOIA page",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-copies",
+      "@type": "Cost",
+      "identifier": "COST-COPIES",
+      "description": {
+        "@value": "First 20 pages free; then 10 cents a page (20 cents double-sided)",
+        "@language": "en"
+      },
+      "hasValue": 0.1,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-foia-request/cost/cost-admin",
+      "@type": "Cost",
+      "identifier": "COST-ADMIN",
+      "description": {
+        "@value": "Administrative fees for requests over 1 hour of staff time",
+        "@language": "en"
+      }
+    }
+  ]
+}

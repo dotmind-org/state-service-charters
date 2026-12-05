@@ -1,0 +1,183 @@
+# Ask for public records (FOIA): a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the State's FOIA coordinators. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't submit a request, see records or decide what's released.
+
+spec: common-agent-roles/0.3
+id: de-foia-request
+name: Ask for public records (FOIA)
+interaction: request
+description: Find out how to ask a State agency for public records under the Freedom of Information Act.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the State''s FOIA coordinators (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - What records are released or withheld, and why
+    - Fees and whether to waive them
+    - Extensions of time
+    - Every message about a request
+  ai_disclosure: You're using an automated assistant. It can explain how to ask for records, how long it takes and what it may cost, but the agency's FOIA coordinator decides what's released.
+  non_digital_routes:
+    - Mail or email the PDF request form to the agency's FOIA coordinator
+    - Call the agency's FOIA coordinator
+  how_to_challenge: If an agency refuses your request or doesn't answer, you can ask the Attorney General's office to decide whether it broke the Freedom of Information Act.
+  pause:
+    who_can_pause: The FOIA manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still use the State's online FOIA form, or mail or email the PDF form.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cómo pedir registros, cuánto tarda y cuánto puede costar, pero el coordinador de FOIA de la agencia decide qué se entrega.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede usar el formulario FOIA en línea del Estado, o enviar el formulario PDF por correo o correo electrónico.
+      how_to_challenge: Si una agencia rechaza su solicitud o no responde, puede pedirle a la oficina del Fiscal General que decida si violó la Ley de Libertad de Información.
+
+service:
+  identifier: de-0213
+  described_at: https://delaware.gov/freedom-of-information-act/
+  competent_authority:
+    - name: State of Delaware agencies, under 29 Del. C. ch. 100
+      area: Delaware
+  area:
+    - Delaware
+  requirements:
+    - id: REQ-WRITTEN
+      name: A written request
+      evidence:
+        - id: EV-FORM
+          name: The State's FOIA request form, online or PDF
+        - id: EV-DETAIL
+          name: 'A description of the records: kind, dates, people, subject'
+  outputs:
+    - id: OUT-RESPONSE
+      name: Records, a refusal with reasons, or a time estimate, within 15 business days
+  costs:
+    - id: COST-COPIES
+      description: First 20 pages free; then 10 cents a page (20 cents double-sided)
+      value: 0.1
+      currency: USD
+    - id: COST-ADMIN
+      description: Administrative fees for requests over 1 hour of staff time
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: The State's online FOIA request form
+    - id: CH-EMAIL
+      type: email
+      description: The PDF form, emailed to the agency's FOIA coordinator
+    - id: CH-MAIL
+      type: mail
+      description: The PDF form, mailed to the agency
+    - id: CH-PHONE
+      type: phone
+      description: The agency's FOIA coordinator, listed on the State's FOIA page
+  legal_sources:
+    - foia-law
+
+sources:
+  - id: guide
+    title: Asking for public records under Delaware's Freedom of Information Act, a plain-language summary (draft)
+    url: https://delaware.gov/freedom-of-information-act/
+    path: sources/guide.md
+  - id: foia-law
+    title: 29 Del. C. ch. 100, Freedom of Information Act
+    url: https://delcode.delaware.gov/title29/c100/
+    text: Sets out how public records are requested, the 15-business-day response, fees, and petitions to the Attorney General. Summary only; read the law itself.
+
+rules:
+  - id: R-WRITTEN
+    text: A FOIA request must be in writing.
+    requirement: REQ-WRITTEN
+  - id: R-15-DAYS
+    text: The agency responds within 15 business days, or says it needs more time with an estimate.
+  - id: R-FEES
+    text: Copy and administrative fees follow 29 Del. C. § 10003(m); staff decide them.
+
+queues:
+  - id: standard
+    name: FOIA requests
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. The agency's FOIA coordinator will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El coordinador de FOIA de la agencia le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+payments:
+  where_to_pay: The agency that answers the request tells you how to pay
+
+roles:
+  guide:
+    does: Explains how to make a request, what to include, timing and fees; offers the agency's FOIA coordinator whenever someone wants a person.
+    uses:
+      - guide
+      - R-WRITTEN
+      - R-15-DAYS
+      - R-FEES
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes the request text for the coordinator.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; FOIA staff check everything.
+    uses:
+      - R-WRITTEN
+      - R-15-DAYS
+    person_decides: The FOIA coordinator decides what's released.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-WRITTEN
+      - R-15-DAYS
+    person_decides: The FOIA coordinator decides every response.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The FOIA manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: FOIA manager, monthly (draft)
+
+governance:
+  risk:
+    tier: low
+    reason: Explains the process; the FOIA coordinator decides every request.
+    opting_out: Use the online form, or mail or email the PDF form; the agents aren't involved.
+  impact_assessment: To be completed by the agency
+  incidents:
+    report_to: The FOIA manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The records asked for
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

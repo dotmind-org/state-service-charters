@@ -1,0 +1,188 @@
+# Apply for public housing or a housing voucher: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the Delaware State Housing Authority. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't see, submit or change an application.
+
+spec: common-agent-roles/0.3
+id: de-housing-waiting-list
+name: Apply for public housing or a housing voucher
+interaction: apply
+description: Find out how to apply to Delaware's waiting list for public housing and Housing Choice Vouchers.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the Delaware State Housing Authority (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - Whether a household is eligible
+    - Preferences and place on the waiting list
+    - Offers of housing or a voucher
+    - Removing an application from the list
+    - Every message that tells a resident about their application
+  ai_disclosure: You're using an automated assistant. It can explain how to apply and how the waiting list works, but housing authority staff decide who is eligible and who is offered housing.
+  non_digital_routes:
+    - Call 855-301-5920 for help applying
+    - Call or visit the Delaware State Housing Authority
+  how_to_challenge: If you disagree with what was decided, reply or call us. Someone who didn't make the first decision looks at it again.
+  pause:
+    who_can_pause: The DSHA manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still apply online, or call 855-301-5920 for help.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cómo solicitar y cómo funciona la lista de espera, pero el personal de la autoridad de vivienda deciden quién es elegible y a quién se le ofrece vivienda.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede solicitar en línea o llamar al 855-301-5920 para recibir ayuda.
+      how_to_challenge: Si no está de acuerdo con lo decidido, responda o llámenos. Otra persona, que no tomó la primera decisión, lo revisará de nuevo.
+
+service:
+  identifier: de-0283
+  described_at: https://secure.destatehousing.com/
+  competent_authority:
+    - name: Delaware State Housing Authority
+      area: Delaware
+  area:
+    - Delaware
+  life_events:
+    - Finding a home
+  requirements:
+    - id: REQ-INCOME
+      name: A household income within the limits
+      evidence:
+        - id: EV-INCOME
+          name: Proof of income for everyone in the household
+    - id: REQ-HOUSEHOLD
+      name: Who lives in the household
+      evidence:
+        - id: EV-MEMBERS
+          name: Names and dates of birth of household members
+    - id: REQ-CONTACT
+      name: Up-to-date contact details
+      evidence:
+        - id: EV-CONTACT
+          name: A phone number, email or address where you can be reached
+  outputs:
+    - id: OUT-WAITLIST
+      name: A place on the waiting list
+    - id: OUT-OFFER
+      name: An offer of housing or a voucher, when one comes up
+  costs:
+    - id: COST-NONE
+      description: No fee to apply
+      value: 0
+      currency: USD
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: Online at Delaware.AffordableHousing.com
+    - id: CH-HELP
+      type: phone
+      description: Application help line, 855-301-5920 (TTY and translation available)
+    - id: CH-DSHA
+      type: phone
+      description: Delaware State Housing Authority, 302-739-4263 or 888-363-8808
+    - id: CH-OFFICE
+      type: in_person
+      description: Delaware State Housing Authority, 18 The Green, Dover
+
+sources:
+  - id: guide
+    title: Applying for public housing or a housing voucher in Delaware, a plain-language summary (draft)
+    url: https://www.destatehousing.com/about/faq/
+    path: sources/guide.md
+
+rules:
+  - id: R-INCOME
+    text: Eligibility depends on household income and size; staff decide.
+    requirement: REQ-INCOME
+  - id: R-UPDATE
+    text: Applicants must keep their application up to date or may be removed from the list.
+    requirement: REQ-CONTACT
+
+queues:
+  - id: standard
+    name: Housing application questions
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. Housing authority staff will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El personal de la autoridad de vivienda le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+roles:
+  guide:
+    does: Explains how the shared waiting list works and how to apply and keep an application active; offers the help line whenever someone wants a person.
+    uses:
+      - guide
+      - R-INCOME
+      - R-UPDATE
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes a question that needs staff.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; DSHA staff check everything.
+    uses:
+      - R-INCOME
+      - R-UPDATE
+    person_decides: Staff decide eligibility and preferences.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-INCOME
+      - R-UPDATE
+    person_decides: Staff decide eligibility and offers.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The DSHA manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: DSHA manager, monthly (draft)
+  - id: completion_by_channel
+    max_gap: 0.05
+    group_by:
+      - channel
+    reviewer: DSHA manager, monthly (draft)
+
+governance:
+  risk:
+    tier: high
+    reason: Housing assistance is a benefit decision; staff decide eligibility and offers.
+    opting_out: Call the help line or the housing authority; the agents aren't involved.
+  impact_assessment: Required before use; to be completed by the agency (draft)
+  incidents:
+    report_to: The DSHA manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The question asked
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

@@ -1,0 +1,209 @@
+# File a claim for unemployment insurance: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the Division of Unemployment Insurance. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't file a claim, see one, or decide anything about it.
+# Agents never ask for a Social Security number: residents give it only in the Department's own claim system.
+
+spec: common-agent-roles/0.3
+id: de-unemployment-claim
+name: File a claim for unemployment insurance
+interaction: apply
+description: Find out how to file a first claim for unemployment insurance, and what you'll need.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the Division of Unemployment Insurance (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - Whether a claim is approved, and the benefit amount
+    - Whether someone is able, available and looking for work
+    - Overpayments and penalties
+    - Every message that tells a resident about their claim
+  ai_disclosure: You're using an automated assistant. It can explain how to file and what you'll need, but staff at the Division of Unemployment Insurance decide every claim.
+  non_digital_routes:
+    - File at a local unemployment insurance office
+    - Call 302-761-8446 to talk to a person
+  how_to_challenge: If you disagree with a decision, you can appeal in writing within 10 calendar days. A different person, an appeals referee, hears it.
+  pause:
+    who_can_pause: The unemployment insurance manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still file online, at a local office, or by calling 302-761-8446.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cómo presentar su solicitud y qué necesita, pero el personal de la División de Seguro de Desempleo decide cada solicitud.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede presentar su solicitud en línea, en una oficina local o llamando al 302-761-8446.
+      how_to_challenge: Si no está de acuerdo con una decisión, puede apelar por escrito dentro de 10 días calendario. Otra persona, un árbitro de apelaciones, la revisa.
+
+service:
+  identifier: de-0302
+  described_at: https://uics.delawareworks.com/Forms/Form_WL1
+  competent_authority:
+    - name: Division of Unemployment Insurance, Delaware Department of Labor
+      area: Delaware
+  area:
+    - Delaware
+  life_events:
+    - Losing a job
+  requirements:
+    - id: REQ-NO-FAULT
+      name: Out of work through no fault of your own
+      evidence:
+        - id: EV-SEPARATION
+          name: What happened when the job ended
+    - id: REQ-WAGES
+      name: Enough wages in the base period
+      evidence:
+        - id: EV-STUBS
+          name: Check stubs or W-2 forms
+        - id: EV-OTHER-WAGES
+          name: Details of work in another state, federal or military work
+    - id: REQ-AVAILABLE
+      name: Able and available to work, and looking
+      evidence:
+        - id: EV-WORK-SEARCH
+          name: A record of your work search
+    - id: REQ-IDENTITY
+      name: Identity and work authorization
+      evidence:
+        - id: EV-SSN-CARD
+          name: Your Social Security card
+        - id: EV-WORK-AUTH
+          name: Work authorization, if you're an authorized worker
+  outputs:
+    - id: OUT-DETERMINATION
+      name: A monetary determination letter
+    - id: OUT-DECISION
+      name: A decision on the claim
+  costs:
+    - id: COST-NONE
+      description: No fee to file
+      value: 0
+      currency: USD
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: Online through the Department of Labor's claim site
+    - id: CH-WILM
+      type: in_person
+      description: Wilmington office, 4425 North Market Street
+    - id: CH-NEWARK
+      type: in_person
+      description: Newark office, 252 Chapman Road, Suite 252
+    - id: CH-DOVER
+      type: in_person
+      description: Dover office, 655 South Bay Road, Suite 2H
+    - id: CH-GTOWN
+      type: in_person
+      description: Georgetown office, 8 Georgetown Plaza, Suite 2
+    - id: CH-PHONE
+      type: phone
+      description: Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)
+
+sources:
+  - id: guide
+    title: Filing a claim for unemployment insurance in Delaware, a plain-language summary (draft)
+    url: https://labor.delaware.gov/divisions/unemployment-insurance/claimant-faqs/
+    path: sources/guide.md
+
+rules:
+  - id: R-NO-FAULT
+    text: Benefits are for people out of work through no fault of their own; staff decide.
+    requirement: REQ-NO-FAULT
+  - id: R-WAGES
+    text: Whether someone qualifies depends on base-period wages; staff decide.
+    requirement: REQ-WAGES
+  - id: R-APPEAL
+    text: Anyone can appeal a decision in writing within 10 calendar days.
+  - id: R-NO-SSN
+    text: Agents never ask for a Social Security number; it goes only into the Department's own claim system.
+
+queues:
+  - id: standard
+    name: Claim questions
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. Staff at the Division of Unemployment Insurance will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El personal de la División de Seguro de Desempleo le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+roles:
+  guide:
+    does: Explains who can claim, what to have ready and the ways to file; offers a phone number or office whenever someone wants a person.
+    uses:
+      - guide
+      - R-NO-FAULT
+      - R-WAGES
+      - R-APPEAL
+      - R-NO-SSN
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes a question that needs staff; never asks for a Social Security number.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; unemployment insurance staff check everything.
+    uses:
+      - R-NO-FAULT
+      - R-WAGES
+    person_decides: Staff decide every claim.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-NO-FAULT
+      - R-WAGES
+    person_decides: Staff decide every claim and every payment.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The unemployment insurance manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: unemployment insurance manager, monthly (draft)
+  - id: completion_by_channel
+    max_gap: 0.05
+    group_by:
+      - channel
+    reviewer: unemployment insurance manager, monthly (draft)
+
+governance:
+  risk:
+    tier: high
+    reason: Unemployment benefits are a benefit decision with due-process rights; staff decide every claim.
+    opting_out: File by phone or at a local office; the agents aren't involved.
+  impact_assessment: Required before use; to be completed by the agency (draft)
+  incidents:
+    report_to: The unemployment insurance manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The question asked
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

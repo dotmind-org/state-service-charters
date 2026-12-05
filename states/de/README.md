@@ -1,0 +1,59 @@
+# Delaware
+
+**Drafts, written by dotmind from public web pages in December 2026. No agency has reviewed them.**
+Fees, phone numbers, offices and rules can be wrong or out of date. Each charter is marked
+`illustrative: true` and says "draft" in its owner field.
+
+## Inventory
+
+`inventory.json` and `inventory.csv` list 318 services from the State's public listings, the
+[Go DE services directory](https://go.delaware.gov/services-directory/search?query=all) and
+[Delaware.gov Online Services](https://delaware.gov/guides/online-services/), fetched December 4, 2026.
+Each has its agency, a link and a guess at the kind of interaction. 129 are payments, and 61 of those
+are school payment pages: one pattern, one charter. `inventory.cpsv-ap.jsonld` is the same list as
+CPSV-AP linked data; it passes the CPSV-AP 3.2.0 SHACL shapes. It's not an official list: check each
+entry with the agency.
+
+## Draft charters
+
+16 services, two or three for each kind of interaction, from eleven offices in eight departments.
+
+| Service | Kind | Agency | Risk tier |
+| --- | --- | --- | --- |
+| [File a claim for unemployment insurance](services/unemployment-claim/charter.yaml) | apply | Division of Unemployment Insurance (DOL) | high |
+| [Weekly unemployment claims](services/unemployment-weekly-claims/charter.yaml) | apply ¹ | Division of Unemployment Insurance (DOL) | high |
+| [Apply for public housing or a housing voucher](services/housing-waiting-list/charter.yaml) | apply | Delaware State Housing Authority | high |
+| [Fishing and hunting licenses](services/fishing-hunting-licenses/charter.yaml) | apply | Division of Fish and Wildlife (DNREC) | low |
+| [Register a boat](services/boat-registration/charter.yaml) | apply ¹ | Division of Fish and Wildlife (DNREC) | low |
+| [Register to sell to the State](services/vendor-registration/charter.yaml) | apply ¹ | Government Support Services (OMB) | low |
+| [Renew a boat registration](services/boat-registration-renewal/charter.yaml) | renew | Division of Fish and Wildlife (DNREC) | low |
+| [Renew a vehicle registration](services/vehicle-registration-renewal/charter.yaml) | renew | Division of Motor Vehicles (DelDOT) | low |
+| [Pay a bill from DNREC](services/dnrec-billing/charter.yaml) | pay | DNREC | low |
+| [Request a Delaware birth certificate](services/birth-certificate/charter.yaml) | request | Office of Vital Statistics (DHSS) | medium |
+| [Ask for public records (FOIA)](services/foia-request/charter.yaml) | request | Every State agency | low |
+| [Check on a state income tax refund](services/tax-refund-status/charter.yaml) | request ¹ | Division of Revenue (Finance) | medium |
+| [Find licensed child care](services/child-care-search/charter.yaml) | request ¹ | Office of Child Care Licensing (DOE) | low |
+| [Make a complaint about a child care provider](services/child-care-complaint/charter.yaml) | report | Office of Child Care Licensing (DOE) | high |
+| [Report a work injury](services/workers-comp-first-report/charter.yaml) | report | Office of Workers' Compensation (DOL) | medium |
+| [Reserve a campsite or cabin in a state park](services/state-park-camping/charter.yaml) | book | Division of Parks and Recreation (DNREC) | low |
+
+¹ The inventory calls these "register", "find" or "account". A charter has six kinds of interaction
+(apply, renew, pay, request, report, book), so registering is filed as apply, finding something out as
+request, and an account as apply.
+
+Each folder has `charter.yaml`, `sources/guide.md` (a plain-language summary of the public pages, with
+their addresses; agents answer from this and nothing else) and `charter.cpsv-ap.jsonld`.
+
+No state systems are connected. Agents working from these charters can explain, take a question or
+request, and pass it to staff. They never move money, and a person makes every decision. Where a
+service's own system asks for a Social Security number, the charter says agents never ask for it.
+
+## What the agency should check first
+
+- **Vehicle registration fees.** The DMV fee page didn't show amounts when read. The $40 and $20 come
+  from a DMV form dated November 2025 and the Delaware Code.
+- **DNREC billing.** The public pages say little about the billing portal; this is the thinnest draft.
+- **FOIA.** There's no single number to call: each agency has its own FOIA coordinator.
+- **Housing.** The waiting list is shared by five housing authorities; this draft is written for the
+  Delaware State Housing Authority's part.
+- **Spanish.** The Spanish texts are dotmind's own translations and need checking by a native speaker.

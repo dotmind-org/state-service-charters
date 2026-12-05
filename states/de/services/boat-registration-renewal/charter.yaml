@@ -1,0 +1,186 @@
+# Renew a boat registration: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the DNREC Division of Fish and Wildlife. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't register a boat, take a payment or see a record.
+
+spec: common-agent-roles/0.3
+id: de-boat-registration-renewal
+name: Renew a boat registration
+interaction: renew
+description: Renew a Delaware boat registration, and find out what it costs.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the DNREC Division of Fish and Wildlife (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - Refunds and fee questions
+    - Any change of owner or boat details
+    - Every message about a registration problem
+  ai_disclosure: You're using an automated assistant. It can explain how to renew and what it costs, but DNREC staff decide any question about your registration.
+  non_digital_routes:
+    - Renew at a boat registration agent
+    - Renew at the DNREC Boat Registration Office in Dover
+    - Call 302-739-9916
+  how_to_challenge: If you disagree with what was decided, reply or call us. Someone who didn't make the first decision looks at it again.
+  pause:
+    who_can_pause: The boat registration manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still renew online, at a registration agent or at the office in Dover.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cómo renovar y cuánto cuesta, pero el personal de DNREC decide cualquier duda sobre su registro.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede renovar en línea, con un agente de registro o en la oficina de Dover.
+      how_to_challenge: Si no está de acuerdo con lo decidido, responda o llámenos. Otra persona, que no tomó la primera decisión, lo revisará de nuevo.
+
+service:
+  identifier: de-0271
+  described_at: https://de-dnrec.my.salesforce-sites.com/boatreg/
+  competent_authority:
+    - name: Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control
+      area: Delaware
+  area:
+    - Delaware
+  requirements:
+    - id: REQ-CURRENT
+      name: A boat registered in Delaware
+      evidence:
+        - id: EV-CARD
+          name: Your current registration card or number
+  outputs:
+    - id: OUT-CARD
+      name: A new registration card and decals
+  costs:
+    - id: COST-A
+      description: 'Class A, under 16 feet: $20 a year or $60 for 3 years'
+      value: 20
+      currency: USD
+    - id: COST-1
+      description: 'Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years'
+      value: 40
+      currency: USD
+    - id: COST-2
+      description: 'Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years'
+      value: 60
+      currency: USD
+    - id: COST-3
+      description: 'Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years'
+      value: 100
+      currency: USD
+    - id: COST-4
+      description: 'Class 4, 65 feet or more: $120 a year or $360 for 3 years'
+      value: 120
+      currency: USD
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: Online through the DNREC boat registration site
+    - id: CH-AGENT
+      type: in_person
+      description: At a boat registration agent, such as a marina or marine store
+    - id: CH-DOVER
+      type: in_person
+      description: DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)
+    - id: CH-MAIL
+      type: mail
+      description: By mail with the boat registration application
+
+sources:
+  - id: guide
+    title: Renewing a Delaware boat registration, a plain-language summary (draft)
+    url: https://dnrec.delaware.gov/fish-wildlife/boating/registration
+    path: sources/guide.md
+
+rules:
+  - id: R-SEASON
+    text: Renewals for a season open on October 1 of the year before.
+    requirement: REQ-CURRENT
+  - id: R-RECEIPT
+    text: An online renewal receipt is proof of registration until the decals arrive.
+
+queues:
+  - id: standard
+    name: Boat registration questions
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. DNREC staff will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El personal de DNREC le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+payments:
+  where_to_pay: The DNREC boat registration site, a registration agent, or the Dover office
+
+roles:
+  guide:
+    does: Explains when and how to renew and what it costs; offers the registration office whenever someone wants a person.
+    uses:
+      - guide
+      - R-SEASON
+      - R-RECEIPT
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes a question that needs staff.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; boat registration staff check everything.
+    uses:
+      - R-SEASON
+      - R-RECEIPT
+    person_decides: Staff decide any registration question.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-SEASON
+      - R-RECEIPT
+    person_decides: Staff decide any registration question.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The boat registration manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: boat registration manager, monthly (draft)
+
+governance:
+  risk:
+    tier: low
+    reason: Explains registration and takes questions; staff decide anything about a person's registration.
+    opting_out: Register by mail, at an agent or at the Dover office; the agents aren't involved.
+  impact_assessment: To be completed by the agency
+  incidents:
+    report_to: The boat registration manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - Boat details, if given
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

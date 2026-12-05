@@ -1,0 +1,346 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search",
+      "@type": "PublicService",
+      "identifier": "de-0155",
+      "title": {
+        "@value": "Find licensed child care",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to search for licensed child care in Delaware and read a provider's licensing history.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/organisation/office-of-child-care-licensing-delaware-department-of-education"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware"
+      ],
+      "isReferencedBy": "https://education.delaware.gov/families/birth-age-5/occl/search_for_licensed_child_care/",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-safety"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/requirement/req-area"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/output/out-list"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-search",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ncc",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ks",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-cff"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/cost/cost-none"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/having-a-baby",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/childcare"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/organisation/office-of-child-care-licensing-delaware-department-of-education",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Office of Child Care Licensing, Delaware Department of Education",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed",
+      "@type": "Rule",
+      "identifier": "R-LICENSED",
+      "title": {
+        "@value": "R-LICENSED",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Only licensed providers are listed; a provider not listed isn't licensed.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-safety",
+      "@type": "Rule",
+      "identifier": "R-SAFETY",
+      "title": {
+        "@value": "R-SAFETY",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone describing danger to a child is told to call 911, and anyone describing abuse or neglect is given 1-800-292-9582; a person is alerted either way.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/evidence/ev-area",
+      "@type": "Evidence",
+      "identifier": "EV-AREA",
+      "title": {
+        "@value": "Your town or ZIP code, and the child's age",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/requirement/req-area",
+      "@type": "Requirement",
+      "identifier": "REQ-AREA",
+      "title": {
+        "@value": "Where and what kind of care",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/evidence/ev-area"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/rule/r-licensed"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/output/out-list",
+      "@type": "Output",
+      "identifier": "OUT-LIST",
+      "title": {
+        "@value": "Licensed providers and their recent licensing history",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-search",
+      "@type": "Channel",
+      "identifier": "CH-SEARCH",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "OCCL's online child care search",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ncc",
+      "@type": "Channel",
+      "identifier": "CH-PHONE-NCC",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Office of Child Care Licensing, New Castle County, 302-892-5800",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-phone-ks",
+      "@type": "Channel",
+      "identifier": "CH-PHONE-KS",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Office of Child Care Licensing, Kent and Sussex, 302-739-5487 or 1-800-822-2236",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/channel/ch-cff",
+      "@type": "Channel",
+      "identifier": "CH-CFF",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Children & Families First, for a list of providers, 1-800-734-2388",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/having-a-baby",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "having-a-baby",
+      "title": {
+        "@value": "Having a baby",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/event/childcare",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "childcare",
+      "title": {
+        "@value": "Childcare",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-search/service/de-child-care-search"
+      ]
+    }
+  ]
+}

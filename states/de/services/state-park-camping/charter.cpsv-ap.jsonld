@@ -1,0 +1,348 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/service/de-state-park-camping",
+      "@type": "PublicService",
+      "identifier": "de-0146",
+      "title": {
+        "@value": "Reserve a campsite or cabin in a state park",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to reserve a campsite, cabin, cottage or yurt in a Delaware state park, and the change and cancellation rules.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/organisation/division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware"
+      ],
+      "isReferencedBy": "https://destateparks.com/Reservations",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-cancel",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-stay"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/requirement/req-booking"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/output/out-confirmation"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-call"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-change",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-site",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-cabin",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-late"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/organisation/division-of-parks-and-recreation-delaware-department-of-natural-resources-and-environmental-control",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Division of Parks and Recreation, Delaware Department of Natural Resources and Environmental Control",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window",
+      "@type": "Rule",
+      "identifier": "R-WINDOW",
+      "title": {
+        "@value": "R-WINDOW",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Bookings open one year before the arrival date.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-cancel",
+      "@type": "Rule",
+      "identifier": "R-CANCEL",
+      "title": {
+        "@value": "R-CANCEL",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Cancellation fees depend on the kind of site and how far ahead; staff decide any exception.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-stay",
+      "@type": "Rule",
+      "identifier": "R-STAY",
+      "title": {
+        "@value": "R-STAY",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Up to 14 days in any 21-day period at each park.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-dates",
+      "@type": "Evidence",
+      "identifier": "EV-DATES",
+      "title": {
+        "@value": "Your arrival date and number of nights",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-park",
+      "@type": "Evidence",
+      "identifier": "EV-PARK",
+      "title": {
+        "@value": "The park and kind of site",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/requirement/req-booking",
+      "@type": "Requirement",
+      "identifier": "REQ-BOOKING",
+      "title": {
+        "@value": "A booking with dates and a site",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-dates",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/evidence/ev-park"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/rule/r-window"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/output/out-confirmation",
+      "@type": "Output",
+      "identifier": "OUT-CONFIRMATION",
+      "title": {
+        "@value": "A reservation confirmation",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online at destateparks.com",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/channel/ch-call",
+      "@type": "Channel",
+      "identifier": "CH-CALL",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "The reservations call center, 1-877-987-2757",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-change",
+      "@type": "Cost",
+      "identifier": "COST-CHANGE",
+      "description": {
+        "@value": "First change free, then $10 a change",
+        "@language": "en"
+      },
+      "hasValue": 10.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-site",
+      "@type": "Cost",
+      "identifier": "COST-CANCEL-SITE",
+      "description": {
+        "@value": "Cancelling a campsite more than 30 days ahead: $10",
+        "@language": "en"
+      },
+      "hasValue": 10.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-cancel-cabin",
+      "@type": "Cost",
+      "identifier": "COST-CANCEL-CABIN",
+      "description": {
+        "@value": "Cancelling a cabin more than 30 days ahead: $35",
+        "@language": "en"
+      },
+      "hasValue": 35.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-state-park-camping/cost/cost-late",
+      "@type": "Cost",
+      "identifier": "COST-LATE",
+      "description": {
+        "@value": "Cancelling within 30 days: one night's fee",
+        "@language": "en"
+      }
+    }
+  ]
+}

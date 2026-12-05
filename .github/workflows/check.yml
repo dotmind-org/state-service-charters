@@ -1,0 +1,12 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r tools/requirements.txt
+      - run: python tools/validate_charter.py blueprints/*/charter.yaml states/*/services/*/charter.yaml
+      - run: for f in blueprints/*/charter.yaml states/*/services/*/charter.yaml; do python tools/export_cpsv_ap.py "$f" > /dev/null; done

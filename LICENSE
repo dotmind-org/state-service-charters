@@ -1,0 +1,14 @@
+# Licence
+
+Except where noted below, the content of this repository (the charters, source summaries, inventories,
+blueprints and prose) is licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, adapt and build on it, including commercially, as long as you give credit:
+"State Service Charters, by dotmind (dotmind.org)", with a link to
+https://github.com/dotmind-org/state-service-charters, and say if you changed anything.
+
+The files in `tools/` and `schema/` are licensed under the Apache License 2.0 (`LICENSE-CODE`).
+
+Facts about each service come from the responsible agency's public pages, which each charter links to.
+This repository is not official information from any government.

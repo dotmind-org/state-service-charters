@@ -1,0 +1,198 @@
+# Weekly unemployment claims: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the Division of Unemployment Insurance. Facts, fees and channels must be checked by the agency, and every message,
+# rule and decision list signed off by its owner, before any use. No systems are connected:
+# the agents can't file a claim, see one, or decide anything about it.
+# Agents never ask for a Social Security number: residents give it only in the Department's own claim system.
+
+spec: common-agent-roles/0.3
+id: de-unemployment-weekly-claims
+name: Weekly unemployment claims
+interaction: apply
+description: Find out how to file your weekly claim for unemployment benefits, and what to report.
+illustrative: true
+
+signoff:
+  owner: 'To be named by the Division of Unemployment Insurance (draft: no owner has signed off)'
+  decisions_only_a_person_makes:
+    - Whether a week is paid, and how much
+    - Backdating a missed week
+    - Overpayments and penalties
+    - Every message that tells a resident about a payment
+  ai_disclosure: You're using an automated assistant. It can explain how to file weekly claims and what to report, but staff at the Division of Unemployment Insurance decide every payment.
+  non_digital_routes:
+    - File weekly claims by phone through TeleBenefits
+    - Call 302-761-8446 to talk to a person
+  how_to_challenge: If you disagree with a decision, you can appeal in writing within 10 calendar days. A different person, an appeals referee, hears it.
+  pause:
+    who_can_pause: The unemployment insurance manager or the agency's AI lead
+    fallback_message: Our online assistant isn't available. You can still file weekly claims online or by TeleBenefits at 302-761-6576.
+  translations:
+    es:
+      ai_disclosure: Está usando un asistente automático. Puede explicarle cómo presentar reclamos semanales y qué reportar, pero el personal de la División de Seguro de Desempleo decide cada pago.
+      fallback_message: Nuestro asistente en línea no está disponible. Puede presentar sus reclamos semanales en línea o por TeleBenefits al 302-761-6576.
+      how_to_challenge: Si no está de acuerdo con una decisión, puede apelar por escrito dentro de 10 días calendario. Otra persona, un árbitro de apelaciones, la revisa.
+
+service:
+  identifier: de-0301
+  described_at: https://ocs.delawareworks.com/ACCOUNT/LOGIN
+  competent_authority:
+    - name: Division of Unemployment Insurance, Delaware Department of Labor
+      area: Delaware
+  area:
+    - Delaware
+  life_events:
+    - Losing a job
+  requirements:
+    - id: REQ-WEEKLY
+      name: A weekly claim for each week
+      evidence:
+        - id: EV-WEEKLY
+          name: The weekly pay authorization, online or by TeleBenefits
+    - id: REQ-EARNINGS
+      name: All earnings that week reported
+      evidence:
+        - id: EV-EARNINGS
+          name: What you earned or were paid that week
+    - id: REQ-SEARCH
+      name: Looking for work
+      evidence:
+        - id: EV-WORK-SEARCH
+          name: A record of your work search
+  outputs:
+    - id: OUT-PAYMENT
+      name: A weekly benefit payment, if staff approve it
+  costs:
+    - id: COST-NONE
+      description: No fee
+      value: 0
+      currency: USD
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: Online through the claimant portal
+    - id: CH-TELE
+      type: phone
+      description: TeleBenefits, 302-761-6576 or 800-794-3032
+    - id: CH-WILM
+      type: in_person
+      description: Wilmington office, 4425 North Market Street
+    - id: CH-NEWARK
+      type: in_person
+      description: Newark office, 252 Chapman Road, Suite 252
+    - id: CH-DOVER
+      type: in_person
+      description: Dover office, 655 South Bay Road, Suite 2H
+    - id: CH-GTOWN
+      type: in_person
+      description: Georgetown office, 8 Georgetown Plaza, Suite 2
+    - id: CH-PHONE
+      type: phone
+      description: Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)
+
+sources:
+  - id: guide
+    title: Filing weekly unemployment claims in Delaware, a plain-language summary (draft)
+    url: https://labor.delaware.gov/divisions/unemployment-insurance/claimant-faqs/
+    path: sources/guide.md
+
+rules:
+  - id: R-WEEKLY
+    text: A weekly claim is filed for every week, even before the first payment.
+    requirement: REQ-WEEKLY
+  - id: R-EARNINGS
+    text: All earnings in the week are reported; staff decide how they affect payment.
+    requirement: REQ-EARNINGS
+  - id: R-NO-SSN
+    text: Agents never ask for a Social Security number or PIN.
+
+queues:
+  - id: standard
+    name: Weekly claim questions
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. Staff at the Division of Unemployment Insurance will follow up.
+  - id: received_es
+    language: es
+    text: Gracias, recibimos su mensaje. Su número de referencia es {case_number}. El personal de la División de Seguro de Desempleo le responderá.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+roles:
+  guide:
+    does: Explains how and when to file weekly claims and what to report; offers TeleBenefits or a person whenever asked.
+    uses:
+      - guide
+      - R-WEEKLY
+      - R-EARNINGS
+      - R-NO-SSN
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes a question that needs staff, such as a missed week; never asks for a Social Security number or PIN.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated in this draft; unemployment insurance staff check everything.
+    uses:
+      - R-WEEKLY
+      - R-EARNINGS
+    person_decides: Staff decide every payment.
+  route:
+    does: Sends every case to a person; nothing is screened out automatically.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff of what was asked and what was sent.
+    uses:
+      - R-WEEKLY
+      - R-EARNINGS
+    person_decides: Staff decide every payment.
+  communicate:
+    does: Confirms it was received, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; anything about the outcome comes from staff.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: The unemployment insurance manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: unemployment insurance manager, monthly (draft)
+  - id: completion_by_channel
+    max_gap: 0.05
+    group_by:
+      - channel
+    reviewer: unemployment insurance manager, monthly (draft)
+
+governance:
+  risk:
+    tier: high
+    reason: Unemployment benefits are a benefit decision with due-process rights; staff decide every claim.
+    opting_out: File by phone or at a local office; the agents aren't involved.
+  impact_assessment: Required before use; to be completed by the agency (draft)
+  incidents:
+    report_to: The unemployment insurance manager and the agency's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The question asked
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

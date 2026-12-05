@@ -1,0 +1,291 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/service/de-dnrec-billing",
+      "@type": "PublicService",
+      "identifier": "de-0100",
+      "title": {
+        "@value": "Pay a bill from DNREC",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to pay a bill from the Department of Natural Resources and Environmental Control, and who to ask about it.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/organisation/delaware-department-of-natural-resources-and-environmental-control"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware"
+      ],
+      "isReferencedBy": "https://dnrecbilling.dnrec.delaware.gov/",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-money"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/requirement/req-bill"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/output/out-receipt"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-phone",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-program"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/cost/cost-bill"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/organisation/delaware-department-of-natural-resources-and-environmental-control",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Delaware Department of Natural Resources and Environmental Control",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions",
+      "@type": "Rule",
+      "identifier": "R-QUESTIONS",
+      "title": {
+        "@value": "R-QUESTIONS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Questions about a bill go to the program named on it; staff decide any change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-money",
+      "@type": "Rule",
+      "identifier": "R-MONEY",
+      "title": {
+        "@value": "R-MONEY",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Agents never take payments, refunds or payment plans; they send residents to the portal or staff.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/evidence/ev-bill",
+      "@type": "Evidence",
+      "identifier": "EV-BILL",
+      "title": {
+        "@value": "The bill, with its details",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/requirement/req-bill",
+      "@type": "Requirement",
+      "identifier": "REQ-BILL",
+      "title": {
+        "@value": "A DNREC bill",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/evidence/ev-bill"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/rule/r-questions"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/output/out-receipt",
+      "@type": "Output",
+      "identifier": "OUT-RECEIPT",
+      "title": {
+        "@value": "A payment receipt",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "DNREC's billing portal, with Pay with Go DE",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "DNREC, 302-739-9000",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/channel/ch-program",
+      "@type": "Channel",
+      "identifier": "CH-PROGRAM",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "The DNREC program named on the bill",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-dnrec-billing/cost/cost-bill",
+      "@type": "Cost",
+      "identifier": "COST-BILL",
+      "description": {
+        "@value": "The amount on the bill",
+        "@language": "en"
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/service/de-tax-refund-status",
+      "@type": "PublicService",
+      "identifier": "de-0223",
+      "title": {
+        "@value": "Check on a state income tax refund",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to check on a Delaware personal income tax refund, and how long refunds take.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/organisation/division-of-revenue-delaware-department-of-finance"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware"
+      ],
+      "processingTime": "P12W",
+      "isReferencedBy": "https://tax.delaware.gov/rptp/portal/individual/checkrefundstatus/",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-texts"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/requirement/req-filed"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/output/out-status"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-portal",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-phone"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/cost/cost-none"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/organisation/division-of-revenue-delaware-department-of-finance",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Division of Revenue, Delaware Department of Finance",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn",
+      "@type": "Rule",
+      "identifier": "R-NO-SSN",
+      "title": {
+        "@value": "R-NO-SSN",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Agents never ask for a Social Security number, ITIN or refund amount; residents enter them only in the Taxpayer Portal.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-texts",
+      "@type": "Rule",
+      "identifier": "R-NO-TEXTS",
+      "title": {
+        "@value": "R-NO-TEXTS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "The Division of Revenue doesn't send text messages about refunds.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/evidence/ev-return",
+      "@type": "Evidence",
+      "identifier": "EV-RETURN",
+      "title": {
+        "@value": "Your return, with the refund amount, kept by you",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/requirement/req-filed",
+      "@type": "Requirement",
+      "identifier": "REQ-FILED",
+      "title": {
+        "@value": "A filed Delaware return",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/evidence/ev-return"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/rule/r-no-ssn"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/output/out-status",
+      "@type": "Output",
+      "identifier": "OUT-STATUS",
+      "title": {
+        "@value": "The refund's status, from the Taxpayer Portal",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-portal",
+      "@type": "Channel",
+      "identifier": "CH-PORTAL",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "The Delaware Taxpayer Portal at tax.delaware.gov",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Division of Revenue, 302-577-8200 or 800-292-7826",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-tax-refund-status/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    }
+  ]
+}

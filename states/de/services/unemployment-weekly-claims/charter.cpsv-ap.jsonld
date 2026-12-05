@@ -1,0 +1,432 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/service/de-unemployment-weekly-claims",
+      "@type": "PublicService",
+      "identifier": "de-0301",
+      "title": {
+        "@value": "Weekly unemployment claims",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how to file your weekly claim for unemployment benefits, and what to report.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/organisation/division-of-unemployment-insurance-delaware-department-of-labor"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware"
+      ],
+      "isReferencedBy": "https://ocs.delawareworks.com/ACCOUNT/LOGIN",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-no-ssn"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-weekly",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-earnings",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-search"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/output/out-payment"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-tele",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-wilm",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-newark",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-dover",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-gtown",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-phone"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/cost/cost-none"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/event/losing-a-job"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/organisation/division-of-unemployment-insurance-delaware-department-of-labor",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Division of Unemployment Insurance, Delaware Department of Labor",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly",
+      "@type": "Rule",
+      "identifier": "R-WEEKLY",
+      "title": {
+        "@value": "R-WEEKLY",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "A weekly claim is filed for every week, even before the first payment.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings",
+      "@type": "Rule",
+      "identifier": "R-EARNINGS",
+      "title": {
+        "@value": "R-EARNINGS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "All earnings in the week are reported; staff decide how they affect payment.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-no-ssn",
+      "@type": "Rule",
+      "identifier": "R-NO-SSN",
+      "title": {
+        "@value": "R-NO-SSN",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Agents never ask for a Social Security number or PIN.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-weekly",
+      "@type": "Evidence",
+      "identifier": "EV-WEEKLY",
+      "title": {
+        "@value": "The weekly pay authorization, online or by TeleBenefits",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-weekly",
+      "@type": "Requirement",
+      "identifier": "REQ-WEEKLY",
+      "title": {
+        "@value": "A weekly claim for each week",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-weekly"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-weekly"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-earnings",
+      "@type": "Evidence",
+      "identifier": "EV-EARNINGS",
+      "title": {
+        "@value": "What you earned or were paid that week",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-earnings",
+      "@type": "Requirement",
+      "identifier": "REQ-EARNINGS",
+      "title": {
+        "@value": "All earnings that week reported",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-earnings"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/rule/r-earnings"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-work-search",
+      "@type": "Evidence",
+      "identifier": "EV-WORK-SEARCH",
+      "title": {
+        "@value": "A record of your work search",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/requirement/req-search",
+      "@type": "Requirement",
+      "identifier": "REQ-SEARCH",
+      "title": {
+        "@value": "Looking for work",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/evidence/ev-work-search"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/output/out-payment",
+      "@type": "Output",
+      "identifier": "OUT-PAYMENT",
+      "title": {
+        "@value": "A weekly benefit payment, if staff approve it",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online through the claimant portal",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-tele",
+      "@type": "Channel",
+      "identifier": "CH-TELE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "TeleBenefits, 302-761-6576 or 800-794-3032",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-wilm",
+      "@type": "Channel",
+      "identifier": "CH-WILM",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Wilmington office, 4425 North Market Street",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-newark",
+      "@type": "Channel",
+      "identifier": "CH-NEWARK",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Newark office, 252 Chapman Road, Suite 252",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-dover",
+      "@type": "Channel",
+      "identifier": "CH-DOVER",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Dover office, 655 South Bay Road, Suite 2H",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-gtown",
+      "@type": "Channel",
+      "identifier": "CH-GTOWN",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Georgetown office, 8 Georgetown Plaza, Suite 2",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Unemployment insurance office, 302-761-8446 (weekdays 8 to 4)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/event/losing-a-job",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "losing-a-job",
+      "title": {
+        "@value": "Losing a job",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-unemployment-weekly-claims/service/de-unemployment-weekly-claims"
+      ]
+    }
+  ]
+}

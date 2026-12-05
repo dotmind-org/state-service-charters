@@ -1,0 +1,344 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/service/de-workers-comp-first-report",
+      "@type": "PublicService",
+      "identifier": "de-0288",
+      "title": {
+        "@value": "Report a work injury (workers' compensation)",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out how a work injury is reported, by the worker and by the employer.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/organisation/office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware"
+      ],
+      "isReferencedBy": "https://industrialaffairs.delaware.gov/workers-compensation",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-worker",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-911"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/requirement/req-report"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/output/out-case"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-wilm",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-dover",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-office"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/cost/cost-none"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/organisation/office-of-workers-compensation-division-of-industrial-affairs-delaware-department-of-labor",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Office of Workers' Compensation, Division of Industrial Affairs, Delaware Department of Labor",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days",
+      "@type": "Rule",
+      "identifier": "R-10-DAYS",
+      "title": {
+        "@value": "R-10-DAYS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Employers file the First Report within 10 days of knowing about the injury, however minor.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-worker",
+      "@type": "Rule",
+      "identifier": "R-WORKER",
+      "title": {
+        "@value": "R-WORKER",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Workers tell their employer as soon as possible, in writing.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-911",
+      "@type": "Rule",
+      "identifier": "R-911",
+      "title": {
+        "@value": "R-911",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone describing a serious injury happening now is told to call 911, and a person is alerted.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-what",
+      "@type": "Evidence",
+      "identifier": "EV-WHAT",
+      "title": {
+        "@value": "What happened, when and where",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-employer",
+      "@type": "Evidence",
+      "identifier": "EV-EMPLOYER",
+      "title": {
+        "@value": "The employer and its insurance carrier",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/requirement/req-report",
+      "@type": "Requirement",
+      "identifier": "REQ-REPORT",
+      "title": {
+        "@value": "The injury reported",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-what",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/evidence/ev-employer"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/rule/r-10-days"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/output/out-case",
+      "@type": "Output",
+      "identifier": "OUT-CASE",
+      "title": {
+        "@value": "An Office of Workers' Compensation case file",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Employers file online",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-wilm",
+      "@type": "Channel",
+      "identifier": "CH-WILM",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Office of Workers' Compensation, Wilmington, 302-761-8200",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-dover",
+      "@type": "Channel",
+      "identifier": "CH-DOVER",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Office of Workers' Compensation, Dover, 302-422-1392",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/channel/ch-office",
+      "@type": "Channel",
+      "identifier": "CH-OFFICE",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "Office of Workers' Compensation, 4425 North Market Street, Wilmington",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-workers-comp-first-report/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee to report",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    }
+  ]
+}

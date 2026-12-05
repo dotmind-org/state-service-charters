@@ -1,0 +1,444 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/service/de-boat-registration",
+      "@type": "PublicService",
+      "identifier": "de-0101",
+      "title": {
+        "@value": "Register a boat",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Register a motorboat in Delaware for the first time, and find out what you need to bring.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/location/delaware"
+      ],
+      "isReferencedBy": "https://dnrec.delaware.gov/fish-wildlife/boating/registration",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/rule/r-who",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/rule/r-ownership"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-ownership",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-hin",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-id"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/output/out-card"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-agent",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-dover",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-mail"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-a",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-1",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-2",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-3",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-4",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-ramp"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/rule/r-who",
+      "@type": "Rule",
+      "identifier": "R-WHO",
+      "title": {
+        "@value": "R-WHO",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Motorboats mainly used in Delaware must be registered here.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/rule/r-ownership",
+      "@type": "Rule",
+      "identifier": "R-OWNERSHIP",
+      "title": {
+        "@value": "R-OWNERSHIP",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Registration needs proof of ownership, the Hull Identification Number and ID.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-mco",
+      "@type": "Evidence",
+      "identifier": "EV-MCO",
+      "title": {
+        "@value": "The manufacturer's certificate of origin, for a new boat",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-title",
+      "@type": "Evidence",
+      "identifier": "EV-TITLE",
+      "title": {
+        "@value": "The original title from another state",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-sale",
+      "@type": "Evidence",
+      "identifier": "EV-SALE",
+      "title": {
+        "@value": "The previous registration and a notarized bill of sale",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-ownership",
+      "@type": "Requirement",
+      "identifier": "REQ-OWNERSHIP",
+      "title": {
+        "@value": "Proof you own the boat",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-mco",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-title",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-sale"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/rule/r-ownership"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-hin",
+      "@type": "Evidence",
+      "identifier": "EV-HIN",
+      "title": {
+        "@value": "A photo or pencil rubbing of the Hull Identification Number",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-hin",
+      "@type": "Requirement",
+      "identifier": "REQ-HIN",
+      "title": {
+        "@value": "The Hull Identification Number",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-hin"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-id",
+      "@type": "Evidence",
+      "identifier": "EV-ID",
+      "title": {
+        "@value": "A driver's license or passport",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/requirement/req-id",
+      "@type": "Requirement",
+      "identifier": "REQ-ID",
+      "title": {
+        "@value": "Your identity",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/evidence/ev-id"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/output/out-card",
+      "@type": "Output",
+      "identifier": "OUT-CARD",
+      "title": {
+        "@value": "A registration card and decals",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online through the DNREC boat registration site",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-agent",
+      "@type": "Channel",
+      "identifier": "CH-AGENT",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "At a boat registration agent, such as a marina or marine store",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-dover",
+      "@type": "Channel",
+      "identifier": "CH-DOVER",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "DNREC Boat Registration Office, 89 Kings Highway, Dover (302-739-9916)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/mail",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Post",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/channel/ch-mail",
+      "@type": "Channel",
+      "identifier": "CH-MAIL",
+      "type": "https://www.dotmind.org/standard/channel-type/mail",
+      "description": {
+        "@value": "By mail with the boat registration application",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-a",
+      "@type": "Cost",
+      "identifier": "COST-A",
+      "description": {
+        "@value": "Class A, under 16 feet: $20 a year or $60 for 3 years",
+        "@language": "en"
+      },
+      "hasValue": 20.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-1",
+      "@type": "Cost",
+      "identifier": "COST-1",
+      "description": {
+        "@value": "Class 1, 16 to under 26 feet: $40 a year or $120 for 3 years",
+        "@language": "en"
+      },
+      "hasValue": 40.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-2",
+      "@type": "Cost",
+      "identifier": "COST-2",
+      "description": {
+        "@value": "Class 2, 26 to under 40 feet: $60 a year or $180 for 3 years",
+        "@language": "en"
+      },
+      "hasValue": 60.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-3",
+      "@type": "Cost",
+      "identifier": "COST-3",
+      "description": {
+        "@value": "Class 3, 40 to under 65 feet: $100 a year or $300 for 3 years",
+        "@language": "en"
+      },
+      "hasValue": 100.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-4",
+      "@type": "Cost",
+      "identifier": "COST-4",
+      "description": {
+        "@value": "Class 4, 65 feet or more: $120 a year or $360 for 3 years",
+        "@language": "en"
+      },
+      "hasValue": 120.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-boat-registration/cost/cost-ramp",
+      "@type": "Cost",
+      "identifier": "COST-RAMP",
+      "description": {
+        "@value": "Tidal Access Boat Ramp Certificate: $35",
+        "@language": "en"
+      },
+      "hasValue": 35.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    }
+  ]
+}

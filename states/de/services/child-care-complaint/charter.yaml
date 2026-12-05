@@ -1,0 +1,150 @@
+# Child care complaint: a DRAFT AI Service Charter (Common Agent Roles 0.3),
+# from the State Service Charters catalog.
+# Drafted by dotmind from public pages (see sources/guide.md), not by the agency, and not reviewed
+# by the Office of Child Care Licensing. Facts and channels must be checked by the agency, and every
+# message, rule and decision list signed off by its owner, before any use. No systems are connected.
+# Safety first: anyone describing danger or abuse is told to call 911 or the 24-hour child abuse
+# report line, and a person is alerted.
+
+spec: common-agent-roles/0.3
+
+id: de-child-care-complaint
+name: Make a complaint about a child care provider
+interaction: report
+description: Tell the Office of Child Care Licensing if you think a licensed child care provider isn't following the rules.
+illustrative: true
+
+signoff:
+  owner: "To be named by the Office of Child Care Licensing (draft: no owner has signed off)"
+  decisions_only_a_person_makes:
+    - Whether and how a complaint is investigated
+    - Whether a provider broke a licensing rule
+    - Passing a complaint to the Division of Family Services or the Institutional Abuse Unit
+    - Every message that tells a resident what was found
+  ai_disclosure: "You're using an automated assistant. It can take your complaint and explain what happens next, but staff at the Office of Child Care Licensing decide what's done. If a child is in danger, call 911."
+  non_digital_routes:
+    - "Call 302-892-5800 in New Castle County"
+    - "Call 302-739-5487 or 1-800-822-2236 in Kent and Sussex counties"
+  how_to_challenge: "If you disagree with what was decided, reply or call the Office of Child Care Licensing. A supervisor looks at it again."
+  pause:
+    who_can_pause: The Office of Child Care Licensing manager or the Department of Education's AI lead
+    fallback_message: "Our online assistant isn't available. You can make a complaint by phone. If a child is in danger, call 911. To report abuse, call 1-800-292-9582."
+  translations:
+    es:
+      ai_disclosure: "Está usando un asistente automático. Puede recibir su queja y explicarle qué sigue, pero el personal de la Oficina de Licencias de Cuidado Infantil decide qué se hace. Si un niño está en peligro, llame al 911."
+      fallback_message: "Nuestro asistente en línea no está disponible. Puede presentar su queja por teléfono. Si un niño está en peligro, llame al 911. Para reportar abuso, llame al 1-800-292-9582."
+      how_to_challenge: "Si no está de acuerdo con lo decidido, responda o llame a la Oficina de Licencias de Cuidado Infantil. Un supervisor lo revisará de nuevo."
+
+service:
+  # From public pages, December 2026. Draft: to be checked by the agency.
+  identifier: de-0153
+  described_at: https://education.delaware.gov/families/birth-age-5/occl/occl-forms/make_a_complaint_online/
+  competent_authority:
+    - {name: "Office of Child Care Licensing, Delaware Department of Education", area: Delaware}
+  area: [Delaware]
+  life_events: [Having a baby, Childcare]
+  requirements:
+    - id: REQ-PROVIDER
+      name: Which provider, and what happened
+      evidence:
+        - {id: EV-PROVIDER, name: "The provider's name and address"}
+        - {id: EV-WHAT, name: "What happened, and when"}
+  outputs:
+    - {id: OUT-REFERENCE, name: A complaint reference number}
+    - {id: OUT-FINDINGS, name: "Written results, once staff have looked into it"}
+  costs:
+    - {id: COST-NONE, description: No fee to make a complaint, value: 0, currency: USD}
+  channels:
+    - {id: CH-ONLINE, type: online, description: "Online, and can be confidential"}
+    - {id: CH-PHONE-NCC, type: phone, description: "New Castle County, 302-892-5800"}
+    - {id: CH-PHONE-KS, type: phone, description: "Kent and Sussex counties, 302-739-5487 or 1-800-822-2236"}
+  legal_sources: [occl-reg]
+
+sources:
+  - id: occl-guide
+    title: Making a complaint about a child care provider, a plain-language summary (draft)
+    url: https://education.delaware.gov/families/birth-age-5/occl/
+    path: sources/guide.md
+  - id: occl-reg
+    title: "14 DE Admin. Code 933, Delaware Early Care and Education and School-Age Centers"
+    url: https://regulations.delaware.gov/AdminCode/title14/900/933.shtml
+    text: "Section 12 sets out how the Office of Child Care Licensing investigates complaints, including unannounced visits and written results. Summary only; read the regulation itself."
+
+rules:
+  - id: R-SAFETY
+    text: Anyone describing danger to a child is told to call 911, and anyone describing abuse or neglect is given the 24-hour report line, 1-800-292-9582; a person is alerted either way.
+  - id: R-SCOPE
+    text: OCCL looks into possible breaches of licensing rules, not money disagreements or personal disputes.
+  - id: R-DETAILS
+    text: A complaint needs the provider and what happened; anything missing can follow later.
+    requirement: REQ-PROVIDER
+
+queues:
+  - id: standard
+    name: Complaints to look into
+  - id: needs_help
+    name: A person picks this up now
+default_queue: needs_help
+
+messages:
+  - id: complaint_received
+    text: "Thanks, we've got your complaint. Your reference number is {case_number}. Staff at the Office of Child Care Licensing will decide what happens next. If a child is in danger, call 911. To report abuse or neglect, call 1-800-292-9582 at any time."
+  - id: complaint_received_es
+    language: es
+    text: "Gracias, recibimos su queja. Su número de referencia es {case_number}. El personal de la Oficina de Licencias de Cuidado Infantil decidirá qué sigue. Si un niño está en peligro, llame al 911. Para reportar abuso o negligencia, llame al 1-800-292-9582 a cualquier hora."
+  - id: complaint_update
+    staff_only: true
+    text: "Update on complaint {case_number}: {outcome}. {reasons}"
+
+roles:
+  guide:
+    does: Explains what OCCL can look into and how; sends anyone describing danger or abuse to 911 or the 24-hour report line.
+    uses: [occl-guide, R-SAFETY, R-SCOPE]
+    person_decides: The resident decides whether to complain. Emergencies and abuse go to 911 and the report line, not the assistant.
+  collect:
+    does: Takes the complaint and anything the resident wants to add.
+    uses: [occl-guide, R-DETAILS]
+    person_decides: The resident chooses what to send. Nothing is refused; details can follow later.
+  verify:
+    does: Nothing automated in this draft; staff read every complaint.
+    uses: [R-SCOPE]
+    person_decides: Staff decide whether a complaint is about the licensing rules.
+  route:
+    does: Sends every complaint to a person; nothing is screened out automatically.
+    uses: [R-SAFETY]
+    person_decides: Staff decide every next step, including passing a complaint on.
+  prepare:
+    does: Writes a short summary for staff of what was reported.
+    uses: [R-DETAILS]
+    person_decides: Staff decide whether to investigate and what was found.
+  communicate:
+    does: Confirms the complaint was received, with the 911 and report-line numbers, in English or Spanish.
+    uses: []
+    person_decides: Staff approve every message; results come from staff.
+  learn:
+    does: Tracks how long complaints wait and whether that differs by language or channel.
+    person_decides: The OCCL manager decides what to change.
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by: [language, channel]
+    reviewer: "OCCL manager, monthly (draft)"
+
+governance:
+  risk:
+    tier: high
+    reason: "Complaints can involve children's safety; staff read and decide every one."
+    opting_out: "Complain by phone; the agents aren't involved."
+  impact_assessment: "Required before use; to be completed by the agency (draft)"
+  incidents:
+    report_to: The OCCL manager and the Department of Education's AI lead
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: The agency's records schedule for this service
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected: [The provider, What was reported, "Contact details, unless confidential"]
+    shared_with: ["The Division of Family Services or Institutional Abuse Unit, when staff decide", "The AI model provider under contract"]
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app

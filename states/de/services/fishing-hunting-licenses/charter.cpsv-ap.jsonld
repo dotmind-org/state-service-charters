@@ -1,0 +1,432 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/service/de-fishing-hunting-licenses",
+      "@type": "PublicService",
+      "identifier": "de-0208",
+      "title": {
+        "@value": "Fishing and hunting licenses",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Find out which fishing, hunting or trapping license and stamps you need, and how to get them.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware"
+      ],
+      "isReferencedBy": "https://dnrec.delaware.gov/fish-wildlife/licenses/",
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-fin",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-hunter-ed",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-trapper-ed"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/output/out-license"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-digital",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-agent",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-desk",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-phone"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-res",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-youth",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-nonres",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-waterfowl",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-fin"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/organisation/division-of-fish-and-wildlife-delaware-department-of-natural-resources-and-environmental-control",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Division of Fish and Wildlife, Delaware Department of Natural Resources and Environmental Control",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin",
+      "@type": "Rule",
+      "identifier": "R-FIN",
+      "title": {
+        "@value": "R-FIN",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone 16 or older fishing in tidal waters needs a free FIN number.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed",
+      "@type": "Rule",
+      "identifier": "R-HUNTER-ED",
+      "title": {
+        "@value": "R-HUNTER-ED",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone born after January 1, 1967 needs hunter education to buy a hunting license.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed",
+      "@type": "Rule",
+      "identifier": "R-TRAPPER-ED",
+      "title": {
+        "@value": "R-TRAPPER-ED",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone born after January 1, 1978 needs trapping education to buy a trapping license.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-fin",
+      "@type": "Evidence",
+      "identifier": "EV-FIN",
+      "title": {
+        "@value": "A Fisherman Information Network (FIN) number, free",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-fin",
+      "@type": "Requirement",
+      "identifier": "REQ-FIN",
+      "title": {
+        "@value": "A FIN number, for anyone 16 or older fishing in tidal waters",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-fin"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-fin"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-hsn",
+      "@type": "Evidence",
+      "identifier": "EV-HSN",
+      "title": {
+        "@value": "A Hunter Safety Number, from a hunter education course",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-hunter-ed",
+      "@type": "Requirement",
+      "identifier": "REQ-HUNTER-ED",
+      "title": {
+        "@value": "Hunter education, if born after January 1, 1967",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-hsn"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-hunter-ed"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-trapper",
+      "@type": "Evidence",
+      "identifier": "EV-TRAPPER",
+      "title": {
+        "@value": "A trapping education course certificate",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/requirement/req-trapper-ed",
+      "@type": "Requirement",
+      "identifier": "REQ-TRAPPER-ED",
+      "title": {
+        "@value": "Trapping education, if born after January 1, 1978",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/evidence/ev-trapper"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/rule/r-trapper-ed"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/output/out-license",
+      "@type": "Output",
+      "identifier": "OUT-LICENSE",
+      "title": {
+        "@value": "A fishing, hunting or trapping license, or a stamp",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-digital",
+      "@type": "Channel",
+      "identifier": "CH-DIGITAL",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online through Digital DNREC",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/in_person",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "In person",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-agent",
+      "@type": "Channel",
+      "identifier": "CH-AGENT",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "From a license agent, such as a sporting goods store",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-desk",
+      "@type": "Channel",
+      "identifier": "CH-DESK",
+      "type": "https://www.dotmind.org/standard/channel-type/in_person",
+      "description": {
+        "@value": "At the licensing desk, 89 Kings Highway SW, Dover",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/channel/ch-phone",
+      "@type": "Channel",
+      "identifier": "CH-PHONE",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "The licensing coordinator, 302-739-9918",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-res",
+      "@type": "Cost",
+      "identifier": "COST-TROUT-RES",
+      "description": {
+        "@value": "Trout stamp, residents 16 to 64: $4.20",
+        "@language": "en"
+      },
+      "hasValue": 4.2,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-youth",
+      "@type": "Cost",
+      "identifier": "COST-TROUT-YOUTH",
+      "description": {
+        "@value": "Trout stamp, ages 12 to 15: $2.10",
+        "@language": "en"
+      },
+      "hasValue": 2.1,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-trout-nonres",
+      "@type": "Cost",
+      "identifier": "COST-TROUT-NONRES",
+      "description": {
+        "@value": "Trout stamp, non-residents: $6.20",
+        "@language": "en"
+      },
+      "hasValue": 6.2,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-waterfowl",
+      "@type": "Cost",
+      "identifier": "COST-WATERFOWL",
+      "description": {
+        "@value": "Delaware waterfowl stamp: $15",
+        "@language": "en"
+      },
+      "hasValue": 15.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-fishing-hunting-licenses/cost/cost-fin",
+      "@type": "Cost",
+      "identifier": "COST-FIN",
+      "description": {
+        "@value": "FIN number: free",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    }
+  ]
+}

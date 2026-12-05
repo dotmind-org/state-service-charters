@@ -1,0 +1,390 @@
+{
+  "@context": {
+    "m8g": "http://data.europa.eu/m8g/",
+    "cpsv": "http://purl.org/vocab/cpsv#",
+    "dct": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "eli": "http://data.europa.eu/eli/ontology#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PublicService": "cpsv:PublicService",
+    "PublicOrganisation": "m8g:PublicOrganisation",
+    "Requirement": "m8g:Requirement",
+    "Evidence": "m8g:Evidence",
+    "Output": "m8g:Output",
+    "Cost": "m8g:Cost",
+    "Channel": "m8g:Channel",
+    "Rule": "cpsv:Rule",
+    "LegalResource": "eli:LegalResource",
+    "Event": "m8g:Event",
+    "LifeEvent": "m8g:LifeEvent",
+    "BusinessEvent": "m8g:BusinessEvent",
+    "Location": "dct:Location",
+    "Concept": "skos:Concept",
+    "identifier": "dct:identifier",
+    "title": "dct:title",
+    "description": "dct:description",
+    "prefLabel": "skos:prefLabel",
+    "geographicName": "locn:geographicName",
+    "spatial": {
+      "@id": "dct:spatial",
+      "@type": "@id"
+    },
+    "hasCompetentAuthority": {
+      "@id": "m8g:hasCompetentAuthority",
+      "@type": "@id"
+    },
+    "processingTime": {
+      "@id": "m8g:processingTime",
+      "@type": "xsd:duration"
+    },
+    "holdsRequirement": {
+      "@id": "m8g:holdsRequirement",
+      "@type": "@id"
+    },
+    "hasSupportingEvidence": {
+      "@id": "m8g:hasSupportingEvidence",
+      "@type": "@id"
+    },
+    "fulfils": {
+      "@id": "m8g:fulfils",
+      "@type": "@id"
+    },
+    "follows": {
+      "@id": "cpsv:follows",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "cpsv:implements",
+      "@type": "@id"
+    },
+    "hasLegalResource": {
+      "@id": "m8g:hasLegalResource",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "cpsv:produces",
+      "@type": "@id"
+    },
+    "hasCost": {
+      "@id": "m8g:hasCost",
+      "@type": "@id"
+    },
+    "hasValue": {
+      "@id": "m8g:hasValue",
+      "@type": "xsd:double"
+    },
+    "currency": {
+      "@id": "m8g:currency",
+      "@type": "@id"
+    },
+    "ifAccessedThrough": {
+      "@id": "m8g:ifAccessedThrough",
+      "@type": "@id"
+    },
+    "hasChannel": {
+      "@id": "m8g:hasChannel",
+      "@type": "@id"
+    },
+    "type": {
+      "@id": "dct:type",
+      "@type": "@id"
+    },
+    "isGroupedBy": {
+      "@id": "m8g:isGroupedBy",
+      "@type": "@id"
+    },
+    "relatedService": {
+      "@id": "m8g:relatedService",
+      "@type": "@id"
+    },
+    "hasRelatedService": {
+      "@id": "m8g:hasRelatedService",
+      "@type": "@id"
+    },
+    "requires": {
+      "@id": "dct:requires",
+      "@type": "@id"
+    },
+    "isReferencedBy": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/service/de-child-care-complaint",
+      "@type": "PublicService",
+      "identifier": "de-0153",
+      "title": {
+        "@value": "Make a complaint about a child care provider",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Tell the Office of Child Care Licensing if you think a licensed child care provider isn't following the rules.",
+        "@language": "en"
+      },
+      "hasCompetentAuthority": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/organisation/office-of-child-care-licensing-delaware-department-of-education"
+      ],
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/location/delaware"
+      ],
+      "isReferencedBy": "https://education.delaware.gov/families/birth-age-5/occl/occl-forms/make_a_complaint_online/",
+      "hasLegalResource": [
+        "https://regulations.delaware.gov/AdminCode/title14/900/933.shtml"
+      ],
+      "follows": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-safety",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-scope",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-details"
+      ],
+      "holdsRequirement": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/requirement/req-provider"
+      ],
+      "produces": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/output/out-reference",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/output/out-findings"
+      ],
+      "hasChannel": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-online",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-phone-ncc",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-phone-ks"
+      ],
+      "hasCost": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/cost/cost-none"
+      ],
+      "isGroupedBy": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/event/having-a-baby",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/event/childcare"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/location/delaware",
+      "@type": "Location",
+      "geographicName": {
+        "@value": "Delaware",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/organisation/office-of-child-care-licensing-delaware-department-of-education",
+      "@type": "PublicOrganisation",
+      "prefLabel": {
+        "@value": "Office of Child Care Licensing, Delaware Department of Education",
+        "@language": "en"
+      },
+      "spatial": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/location/delaware"
+      ]
+    },
+    {
+      "@id": "https://regulations.delaware.gov/AdminCode/title14/900/933.shtml",
+      "@type": "LegalResource",
+      "identifier": "occl-reg",
+      "title": {
+        "@value": "14 DE Admin. Code 933, Delaware Early Care and Education and School-Age Centers",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-safety",
+      "@type": "Rule",
+      "identifier": "R-SAFETY",
+      "title": {
+        "@value": "R-SAFETY",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "Anyone describing danger to a child is told to call 911, and anyone describing abuse or neglect is given the 24-hour report line, 1-800-292-9582; a person is alerted either way.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://regulations.delaware.gov/AdminCode/title14/900/933.shtml"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-scope",
+      "@type": "Rule",
+      "identifier": "R-SCOPE",
+      "title": {
+        "@value": "R-SCOPE",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "OCCL looks into possible breaches of licensing rules, not money disagreements or personal disputes.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://regulations.delaware.gov/AdminCode/title14/900/933.shtml"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-details",
+      "@type": "Rule",
+      "identifier": "R-DETAILS",
+      "title": {
+        "@value": "R-DETAILS",
+        "@language": "en"
+      },
+      "description": {
+        "@value": "A complaint needs the provider and what happened; anything missing can follow later.",
+        "@language": "en"
+      },
+      "implements": [
+        "https://regulations.delaware.gov/AdminCode/title14/900/933.shtml"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/evidence/ev-provider",
+      "@type": "Evidence",
+      "identifier": "EV-PROVIDER",
+      "title": {
+        "@value": "The provider's name and address",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/evidence/ev-what",
+      "@type": "Evidence",
+      "identifier": "EV-WHAT",
+      "title": {
+        "@value": "What happened, and when",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/requirement/req-provider",
+      "@type": "Requirement",
+      "identifier": "REQ-PROVIDER",
+      "title": {
+        "@value": "Which provider, and what happened",
+        "@language": "en"
+      },
+      "hasSupportingEvidence": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/evidence/ev-provider",
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/evidence/ev-what"
+      ],
+      "fulfils": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/rule/r-details"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/output/out-reference",
+      "@type": "Output",
+      "identifier": "OUT-REFERENCE",
+      "title": {
+        "@value": "A complaint reference number",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/output/out-findings",
+      "@type": "Output",
+      "identifier": "OUT-FINDINGS",
+      "title": {
+        "@value": "Written results, once staff have looked into it",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/online",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Website",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-online",
+      "@type": "Channel",
+      "identifier": "CH-ONLINE",
+      "type": "https://www.dotmind.org/standard/channel-type/online",
+      "description": {
+        "@value": "Online, and can be confidential",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://www.dotmind.org/standard/channel-type/phone",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Telephone",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-phone-ncc",
+      "@type": "Channel",
+      "identifier": "CH-PHONE-NCC",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "New Castle County, 302-892-5800",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/channel/ch-phone-ks",
+      "@type": "Channel",
+      "identifier": "CH-PHONE-KS",
+      "type": "https://www.dotmind.org/standard/channel-type/phone",
+      "description": {
+        "@value": "Kent and Sussex counties, 302-739-5487 or 1-800-822-2236",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/currency/USD",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "USD",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/cost/cost-none",
+      "@type": "Cost",
+      "identifier": "COST-NONE",
+      "description": {
+        "@value": "No fee to make a complaint",
+        "@language": "en"
+      },
+      "hasValue": 0.0,
+      "currency": "http://publications.europa.eu/resource/authority/currency/USD"
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/event/having-a-baby",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "having-a-baby",
+      "title": {
+        "@value": "Having a baby",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/service/de-child-care-complaint"
+      ]
+    },
+    {
+      "@id": "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/event/childcare",
+      "@type": [
+        "Event",
+        "LifeEvent"
+      ],
+      "identifier": "childcare",
+      "title": {
+        "@value": "Childcare",
+        "@language": "en"
+      },
+      "hasRelatedService": [
+        "https://github.com/dotmind-org/state-service-charters/states/de/services/de-child-care-complaint/service/de-child-care-complaint"
+      ]
+    }
+  ]
+}

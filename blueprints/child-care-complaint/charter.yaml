@@ -1,0 +1,175 @@
+# Make a complaint about a child care provider: a BLUEPRINT for an AI Service Charter (Common Agent Roles 0.3).
+# State-neutral. Written by dotmind. Every [BRACKETED] part is for the state to fill in;
+# x-blueprint.fill_in lists them. Not for use until the agency has checked and signed it off.
+
+spec: common-agent-roles/0.3
+id: blueprint-child-care-complaint
+name: Make a complaint about a child care provider
+interaction: report
+description: Tell the state's child care licensing office if you think a licensed provider isn't following the rules.
+illustrative: true
+
+signoff:
+  owner: '[OWNER: the agency official who signs off this service]'
+  decisions_only_a_person_makes:
+    - Whether and how a complaint is investigated
+    - Whether a provider broke a licensing rule
+    - Passing a complaint to child protective services
+    - Every message that tells a resident what was found
+  ai_disclosure: You're using an automated assistant. It can explain how this works and take your request, but staff decide.
+  non_digital_routes:
+    - Call [PHONE] to talk to a person
+    - Visit [OFFICES]
+  how_to_challenge: If you disagree with what was decided, reply or call us. Someone who didn't make the first decision looks at it again.
+  pause:
+    who_can_pause: '[OWNER] or the agency''s AI lead'
+    fallback_message: Our online assistant isn't available. You can still use [WEBSITE], or call [PHONE].
+
+service:
+  competent_authority:
+    - name: '[AGENCY: the state''s child care licensing office]'
+      area: '[STATE]'
+  area:
+    - '[STATE]'
+  life_events:
+    - Having a baby
+    - Childcare
+  requirements:
+    - id: REQ-PROVIDER
+      name: Which provider, and what happened
+      evidence:
+        - id: EV-PROVIDER
+          name: The provider's name and address
+        - id: EV-WHAT
+          name: What happened, and when
+  outputs:
+    - id: OUT-REFERENCE
+      name: A complaint reference number
+    - id: OUT-FINDINGS
+      name: Written results, once staff have looked into it
+  costs:
+    - id: COST-NONE
+      description: No fee to make a complaint
+  channels:
+    - id: CH-ONLINE
+      type: online
+      description: '[WEBSITE]'
+    - id: CH-PHONE
+      type: phone
+      description: '[PHONE]'
+    - id: CH-OFFICE
+      type: in_person
+      description: '[OFFICES]'
+  legal_sources:
+    - law
+
+sources:
+  - id: guide
+    title: 'Make a complaint about a child care provider: plain-language summary (blueprint)'
+    path: sources/guide.md
+  - id: law
+    title: '[LAW: the state law or regulation that governs this service]'
+    text: '[A one-line summary of what the law sets out, with a link to the law itself.]'
+
+rules:
+  - id: R-SAFETY
+    text: Anyone describing danger to a child is told to call 911, and anyone describing abuse or neglect is given [ABUSE LINE]; a person is alerted either way.
+  - id: R-SCOPE
+    text: The licensing office looks into possible breaches of licensing rules, not money disagreements or personal disputes.
+  - id: R-DETAILS
+    text: A complaint needs the provider and what happened; anything missing can follow later.
+    requirement: REQ-PROVIDER
+
+queues:
+  - id: standard
+    name: Requests to handle
+  - id: needs_help
+    name: A person picks this up
+
+default_queue: needs_help
+
+messages:
+  - id: received
+    text: Thanks, we've got your message. Your reference number is {case_number}. Staff will follow up.
+  - id: update
+    staff_only: true
+    text: 'Update on {case_number}: {outcome}. {reasons}'
+
+roles:
+  guide:
+    does: Explains the service from the sources; offers a phone number or office whenever someone wants a person.
+    uses:
+      - guide
+      - R-SAFETY
+      - R-SCOPE
+      - R-DETAILS
+    person_decides: The resident decides whether and how to go ahead.
+  collect:
+    does: Takes the request and anything the resident wants to send, and says what's still needed.
+    uses:
+      - guide
+    person_decides: The resident chooses what to send. Nothing is refused; items can follow later.
+  verify:
+    does: Nothing automated until the agency adds checks; staff check everything.
+    uses:
+      - R-SAFETY
+      - R-SCOPE
+    person_decides: Staff decide.
+  route:
+    does: Sends every case to a person.
+    uses: []
+    person_decides: Staff can move any case.
+  prepare:
+    does: Writes a short summary for staff.
+    uses:
+      - R-SAFETY
+      - R-SCOPE
+    person_decides: Staff decide.
+  communicate:
+    does: Confirms it was received.
+    uses: []
+    person_decides: Staff approve every message.
+  learn:
+    does: Tracks how long cases wait and whether that differs by language or channel.
+    person_decides: '[OWNER] decides what to change.'
+
+measures:
+  - id: time_to_decision
+    max_gap: 2
+    group_by:
+      - language
+      - channel
+    reviewer: '[OWNER], monthly'
+
+governance:
+  risk:
+    tier: high
+    reason: '[Why this tier, in the agency''s words]'
+    opting_out: Call [PHONE] or visit [OFFICES]; the agents aren't involved.
+  impact_assessment: '[Link to the agency''s impact assessment]'
+  incidents:
+    report_to: '[OWNER] and the agency''s AI lead'
+    within: 24 hours
+    residents_told: Staff contact anyone affected, in their language.
+  records:
+    cases_kept_for: '[The agency''s records schedule]'
+    audit_kept_for: At least as long as the cases
+  privacy:
+    data_collected:
+      - Name and contact details
+      - The request
+    shared_with:
+      - Nobody outside the agency, except the AI model provider under contract
+  accessibility: WCAG 2.1 Level AA for every resident-facing page and app
+
+x-blueprint:
+  fill_in:
+    - '[STATE]'
+    - '[AGENCY]'
+    - '[PHONE]'
+    - '[OFFICES]'
+    - '[WEBSITE]'
+    - '[OWNER]'
+    - '[LAW]'
+    - '[ABUSE LINE]'
+  note: Replace every [BRACKETED] part with the state's own facts, set illustrative to false only once the agency has signed off.
