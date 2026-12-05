@@ -6,13 +6,37 @@ Fees, phone numbers, offices and rules can be wrong or out of date. Each charter
 
 ## Inventory
 
-`inventory.json` and `inventory.csv` list 318 services from the State's public listings, the
-[Go DE services directory](https://go.delaware.gov/services-directory/search?query=all) and
-[Delaware.gov Online Services](https://delaware.gov/guides/online-services/), fetched December 4, 2026.
-Each has its agency, a link and a guess at the kind of interaction. 129 are payments, and 61 of those
-are school payment pages: one pattern, one charter. `inventory.cpsv-ap.jsonld` is the same list as
-CPSV-AP linked data; it passes the CPSV-AP 3.2.0 SHACL shapes. It's not an official list: check each
-entry with the agency.
+`inventory.json` and `inventory.csv` list **391 services** that residents and businesses use with the State
+of Delaware, from every department, independent agency, elected office and the courts. County and city
+services aren't included. Information pages are kept separately, not counted as services.
+
+It's built from:
+
+- the State's service listings, the [Go DE services directory](https://go.delaware.gov/services-directory/search?query=all)
+  and [Delaware.gov Online Services](https://delaware.gov/guides/online-services/);
+- the [State directory](https://delaware.gov/state-directory), which gives every service its department;
+- each agency's own website, read page by page and checked by hand, for services the listings miss, such as
+  SNAP, Medicaid, WIC, REAL ID, voter registration, professional licences and expungement;
+- the courts' forms library, for court services such as protection from abuse orders, divorce, custody,
+  guardianship and landlord-tenant cases;
+- forms published on State websites, linked to the services they belong to.
+
+| Every service has | Share |
+| --- | --- |
+| A department | 100% |
+| A description | 93% |
+| A kind of interaction, checked by hand | 100% |
+| An audience | 73% |
+| A life or business event | 52% |
+| Linked forms | 41% |
+| A working link | 94% |
+
+Kinds of interaction were checked by hand from each name and page, not confirmed by the agencies. Life
+events marked `life_events_inferred` come from service names. Forms outside the courts were linked
+automatically and some links are wrong: check them before relying on them. Each entry keeps its id when
+the inventory is rebuilt, so charters can point to it. `inventory.cpsv-ap.jsonld` is the same list as
+CPSV-AP linked data; it passes the CPSV-AP 3.2.0 SHACL shapes. It's not an official list: check each entry
+with the agency.
 
 ## Draft charters
 

@@ -20,7 +20,7 @@ checked with Europe's published tools.
 | --- | --- |
 | [`profile/`](profile/) | A US state profile of CPSV-AP: what stays the same, and what a state adds (eligibility, state law, languages, where to get help) |
 | [`blueprints/`](blueprints/) | State-neutral charters for services every state runs, with `[BRACKETED]` parts for each state to fill in |
-| [`states/de/`](states/de/) | Delaware: an inventory of 318 services from public listings, and draft charters for 16 of them |
+| [`states/de/`](states/de/) | Delaware: an inventory of 391 services across every State agency and the courts, and draft charters for 16 of them |
 | [`tools/`](tools/) | The charter validator and CPSV-AP exporter, copied from Common Agent Roles, and the blueprint generator |
 
 ## Blueprints
